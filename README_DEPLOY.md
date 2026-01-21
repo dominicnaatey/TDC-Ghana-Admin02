@@ -43,10 +43,14 @@ php artisan storage:link
 If not, you can create a PHP script in your `public_html` folder named `symlink.php`:
 ```php
 <?php
-target = $_SERVER['DOCUMENT_ROOT'] . '/../storage/app/public';
-link = $_SERVER['DOCUMENT_ROOT'] . '/storage';
-symlink(target, link);
-echo "Symlink created";
+$target = $_SERVER['DOCUMENT_ROOT'] . '/../storage/app/public';
+$link = $_SERVER['DOCUMENT_ROOT'] . '/storage';
+if (file_exists($link)) {
+    echo "Link already exists";
+} else {
+    symlink($target, $link);
+    echo "Symlink created";
+}
 ?>
 ```
 (Adjust paths as necessary based on your folder structure).

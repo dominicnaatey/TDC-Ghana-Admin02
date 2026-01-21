@@ -24,7 +24,8 @@ class GalleryImageResource extends Resource
         return $form
             ->schema([
                 Forms\Components\TextInput::make('title')
-                    ->required(),
+                    ->required()
+                    ->maxLength(255),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
                     ->directory('gallery')

@@ -1,0 +1,92 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\Post;
+use App\Models\Category;
+use App\Models\Project;
+use App\Models\GalleryImage;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+
+class ApiController extends Controller
+{
+    public function posts(Request $request): JsonResponse
+    {
+        $posts = Post::with('category:id,name')
+            ->where('is_published', true)
+            ->orderBy('published_at', 'desc')
+            ->paginate(10);
+
+        $posts->getCollection()->transform(fn ($post) => $this->transformPost($post));
+
+        return response()->json($posts);
+    }
+
+    public function post(Post $post): JsonResponse
+    {
+        if (!$post->is_published) {
+            return response()->json(['message' => 'Not found'], 404);
+        }
+
+        $post->loadMissing('category:id,name');
+
+        return response()->json([
+            'data' => $this->transformPost($post),
+        ]);
+    }
+
+    public function categories(): JsonResponse
+    {
+        return response()->json(Category::all());
+    }
+
+    public function projects(): JsonResponse
+    {
+        $projects = Project::where('is_published', true)
+            ->orderBy('published_at', 'desc')
+            ->get()
+            ->map(fn ($project) => $this->transformProject($project));
+
+        return response()->json($projects);
+    }
+
+    public function gallery(): JsonResponse
+    {
+        $images = GalleryImage::where('is_published', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn ($image) => $this->transformGallery($image));
+
+        return response()->json($images);
+    }
+
+    private function transformPost(Post $post): array
+    {
+        $data = $post->toArray();
+        $data['featured_image_url'] = $post->featured_image_path
+            ? url(Storage::url($post->featured_image_path))
+            : null;
+        return $data;
+    }
+
+    private function transformProject(Project $project): array
+    {
+        $data = $project->toArray();
+        $data['cover_image_url'] = $project->cover_image_path
+            ? url(Storage::url($project->cover_image_path))
+            : null;
+        return $data;
+    }
+
+    private function transformGallery(GalleryImage $image): array
+    {
+        $data = $image->toArray();
+        $data['image_url'] = $image->image_path
+            ? url(Storage::url($image->image_path))
+            : null;
+        return $data;
+    }
+}
