@@ -10,7 +10,9 @@ export default function Home({ posts, projects }) {
                         <div className="flex justify-between h-16">
                             <div className="flex">
                                 <div className="flex-shrink-0 flex items-center">
-                                    <Link href="/" className="font-bold text-xl text-gray-800">My App</Link>
+                                    <Link href="/">
+                                        <img src="/tdc_logo_2.png" alt="TDC Ghana Ltd" className="h-12 w-auto" />
+                                    </Link>
                                 </div>
                                 <div className="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
                                     <Link href="/" className="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
