@@ -64,6 +64,25 @@ class PublicController extends Controller
     {
         $data = $post->toArray();
         $data['featured_image_url'] = $post->featured_image_path ? Storage::url($post->featured_image_path) : null;
+        
+        // Fix relative image paths in content
+        if (isset($data['content'])) {
+            $storageUrl = Storage::url('');
+            // Ensure trailing slash
+            if (!str_ends_with($storageUrl, '/')) {
+                $storageUrl .= '/';
+            }
+            
+            // Handle root-relative paths that might be incorrect in subdirectory
+            // $data['content'] = str_replace('src="/storage/', 'src="' . $storageUrl, $data['content']);
+            // Handle relative paths (if any)
+            // $data['content'] = str_replace('src="storage/', 'src="' . $storageUrl, $data['content']);
+
+            // Use Regex to replace any path ending in /storage/ with the correct storage URL
+            // This catches src="/storage/", src="storage/", src="../posts/2/storage/", etc.
+            $data['content'] = preg_replace('/src=".*?\/storage\//', 'src="' . $storageUrl, $data['content']);
+        }
+        
         return $data;
     }
 
