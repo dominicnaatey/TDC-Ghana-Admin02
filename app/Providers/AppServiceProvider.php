@@ -6,6 +6,11 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
 
+use Filament\Http\Responses\Auth\Contracts\LoginResponse;
+use App\Http\Responses\LoginResponse as CustomLoginResponse;
+use Livewire\Mechanisms\HandleRequests\HandleRequests;
+use App\Overrides\MyHandleRequests;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -13,7 +18,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(LoginResponse::class, CustomLoginResponse::class);
+        $this->app->bind(HandleRequests::class, MyHandleRequests::class);
     }
 
     /**
@@ -24,7 +30,12 @@ class AppServiceProvider extends ServiceProvider
         Schema::defaultStringLength(191);
 
         if (env('APP_URL')) {
-            URL::forceRootUrl(env('APP_URL'));
+            $url = env('APP_URL');
+            URL::forceRootUrl($url);
+            
+            if (parse_url($url, PHP_URL_SCHEME) === 'https') {
+                URL::forceScheme('https');
+            }
         }
     }
 }
