@@ -28,6 +28,7 @@ class GalleryImageResource extends Resource
                     ->maxLength(255),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
+                    ->disk('public')
                     ->directory('gallery')
                     ->required(),
                 Forms\Components\Textarea::make('caption')

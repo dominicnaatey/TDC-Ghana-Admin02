@@ -33,7 +33,10 @@ class PostResource extends Resource
                 Forms\Components\Textarea::make('excerpt')
                     ->columnSpanFull(),
                 Forms\Components\RichEditor::make('content')
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->fileAttachmentsDisk('public')
+                    ->fileAttachmentsDirectory('post-content')
+                    ->fileAttachmentsVisibility('public'),
                 Forms\Components\Toggle::make('is_published')
                     ->required(),
                 Forms\Components\DateTimePicker::make('published_at'),
@@ -43,6 +46,7 @@ class PostResource extends Resource
                     ->preload(),
                 Forms\Components\FileUpload::make('featured_image_path')
                     ->image()
+                    ->disk('public')
                     ->directory('posts'),
             ]);
     }

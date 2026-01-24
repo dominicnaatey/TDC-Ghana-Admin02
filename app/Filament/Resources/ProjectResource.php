@@ -31,9 +31,13 @@ class ProjectResource extends Resource
                     ->required()
                     ->unique(Project::class, 'slug', ignoreRecord: true),
                 Forms\Components\RichEditor::make('description')
-                    ->columnSpanFull(),
+                    ->columnSpanFull()
+                    ->fileAttachmentsDisk('public')
+                    ->fileAttachmentsDirectory('project-description')
+                    ->fileAttachmentsVisibility('public'),
                 Forms\Components\FileUpload::make('cover_image_path')
                     ->image()
+                    ->disk('public')
                     ->directory('projects'),
                 Forms\Components\DatePicker::make('start_date'),
                 Forms\Components\DatePicker::make('end_date'),
