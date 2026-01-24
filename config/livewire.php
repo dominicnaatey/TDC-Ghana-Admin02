@@ -12,7 +12,7 @@ return [
     |
     */
 
-    'asset_url' => env('ASSET_URL') ? rtrim(env('ASSET_URL'), '/') . '/livewire/livewire.js' : null,
+    'asset_url' => env('ASSET_URL') ? rtrim(env('ASSET_URL'), '/') . '/vendor/livewire/livewire.js' : null,
 
     /*
     |---------------------------------------------------------------------------
