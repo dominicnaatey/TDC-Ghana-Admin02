@@ -20,8 +20,7 @@ class Profile extends Page
 
     protected static ?string $title = 'Profile';
     
-    // Sort at the bottom
-    protected static ?int $navigationSort = 999;
+    protected static bool $shouldRegisterNavigation = false;
 
     public ?array $profileData = [];
     public ?array $passwordData = [];
