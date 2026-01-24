@@ -36,16 +36,6 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('/tdc_logo_2.png'))
             ->brandLogoHeight('3rem')
             ->favicon(asset('/favicon.ico'))
-            ->navigationItems([
-                NavigationItem::make('Profile')
-                    ->url(fn (): string => Profile::getUrl())
-                    ->icon('heroicon-o-user')
-                    ->sort(999),
-                NavigationItem::make('Log Out')
-                    ->url(fn (): string => route('filament.admin.auth.logout.get'))
-                    ->icon('heroicon-o-arrow-left-start-on-rectangle')
-                    ->sort(1000),
-            ])
             ->colors([
                 'primary' => Color::Amber,
             ])

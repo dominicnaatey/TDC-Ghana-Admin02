@@ -11,6 +11,9 @@ use App\Http\Responses\LoginResponse as CustomLoginResponse;
 use Livewire\Mechanisms\HandleRequests\HandleRequests;
 use App\Overrides\MyHandleRequests;
 
+use Filament\Support\Facades\FilamentView;
+use Filament\View\PanelsRenderHook;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -37,5 +40,10 @@ class AppServiceProvider extends ServiceProvider
                 URL::forceScheme('https');
             }
         }
+
+        FilamentView::registerRenderHook(
+            PanelsRenderHook::SIDEBAR_NAV_END,
+            fn () => view('filament.sidebar.footer')
+        );
     }
 }
