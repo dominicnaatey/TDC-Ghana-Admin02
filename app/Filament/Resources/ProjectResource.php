@@ -23,28 +23,136 @@ class ProjectResource extends Resource
     {
         return $form
             ->schema([
-                Forms\Components\TextInput::make('name')
-                    ->required()
-                    ->live(onBlur: true)
-                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
-                Forms\Components\TextInput::make('slug')
-                    ->required()
-                    ->unique(Project::class, 'slug', ignoreRecord: true),
-                Forms\Components\RichEditor::make('description')
-                    ->columnSpanFull()
-                    ->fileAttachmentsDisk('public')
-                    ->fileAttachmentsDirectory('project-description')
-                    ->fileAttachmentsVisibility('public'),
-                Forms\Components\FileUpload::make('cover_image_path')
-                    ->image()
-                    ->disk('public')
-                    ->directory('projects'),
-                Forms\Components\DatePicker::make('start_date'),
-                Forms\Components\DatePicker::make('end_date'),
-                Forms\Components\Toggle::make('is_published')
-                    ->required(),
-                Forms\Components\DateTimePicker::make('published_at'),
-            ]);
+                Forms\Components\Group::make()
+                    ->schema([
+                        Forms\Components\Section::make('Basic Information')
+                            ->schema([
+                                Forms\Components\TextInput::make('name')
+                                    ->label('Title')
+                                    ->required()
+                                    ->live(onBlur: true)
+                                    ->afterStateUpdated(fn (string $operation, $state, Forms\Set $set) => $operation === 'create' ? $set('slug', \Illuminate\Support\Str::slug($state)) : null),
+                                Forms\Components\TextInput::make('slug')
+                                    ->required()
+                                    ->unique(Project::class, 'slug', ignoreRecord: true),
+                                Forms\Components\Select::make('status')
+                                    ->options([
+                                        'planning' => 'Planning',
+                                        'ongoing' => 'Ongoing',
+                                        'completed' => 'Completed',
+                                    ])
+                                    ->required()
+                                    ->default('planning'),
+                                Forms\Components\Select::make('project_type')
+                                    ->options([
+                                        'Infrastructure' => 'Infrastructure',
+                                        'Housing' => 'Housing',
+                                        'Community' => 'Community',
+                                        'Industrial' => 'Industrial',
+                                        'Energy' => 'Energy',
+                                        'Utilities' => 'Utilities',
+                                        'Hospitality' => 'Hospitality',
+                                    ]),
+                                Forms\Components\TextInput::make('category')
+                                    ->label('Category (e.g., Airbnb / Short-Stay)'),
+                                Forms\Components\Toggle::make('is_featured')
+                                    ->label('Featured')
+                                    ->default(false),
+                                Forms\Components\Toggle::make('is_published')
+                                    ->label('Published')
+                                    ->default(false),
+                            ])->columns(2),
+
+                        Forms\Components\Section::make('Project Description')
+                            ->schema([
+                                Forms\Components\RichEditor::make('description')
+                                    ->label('Description')
+                                    ->columnSpanFull()
+                                    ->fileAttachmentsDisk('public')
+                                    ->fileAttachmentsDirectory('project-description')
+                                    ->fileAttachmentsVisibility('public'),
+                            ]),
+
+                        Forms\Components\Section::make('Location & Dates')
+                            ->schema([
+                                Forms\Components\TextInput::make('location'),
+                                Forms\Components\TextInput::make('landmark')
+                                    ->placeholder('e.g., Opposite TDC Head Office'),
+                                Forms\Components\DatePicker::make('start_date'),
+                                Forms\Components\DatePicker::make('end_date')
+                                    ->label('Completion Date'),
+                            ])->columns(2),
+
+                        Forms\Components\Section::make('Financials & Metrics')
+                            ->schema([
+                                Forms\Components\TextInput::make('budget')
+                                    ->numeric()
+                                    ->prefix('GHS'),
+                                Forms\Components\TextInput::make('beneficiaries')
+                                    ->numeric(),
+                            ])->columns(2),
+                        
+                        Forms\Components\Section::make('Media')
+                            ->schema([
+                                Forms\Components\FileUpload::make('cover_image_path')
+                                    ->label('Featured Image')
+                                    ->image()
+                                    ->disk('public')
+                                    ->directory('projects')
+                                    ->columnSpanFull(),
+                                Forms\Components\FileUpload::make('image_gallery')
+                                    ->label('Image Collection')
+                                    ->image()
+                                    ->multiple()
+                                    ->reorderable()
+                                    ->disk('public')
+                                    ->directory('projects/gallery')
+                                    ->columnSpanFull(),
+                            ]),
+
+                        Forms\Components\Section::make('Features & Facilities')
+                            ->schema([
+                                Forms\Components\TagsInput::make('facilities')
+                                    ->placeholder('Add facility'),
+                                Forms\Components\TagsInput::make('features')
+                                    ->placeholder('Add feature'),
+                                Forms\Components\TagsInput::make('key_features')
+                                    ->placeholder('Add key feature'),
+                                Forms\Components\Textarea::make('highlights')
+                                    ->rows(3),
+                            ])->columns(2),
+
+                        Forms\Components\Section::make('Complex Details')
+                            ->schema([
+                                Forms\Components\Repeater::make('apartment_types')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('type')->label('Type (e.g., 1 Bedroom)'),
+                                        Forms\Components\TextInput::make('floor_area')->label('Floor Area (sqm)')->numeric(),
+                                    ])
+                                    ->columns(2)
+                                    ->label('Apartment Types (for Housing projects)'),
+                                
+                                Forms\Components\Fieldset::make('Payment Details')
+                                    ->schema([
+                                        Forms\Components\TextInput::make('payment_details.bank')->label('Bank'),
+                                        Forms\Components\TextInput::make('payment_details.account_number')->label('Account Number'),
+                                        Forms\Components\TextInput::make('payment_details.currency')->label('Currency'),
+                                    ])->columns(3),
+
+                                Forms\Components\Fieldset::make('Phasing')
+                                    ->schema([
+                                        Forms\Components\Textarea::make('phasing.phase_1')->label('Phase 1'),
+                                        Forms\Components\Textarea::make('phasing.phase_2')->label('Phase 2'),
+                                    ])->columns(2),
+                                
+                                Forms\Components\Fieldset::make('Announcements')
+                                    ->schema([
+                                        Forms\Components\Textarea::make('announcements.announcement')->label('Announcement'),
+                                        Forms\Components\Textarea::make('announcements.note')->label('Note'),
+                                    ])->columns(2),
+                            ]),
+                    ])->columnSpan(['lg' => 3]),
+            ])->columns(3);
     }
 
     public static function table(Table $table): Table
@@ -52,26 +160,32 @@ class ProjectResource extends Resource
         return $table
             ->columns([
                 Tables\Columns\TextColumn::make('name')
-                    ->searchable(),
-                Tables\Columns\TextColumn::make('slug')
+                    ->searchable()
+                    ->sortable(),
+                Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'planning' => 'gray',
+                        'ongoing' => 'warning',
+                        'completed' => 'success',
+                    }),
+                Tables\Columns\TextColumn::make('project_type')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('cover_image_path'),
                 Tables\Columns\TextColumn::make('start_date')
                     ->date()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('end_date')
-                    ->date()
-                    ->sortable(),
-                Tables\Columns\IconColumn::make('is_published')
-                    ->boolean(),
-                Tables\Columns\TextColumn::make('published_at')
-                    ->dateTime()
-                    ->sortable(),
-                Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
+                Tables\Columns\TextColumn::make('end_date')
+                    ->label('Completion Date')
+                    ->date()
+                    ->sortable()
+                    ->toggleable(isToggledHiddenByDefault: true),
+                Tables\Columns\IconColumn::make('is_published')
+                    ->boolean(),
+                Tables\Columns\IconColumn::make('is_featured')
+                    ->boolean(),
+                Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
