@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\ManagementMember;
+use App\Models\BoardMember;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
 
@@ -59,6 +61,28 @@ class PublicController extends Controller
         ]);
     }
 
+    public function management()
+    {
+        $members = ManagementMember::where('is_active', true)
+            ->get()
+            ->map(fn ($member) => $this->transformMember($member));
+
+        return Inertia::render('Management/Index', [
+            'members' => $members,
+        ]);
+    }
+
+    public function boardMembers()
+    {
+        $members = BoardMember::where('is_active', true)
+            ->get()
+            ->map(fn ($member) => $this->transformMember($member));
+
+        return Inertia::render('BoardMembers/Index', [
+            'members' => $members,
+        ]);
+    }
+
     private function transformPost(Post $post)
     {
         $data = $post->toArray();
@@ -89,6 +113,13 @@ class PublicController extends Controller
     {
         $data = $project->toArray();
         $data['cover_image_url'] = $project->cover_image_path ? Storage::url($project->cover_image_path) : null;
+        return $data;
+    }
+
+    private function transformMember($member)
+    {
+        $data = $member->toArray();
+        $data['image_url'] = $member->image_path ? Storage::url($member->image_path) : null;
         return $data;
     }
 }
