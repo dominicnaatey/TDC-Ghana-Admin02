@@ -6,7 +6,7 @@ interface ManagementHeroProps {
 }
 
 export default function ManagementHero({ 
-  title = "Management Team",
+  _title = "Management Team",
   description = "Meet the experienced management team driving TDC Ghana Ltd's operations and strategic initiatives in real estate development and sustainable urban planning."
 }: ManagementHeroProps) {
   return (
