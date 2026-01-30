@@ -14,4 +14,6 @@ Route::prefix('v1')->group(function () {
     Route::get('/categories', [ApiController::class, 'categories']);
     Route::get('/projects', [ApiController::class, 'projects']);
     Route::get('/gallery', [ApiController::class, 'gallery']);
+    Route::get('/management', [ApiController::class, 'management']);
+    Route::get('/board-members', [ApiController::class, 'boardMembers']);
 });

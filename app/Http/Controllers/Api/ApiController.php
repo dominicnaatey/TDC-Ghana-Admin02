@@ -7,6 +7,8 @@ use App\Models\Post;
 use App\Models\Category;
 use App\Models\Project;
 use App\Models\Gallery;
+use App\Models\ManagementMember;
+use App\Models\BoardMember;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -63,6 +65,26 @@ class ApiController extends Controller
         return response()->json($albums);
     }
 
+    public function management(): JsonResponse
+    {
+        $members = ManagementMember::where('is_active', true)
+            ->orderBy('sort_order') // kept in DB but removed from UI, default 0
+            ->get()
+            ->map(fn ($member) => $this->transformMember($member));
+
+        return response()->json($members);
+    }
+
+    public function boardMembers(): JsonResponse
+    {
+        $members = BoardMember::where('is_active', true)
+            ->orderBy('sort_order')
+            ->get()
+            ->map(fn ($member) => $this->transformMember($member));
+
+        return response()->json($members);
+    }
+
     private function transformPost(Post $post): array
     {
         $data = $post->toArray();
@@ -87,6 +109,15 @@ class ApiController extends Controller
         $data['images_urls'] = collect($album->images ?? [])
             ->map(fn($path) => url(Storage::url($path)))
             ->toArray();
+        return $data;
+    }
+
+    private function transformMember($member): array
+    {
+        $data = $member->toArray();
+        $data['image_url'] = $member->image_path
+            ? url(Storage::url($member->image_path))
+            : null;
         return $data;
     }
 }
