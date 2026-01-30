@@ -2,7 +2,7 @@
 
 namespace App\Filament\Widgets;
 
-use App\Models\GalleryImage;
+use App\Models\Gallery;
 use App\Models\Post;
 use App\Models\Project;
 use Filament\Widgets\StatsOverviewWidget as BaseWidget;
@@ -21,8 +21,8 @@ class StatsOverview extends BaseWidget
                 ->description('Portfolio projects')
                 ->descriptionIcon('heroicon-m-briefcase')
                 ->color('success'),
-            Stat::make('Gallery Images', GalleryImage::count())
-                ->description('Images in gallery')
+            Stat::make('Gallery Albums', Gallery::count())
+                ->description('Photo albums')
                 ->descriptionIcon('heroicon-m-photo')
                 ->color('warning'),
         ];

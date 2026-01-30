@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Project;
-use App\Models\GalleryImage;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
 

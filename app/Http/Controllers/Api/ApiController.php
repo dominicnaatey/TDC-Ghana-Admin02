@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Models\Category;
 use App\Models\Project;
-use App\Models\GalleryImage;
+use App\Models\Gallery;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -55,12 +55,12 @@ class ApiController extends Controller
 
     public function gallery(): JsonResponse
     {
-        $images = GalleryImage::where('is_published', true)
+        $albums = Gallery::where('is_published', true)
             ->orderBy('sort_order')
             ->get()
-            ->map(fn ($image) => $this->transformGallery($image));
+            ->map(fn ($album) => $this->transformGallery($album));
 
-        return response()->json($images);
+        return response()->json($albums);
     }
 
     private function transformPost(Post $post): array
@@ -81,12 +81,12 @@ class ApiController extends Controller
         return $data;
     }
 
-    private function transformGallery(GalleryImage $image): array
+    private function transformGallery(Gallery $album): array
     {
-        $data = $image->toArray();
-        $data['image_url'] = $image->image_path
-            ? url(Storage::url($image->image_path))
-            : null;
+        $data = $album->toArray();
+        $data['images_urls'] = collect($album->images ?? [])
+            ->map(fn($path) => url(Storage::url($path)))
+            ->toArray();
         return $data;
     }
 }
