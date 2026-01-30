@@ -86,7 +86,7 @@ class PublicController extends Controller
     private function transformPost(Post $post)
     {
         $data = $post->toArray();
-        $data['featured_image_url'] = $post->featured_image_path ? Storage::url($post->featured_image_path) : null;
+        $data['featured_image'] = $post->featured_image_path ? Storage::url($post->featured_image_path) : null;
         
         // Fix relative image paths in content
         if (isset($data['content'])) {
@@ -112,14 +112,15 @@ class PublicController extends Controller
     private function transformProject(Project $project)
     {
         $data = $project->toArray();
-        $data['cover_image_url'] = $project->cover_image_path ? Storage::url($project->cover_image_path) : null;
+        $data['title'] = $project->name;
+        $data['featured_image'] = $project->cover_image_path ? Storage::url($project->cover_image_path) : null;
         return $data;
     }
 
     private function transformMember($member)
     {
         $data = $member->toArray();
-        $data['image_url'] = $member->image_path ? Storage::url($member->image_path) : null;
+        $data['image'] = $member->image_path ? Storage::url($member->image_path) : null;
         return $data;
     }
 }
