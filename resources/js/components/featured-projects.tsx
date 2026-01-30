@@ -3,11 +3,24 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { MapPin, Calendar, Users, ArrowRight, DollarSign } from "lucide-react"
 import { Link } from "@inertiajs/react"
-import { getFeaturedProjects } from "@/lib/data/sample-projects"
 import { format } from "date-fns"
 
-export default function FeaturedProjects() {
-  const featuredProjects = getFeaturedProjects().slice(0, 3) // Limit to 3 projects
+interface Project {
+  id: number;
+  title: string;
+  slug: string;
+  location: string | null;
+  start_date: string | null;
+  status: string;
+  featured_image: string | null;
+}
+
+interface FeaturedProjectsProps {
+  projects: Project[];
+}
+
+export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
+  const featuredProjects = projects || [];
 
   return (
     <section className="py-16 lg:py-24 bg-background">
@@ -27,7 +40,7 @@ export default function FeaturedProjects() {
               <Link key={project.id} href={`/projects/${project.slug}`} className="group">
                 <article className="space-y-4">
                   {project.featured_image && (
-                    <div className="aspect-[2/1] overflow-hidden rounded-md">
+                    <div className="aspect-2/1 overflow-hidden rounded-md">
                       <img
                         src={project.featured_image || "/placeholder.svg"}
                         alt={project.title}
@@ -46,11 +59,11 @@ export default function FeaturedProjects() {
                       <div className="flex items-center space-x-4 text-xs text-gray-500">
                         <div className="flex items-center space-x-1">
                           <MapPin className="w-3 h-3" />
-                          <span className="truncate max-w-20">{project.location.split(',')[0]}</span>
+                          <span className="truncate max-w-20">{(project.location || 'Unknown').split(',')[0]}</span>
                         </div>
                         <div className="flex items-center space-x-1">
                           <Calendar className="w-3 h-3" />
-                          <span>{format(new Date(project.start_date), "MMM yyyy")}</span>
+                          <span>{project.start_date ? format(new Date(project.start_date), "MMM yyyy") : 'TBD'}</span>
                         </div>
                         {/* <div className="flex items-center space-x-1">
                           <Users className="w-3 h-3" />

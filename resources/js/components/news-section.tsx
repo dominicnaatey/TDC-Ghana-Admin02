@@ -1,87 +1,32 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
-import { Calendar, ArrowRight, Heart, MessageCircle, Bookmark, Loader2 } from "lucide-react"
+import { Calendar, ArrowRight, Loader2 } from "lucide-react"
 import { Link } from "@inertiajs/react"
 import { format } from "date-fns"
-import { useEffect, useState } from "react"
-import { listNewsCached, refreshNewsCache } from "@/lib/news-cache"
 import type { News } from "@/lib/types/news"
 
-export default function NewsSection() {
-  const [newsItems, setNewsItems] = useState<News[]>([])
-  const [isLoading, setIsLoading] = useState(true)
-  const DEBUG = String(import.meta.env.VITE_DEBUG_NEWS_SECTION || '').toLowerCase() === 'true'
+interface NewsSectionProps {
+  news: News[];
+}
 
-  useEffect(() => {
-    let mounted = true
-    // Fetch 6 items to ensure we have 3 published ones after filtering
-    const params = { page: 1, per_page: 6, sort: 'published_at' as const, order: 'desc' as const }
-    const load = async () => {
-      let hasData = false
-      try {
-        const cached = await listNewsCached(params)
-        if (mounted && cached?.data?.length > 0) {
-          setNewsItems((cached.data || []).filter(n => n.is_published).slice(0, 3))
-          hasData = true
-          setIsLoading(false)
-        }
-      } catch (err) {
-        if (DEBUG) console.warn('[news-section] cached load error', err)
-      }
-      // Background refresh to ensure latest
-      try {
-        const fresh = await refreshNewsCache(params)
-        if (mounted) {
-          setNewsItems((fresh?.data || []).filter(n => n.is_published).slice(0, 3))
-          setIsLoading(false)
-        }
-      } catch (err) {
-        if (DEBUG) console.warn('[news-section] refresh error', err)
-        if (mounted && !hasData) setIsLoading(false)
-      }
-    }
-    load()
-    return () => { mounted = false }
-  }, [])
+export default function NewsSection({ news }: NewsSectionProps) {
+  const newsItems = news || [];
+  const isLoading = false;
 
   // Normalize image URL like /news and /news/[slug] pages
   const resolveImage = (n: News) => {
-    const raw = String((n as any).featured_image_path ?? (n as any).featured_image ?? '').trim()
+    // If we have a full URL from Laravel Storage, use it
+    if ((n as any).featured_image) {
+        return (n as any).featured_image;
+    }
+    
+    const raw = String((n as any).featured_image_path ?? '').trim()
     if (!raw) return "/placeholder.svg"
 
     // Absolute http(s) URLs: use as-is
     if (/^https?:\/\//i.test(raw)) return raw
 
-    const rewritesEnabled = String(import.meta.env.VITE_ENABLE_REWRITES || "false").toLowerCase() !== "false"
-    const apiBase = String(import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '')
-
-    // Normalize slashes and bad prefixes
-    let path = raw.replace(/\\/g, "/")
-    path = path.replace(/^news\//, "")
-    path = path.replace(/^\/news\//, "/")
-    path = path.replace(/^news\/posts\//, "posts/")
-    path = path.replace(/^\/news\/posts\//, "/posts/")
-    if (!path.startsWith("/")) path = "/" + path
-    path = path.replace(/\/{2,}/g, "/")
-
-    // Map '/posts/*' to '/storage/posts/*'
-    if (path.startsWith("/posts/")) {
-      path = "/storage" + path
-    }
-
-    // If pointing at remote storage and rewrites are disabled, prefix API base
-    if (path.startsWith('/storage') && !rewritesEnabled) {
-      return `${apiBase}${path}`
-    }
-
-    // Otherwise build against same-origin to leverage Next rewrites
-    const origin = typeof window !== 'undefined' ? window.location.origin : (import.meta.env.VITE_API_BASE_URL ?? '')
-    try {
-      return new URL(path, origin || 'http://localhost:3001').toString()
-    } catch {
-      return `${origin || ''}${path}`
-    }
+    return raw;
   }
 
   return (
