@@ -373,7 +373,7 @@ export default function Header() {
             aria-haspopup="true"
             aria-controls="mobile-menu"
             aria-expanded={isMenuOpen}
-            onKeyDown={(e: KeyboardEvent<HTMLButtonElement>) => {
+            onKeyDown={(e: React.KeyboardEvent<HTMLButtonElement>) => {
               if (e.key === "Escape") setIsMenuOpen(false);
               if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();

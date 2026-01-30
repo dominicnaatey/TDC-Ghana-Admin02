@@ -1,7 +1,7 @@
 import React from 'react';
 import { Head } from '@inertiajs/react';
-import ManagementHero from '@/Components/management/ManagementHero';
-import ManagementMembers from '@/Components/management/ManagementMembers';
+import ManagementHero from '@/components/management/ManagementHero';
+import ManagementMembers from '@/components/management/ManagementMembers';
 
 interface ManagementMember {
   id: number;

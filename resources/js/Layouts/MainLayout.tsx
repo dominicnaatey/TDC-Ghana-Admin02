@@ -1,6 +1,6 @@
 import React, { PropsWithChildren } from 'react';
-import Header from '@/Components/header';
-import Footer from '@/Components/footer';
+import Header from '@/components/header';
+import Footer from '@/components/footer';
 import { Head } from '@inertiajs/react';
 
 export default function MainLayout({ children }: PropsWithChildren) {

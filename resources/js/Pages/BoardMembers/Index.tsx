@@ -1,7 +1,7 @@
 import React from 'react';
 import { Head } from '@inertiajs/react';
-import BoardHero from '@/Components/board/BoardHero';
-import BoardMembers from '@/Components/board/BoardMembers';
+import BoardHero from '@/components/board/BoardHero';
+import BoardMembers from '@/components/board/BoardMembers';
 
 interface BoardMember {
   id: number;
