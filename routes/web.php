@@ -2,9 +2,13 @@
 
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect()->route('filament.admin.auth.login');
-});
+use App\Http\Controllers\PublicController;
+
+Route::get('/', [PublicController::class, 'home'])->name('home');
+Route::get('/posts', [PublicController::class, 'posts'])->name('posts.index');
+Route::get('/posts/{post:slug}', [PublicController::class, 'post'])->name('posts.show');
+Route::get('/management', [PublicController::class, 'management'])->name('management.index');
+Route::get('/board-members', [PublicController::class, 'boardMembers'])->name('board-members.index');
 
 Route::get('/admin/logout-action', function () {
     auth()->logout();
