@@ -33,15 +33,18 @@ class ManagementMemberResource extends Resource
                 Forms\Components\TextInput::make('position')
                     ->required()
                     ->maxLength(191),
+                Forms\Components\Repeater::make('qualifications')
+                    ->schema([
+                        Forms\Components\TextInput::make('qualification')
+                            ->required()
+                            ->maxLength(255),
+                    ])
+                    ->columnSpanFull(),
                 Forms\Components\FileUpload::make('image_path')
                     ->image()
                     ->directory('management'),
-                Forms\Components\Textarea::make('bio')
+                Forms\Components\RichEditor::make('bio')
                     ->columnSpanFull(),
-                Forms\Components\TextInput::make('sort_order')
-                    ->required()
-                    ->numeric()
-                    ->default(0),
                 Forms\Components\Toggle::make('is_active')
                     ->required(),
             ]);
@@ -56,9 +59,6 @@ class ManagementMemberResource extends Resource
                 Tables\Columns\TextColumn::make('position')
                     ->searchable(),
                 Tables\Columns\ImageColumn::make('image_path'),
-                Tables\Columns\TextColumn::make('sort_order')
-                    ->numeric()
-                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')

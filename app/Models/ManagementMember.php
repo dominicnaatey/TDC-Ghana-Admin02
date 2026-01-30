@@ -12,9 +12,14 @@ class ManagementMember extends Model
     protected $fillable = [
         'name',
         'position',
+        'qualifications',
         'image_path',
         'bio',
         'sort_order',
         'is_active',
+    ];
+
+    protected $casts = [
+        'qualifications' => 'array',
     ];
 }
