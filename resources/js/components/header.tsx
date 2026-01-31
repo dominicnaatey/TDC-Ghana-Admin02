@@ -232,7 +232,7 @@ export default function Header() {
               >
                 <DropdownTrigger
                   className={`flex items-center space-x-1 text-sm font-medium transition-colors duration-200 ${
-                    isActive(route("serviced-plots.index"))
+                    isActive(route("serviced-plots"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}
@@ -360,7 +360,7 @@ export default function Header() {
               <Link
                 href={navigationItems.find((i) => i.name === "Contact")!.href}
                 className={`text-sm font-medium transition-colors duration-200 ${
-                  isActive(route("contact.index"))
+                  isActive(route("contact"))
                     ? "text-accent"
                     : "text-gray-700 hover:text-accent"
                 }`}

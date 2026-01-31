@@ -142,7 +142,7 @@ class PublicController extends Controller
             ->get()
             ->map(fn ($member) => $this->transformMember($member));
 
-        return Inertia::render('Management/Index', [
+        return Inertia::render('Management', [
             'members' => $members,
         ]);
     }
@@ -153,7 +153,7 @@ class PublicController extends Controller
             ->get()
             ->map(fn ($member) => $this->transformMember($member));
 
-        return Inertia::render('BoardMembers/Index', [
+        return Inertia::render('BoardMembers', [
             'members' => $members,
         ]);
     }
