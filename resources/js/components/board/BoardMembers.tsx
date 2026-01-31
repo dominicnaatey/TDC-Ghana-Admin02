@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
+import { Card } from "@/components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -66,13 +66,13 @@ export default function BoardMembers({ members }: Props) {
               className="overflow-hidden hover:shadow-xl transition-shadow duration-300 bg-white border-0 group cursor-pointer"
               onClick={() => setSelectedMember(member)}
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden">
+              <div className="relative aspect-3/4 w-full overflow-hidden">
                 <img
                   src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                   <h3 className="text-xl font-bold mb-1 font-serif">
                     {titleCaseName(member.name)}
@@ -123,7 +123,7 @@ export default function BoardMembers({ members }: Props) {
                         <ul className="space-y-3">
                           {selectedMember.qualifications.map((qual, index) => (
                             <li key={index} className="flex items-start">
-                              <span className="mr-3 mt-1.5 h-2 w-2 rounded-full bg-primary-500 flex-shrink-0" />
+                              <span className="mr-3 mt-1.5 h-2 w-2 rounded-full bg-primary-500 shrink-0" />
                               <span className="text-gray-700">{qual}</span>
                             </li>
                           ))}

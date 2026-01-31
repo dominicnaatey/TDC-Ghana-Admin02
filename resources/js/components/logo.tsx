@@ -1,5 +1,3 @@
-import React from "react";
-
 export function Logo() {
   return (
     <div className="relative h-8 max-w-[10.847rem]">

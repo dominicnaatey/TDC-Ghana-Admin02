@@ -1,5 +1,4 @@
 import { Calendar, Building, CheckCircle } from "lucide-react";
-import { newObjects2017 } from "@/lib/data/about-data";
 
 export default function BackgroundHistory() {
   return (
@@ -58,13 +57,13 @@ export default function BackgroundHistory() {
               </p>
               <div className="space-y-3">
                 <div className="flex items-start">
-                  <CheckCircle className="h-5 w-5 text-primary mr-3 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-primary mr-3 mt-0.5 shrink-0" />
                   <p className="text-muted-foreground text-base">
                     To plan, lay-out, and develop the Tema area;
                   </p>
                 </div>
                 <div className="flex items-start">
-                  <CheckCircle className="h-5 w-5 text-primary mr-3 mt-0.5 flex-shrink-0" />
+                  <CheckCircle className="h-5 w-5 text-primary mr-3 mt-0.5 shrink-0" />
                   <div className="text-muted-foreground text-base">
                     <p>
                       Without prejudice to the general effect of paragraph (a),
@@ -126,7 +125,7 @@ export default function BackgroundHistory() {
           </h4>
           <div className="space-y-3">
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 To carry on the objects of Tema Development Corporation as per
                 the Tema Development Corporation Instrument 1965 (L.I. 469) as
@@ -135,34 +134,34 @@ export default function BackgroundHistory() {
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (a) To acquire land both in and outside Ghana for real estate
                 development and management.
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (b) The planning, development, and construction of towns and
                 cities in and outside Ghana.
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (c) The development and management of commercial and industrial
                 areas.
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (d) To provide consultancy services.
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (e) To partner and /or collaborate with other real estate
                 developers (both local and international) and agencies for
@@ -170,13 +169,13 @@ export default function BackgroundHistory() {
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (f) Investment in real estate concerns.
               </p>
             </div>
             <div className="flex items-start">
-              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 flex-shrink-0" />
+              <CheckCircle className="h-5 w-5 text-accent mr-3 mt-0.5 shrink-0" />
               <p className="text-gray-100 text-sm md:text-base">
                 (g) Any other activities incidental to the attainment of the
                 above-stated objects.

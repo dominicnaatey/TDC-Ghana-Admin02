@@ -138,7 +138,7 @@ export async function findNewsBySlug(slug: string, options?: RequestInit): Promi
        return res.data;
     }
   } catch (e) {
-    if (String(process.env.DEBUG_NEWS).toLowerCase() === 'true') {
+    if (String(import.meta.env.VITE_DEBUG_NEWS).toLowerCase() === 'true') {
       console.warn(`[findNewsBySlug] Direct slug fetch failed for "${norm}"`, e);
     }
   }
@@ -151,7 +151,7 @@ export async function findNewsBySlug(slug: string, options?: RequestInit): Promi
     const match = payload.data.find((n) => String(n.slug || '').trim().toLowerCase() === normLower);
     if (match) return match;
   } catch (e) {
-    if (String(process.env.DEBUG_NEWS).toLowerCase() === 'true') {
+    if (String(import.meta.env.VITE_DEBUG_NEWS).toLowerCase() === 'true') {
       console.warn('[findNewsBySlug] Search strategy failed', e);
     }
   }
@@ -163,7 +163,7 @@ export async function findNewsBySlug(slug: string, options?: RequestInit): Promi
     const match = payload.data.find((n) => String(n.slug || '').trim().toLowerCase() === normLower);
     if (match) return match;
   } catch (e) {
-    if (String(process.env.DEBUG_NEWS).toLowerCase() === 'true') {
+    if (String(import.meta.env.VITE_DEBUG_NEWS).toLowerCase() === 'true') {
       console.warn('[findNewsBySlug] List fallback strategy failed', e);
     }
   }
@@ -172,7 +172,7 @@ export async function findNewsBySlug(slug: string, options?: RequestInit): Promi
   try {
     const mappedId = await getNewsIdFromMap(normLower);
     if (mappedId) {
-      if (String(process.env.DEBUG_NEWS).toLowerCase() === 'true') {
+      if (String(import.meta.env.VITE_DEBUG_NEWS).toLowerCase() === 'true') {
         console.debug(`[findNewsBySlug] Found ID ${mappedId} in static map for slug "${normLower}"`);
       }
       // Note: We can't fetch by ID directly due to API limitations, but we can try the slug again
@@ -181,7 +181,7 @@ export async function findNewsBySlug(slug: string, options?: RequestInit): Promi
       // Keeping it as a placeholder for now.
     }
   } catch (e) {
-    if (String(process.env.DEBUG_NEWS).toLowerCase() === 'true') {
+    if (String(import.meta.env.VITE_DEBUG_NEWS).toLowerCase() === 'true') {
       console.warn('[findNewsBySlug] Static map strategy failed', e);
     }
   }
@@ -195,7 +195,7 @@ export async function createNews(payload: CreateNewsPayload, token?: string): Pr
     method: 'POST',
     headers: { ...getAuthHeaders(token) },
     body: JSON.stringify(payload),
-  });
+    });
   try { invalidateNewsCache(); } catch {}
   return created;
 }

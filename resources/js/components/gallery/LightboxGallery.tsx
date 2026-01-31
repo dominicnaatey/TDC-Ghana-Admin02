@@ -51,13 +51,13 @@ export default function LightboxGallery({ images }: GalleryLightboxProps) {
       {images.map((src, i) => (
         <div
           key={i}
-          className="relative aspect-[5/4] overflow-hidden rounded-lg"
+          className="relative aspect-5/4 overflow-hidden rounded-lg"
           onClick={() => setSelectedIndex(i)}
         >
           <img
             src={src}
             alt={`Gallery image ${i + 1}`}
-            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-[zoom-in]"
+            className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 hover:scale-105 cursor-zoom-in"
           />
         </div>
       ))}
@@ -79,7 +79,7 @@ export default function LightboxGallery({ images }: GalleryLightboxProps) {
               <X size={32} />
             </button>
 
-            <div className="relative w-[90%] md:w-[70%] max-w-5xl aspect-[5/4] flex items-center justify-center">
+            <div className="relative w-[90%] md:w-[70%] max-w-5xl aspect-5/4 flex items-center justify-center">
               {selectedIndex !== null && (
                 <img
                   src={images[selectedIndex]}

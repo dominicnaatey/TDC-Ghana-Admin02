@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 interface CarouselItem {
   src: string;
@@ -11,7 +11,7 @@ const images: CarouselItem[] = [
   { src: "/HoHousingProjects/3.jpg", caption: "Serviced plots" },
 ];
 
-const HoCarousel: React.FC = () => {
+const HoCarousel = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -44,7 +44,7 @@ const HoCarousel: React.FC = () => {
   };
 
   return (
-    <section className="relative bg-gradient-to-br from-primary/5 to-accent/5 py-16">
+    <section className="relative bg-linear-to-br from-primary/5 to-accent/5 py-16">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <h2 className="max-w-4xl mx-auto text-3xl lg:text-4xl font-bold text-center text-foreground font-serif mb-8">
           TDC Ghana Ltd. to Begin Housing Project in Ho named Oxygen City

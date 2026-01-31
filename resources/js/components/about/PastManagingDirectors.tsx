@@ -1,5 +1,3 @@
-import React from "react";
-
 export default function PastManagingDirectors() {
   const images = [
     "/pastmds/1.jpg",

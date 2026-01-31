@@ -1,4 +1,4 @@
-import React, { PropsWithChildren } from 'react';
+import { PropsWithChildren } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Head } from '@inertiajs/react';

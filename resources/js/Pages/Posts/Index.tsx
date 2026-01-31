@@ -1,6 +1,23 @@
 import { Head, Link } from '@inertiajs/react';
+import { News } from '@/lib/types/news';
 
-export default function Index({ posts }) {
+interface Post extends News {
+    featured_image_url?: string;
+    category?: {
+        name: string;
+    };
+}
+
+interface PaginatedPosts {
+    data: Post[];
+    links: {
+        url: string | null;
+        label: string;
+        active: boolean;
+    }[];
+}
+
+export default function Index({ posts }: { posts: PaginatedPosts }) {
     return (
         <>
             <Head title="Posts" />
@@ -9,7 +26,7 @@ export default function Index({ posts }) {
                     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                         <div className="flex justify-between h-16">
                             <div className="flex">
-                                <div className="flex-shrink-0 flex items-center">
+                                <div className="shrink-0 flex items-center">
                                     <Link href="/" className="font-bold text-xl text-gray-800">My App</Link>
                                 </div>
                                 <div className="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
@@ -38,7 +55,7 @@ export default function Index({ posts }) {
                                         <div className="p-6">
                                             <div className="flex items-center mb-2">
                                                 <span className="text-xs font-semibold bg-indigo-100 text-indigo-800 px-2 py-1 rounded">{post.category?.name}</span>
-                                                <span className="text-xs text-gray-500 ml-auto">{new Date(post.published_at).toLocaleDateString()}</span>
+                                                <span className="text-xs text-gray-500 ml-auto">{post.published_at ? new Date(post.published_at).toLocaleDateString() : ''}</span>
                                             </div>
                                             <h3 className="text-lg font-bold text-gray-900 mb-2">
                                                 <Link href={`/posts/${post.slug}`} className="hover:text-indigo-600">

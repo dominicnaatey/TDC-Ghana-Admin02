@@ -13,7 +13,7 @@ export default function RespectValues() {
         
         <div className="flex flex-wrap justify-center items-start gap-8 lg:gap-12">
           {respectValues.map((item, index) => (
-            <div key={index} className="text-center flex-shrink-0">
+            <div key={index} className="text-center shrink-0">
               <div className="w-16 h-20 bg-[#0D3562] rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
                 <span className="text-4xl font-bold text-white">{item.letter}</span>
               </div>

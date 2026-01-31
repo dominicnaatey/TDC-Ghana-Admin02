@@ -1,6 +1,5 @@
-import React, { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, usePage } from "@inertiajs/react";
-import { Button } from "@/components/ui/button";
 import {
   Dropdown,
   DropdownContent,
@@ -105,7 +104,7 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+    <header className="sticky top-0 z-50 w-full border-b border-gray-100 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/90">
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo and Brand */}
@@ -179,7 +178,7 @@ export default function Header() {
 
                 <DropdownContent
                   align="start"
-                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] !mt-0 transition-all duration-200 ease-out transform origin-top ${
+                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] mt-0! transition-all duration-200 ease-out transform origin-top ${
                     isAboutDropdownOpen
                       ? "opacity-100 scale-100"
                       : "opacity-0 scale-95 pointer-events-none"
@@ -239,7 +238,7 @@ export default function Header() {
                 </DropdownTrigger>
                 <DropdownContent
                   align="start"
-                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] !mt-0 transition-all duration-200 ease-out transform origin-top ${
+                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] mt-0! transition-all duration-200 ease-out transform origin-top ${
                     isServicedPlotsDropdownOpen
                       ? "opacity-100 scale-100"
                       : "opacity-0 scale-95 pointer-events-none"
@@ -314,7 +313,7 @@ export default function Header() {
                 </DropdownTrigger>
                 <DropdownContent
                   align="start"
-                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] !mt-0 transition-all duration-200 ease-out transform origin-top ${
+                  className={`bg-white border border-gray-200 shadow-lg rounded-md py-2 min-w-[200px] mt-0! transition-all duration-200 ease-out transform origin-top ${
                     isCareersDropdownOpen
                       ? "opacity-100 scale-100"
                       : "opacity-0 scale-95 pointer-events-none"

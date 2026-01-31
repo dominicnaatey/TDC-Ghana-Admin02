@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 
 type Leader = {
   name: string;
@@ -40,12 +40,12 @@ const DEFAULT_PARAGRAPHS: string[] = [
   "Today, TDC Ghana is recognized for delivering prestige and premium services, ensuring that the needs of customers are met with professionalism, speed, and excellence.",
 ];
 
-const LeadershipSection: React.FC<LeadershipSectionProps> = ({
+const LeadershipSection = ({
   title = DEFAULT_TITLE,
   leaders = DEFAULT_LEADERS,
   paragraphs = DEFAULT_PARAGRAPHS,
   className = "",
-}) => {
+}: LeadershipSectionProps) => {
   return (
     <section className={`bg-background-light dark:bg-background-dark py-12 ${className}`}>
       <div className="max-w-7xl mx-auto px-4">
@@ -79,7 +79,7 @@ const LeadershipSection: React.FC<LeadershipSectionProps> = ({
 
 export default LeadershipSection;
 
-const LeaderCard: React.FC<{ leader: Leader; widthPx?: number; aspectRatio?: string }> = ({ leader, widthPx = "full", aspectRatio = "4 / 5" }) => {
+const LeaderCard = ({ leader, aspectRatio = "4 / 5" }: { leader: Leader; aspectRatio?: string }) => {
   const [hadError, setHadError] = useState(false);
   // height is automatically computed by CSS from width and aspectRatio
 

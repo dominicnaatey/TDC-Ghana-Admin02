@@ -1,6 +1,17 @@
-import React from "react";
 import { render, screen } from "@testing-library/react";
+import { vi } from 'vitest';
 import Header from "../header";
+
+// Mock Inertia hooks and components
+vi.mock('@inertiajs/react', () => ({
+  usePage: () => ({
+    url: '/',
+    props: {
+      auth: { user: null },
+    },
+  }),
+  Link: ({ children, href, ...props }: any) => <a href={href} {...props}>{children}</a>,
+}));
 
 describe("Header responsive behavior", () => {
   test("renders desktop nav with CSS-driven class", () => {

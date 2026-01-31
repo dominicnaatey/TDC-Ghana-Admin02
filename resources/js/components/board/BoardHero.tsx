@@ -1,5 +1,3 @@
-import React from "react";
-
 interface BoardHeroProps {
   title?: string;
   description?: string;

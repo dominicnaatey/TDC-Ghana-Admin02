@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import LeadershipSection from "./leadership-section";
 import { Link } from "@inertiajs/react";
 import { Button } from "@/components/ui/button";
@@ -149,7 +149,7 @@ const images: CarouselItem[] = [
   }
 ];
 
-const Carousel: React.FC = () => {
+const Carousel = () => {
   const getPositionClasses = (position: string = 'bottom-center') => {
     // Base classes with mobile-first approach: all captions at bottom-center on mobile
     // Optimized for single-line display on mobile with wider max-width
@@ -213,7 +213,7 @@ const Carousel: React.FC = () => {
 
   return (
     <>
-    <section className="relative bg-gradient-to-br from-primary/5 to-accent/5 pt-8 pb-16">
+    <section className="relative bg-linear-to-br from-primary/5 to-accent/5 pt-8 pb-16">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="relative w-full" data-carousel="static">
           {/* Carousel wrapper */}
@@ -317,7 +317,7 @@ const Carousel: React.FC = () => {
     </section>
 
     {/* CTA: View Gallery */}
-    <div className="bg-gradient-to-br from-primary/5 to-accent/5 pb-10">
+    <div className="bg-linear-to-br from-primary/5 to-accent/5 pb-10">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex justify-center">
           <Link href="/gallery" className="inline-block">

@@ -1,6 +1,5 @@
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { Calendar, ArrowRight, Loader2 } from "lucide-react"
+import { ArrowRight, Loader2 } from "lucide-react"
 import { Link } from "@inertiajs/react"
 import { format } from "date-fns"
 import type { News } from "@/lib/types/news"

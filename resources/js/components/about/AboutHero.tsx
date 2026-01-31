@@ -1,5 +1,3 @@
-import React from "react";
-
 interface AboutHeroProps {
   title?: string;
   description?: string;
@@ -20,7 +18,7 @@ export default function AboutHero({
           // style={{ objectPosition: '50% 35%' }}
         />
         {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/30 to-black/90"></div>
+        <div className="absolute inset-0 bg-linear-to-b from-transparent via-black/30 to-black/90"></div>
       </div>
       
       {/* Content */}

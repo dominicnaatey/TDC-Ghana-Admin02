@@ -1,4 +1,3 @@
-import React from 'react';
 import { Head } from '@inertiajs/react';
 import ManagementHero from '@/components/management/ManagementHero';
 import ManagementMembers from '@/components/management/ManagementMembers';

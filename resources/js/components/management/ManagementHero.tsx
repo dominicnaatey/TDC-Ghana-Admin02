@@ -1,12 +1,10 @@
-import React from "react";
-
 interface ManagementHeroProps {
   title?: string;
   description?: string;
 }
 
 export default function ManagementHero({ 
-  _title = "Management Team",
+  title = "Management Team",
   description = "Meet the experienced management team driving TDC Ghana Ltd's operations and strategic initiatives in real estate development and sustainable urban planning."
 }: ManagementHeroProps) {
   return (
@@ -26,10 +24,10 @@ export default function ManagementHero({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end h-[30vh] md:h-[43vh]">
         <div className="text-center mb-8 w-full">
           <h1 className="text-4xl lg:text-5xl font-bold text-white font-serif mb-6">
-            {/* {title} */}
+            {title}
           </h1>
           <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
-            {/* {description} */}
+            {description}
           </p>
         </div>
       </div>
