@@ -124,12 +124,12 @@ export default function Show({ project }: { project: Project }) {
                 </div>
 
                 {/* Contact CTA */}
-                <div className="bg-primary/5 rounded-xl p-6 border border-primary/10">
-                  <h3 className="text-lg font-bold text-primary mb-2">Interested in this project?</h3>
-                  <p className="text-sm text-gray-600 mb-4">
-                    Contact us for more information about investment opportunities or purchase inquiries.
+                <div className="bg-gray-50 p-6 rounded-lg shadow-sm">
+                  <h3 className="text-lg font-bold text-gray-900 mb-4 font-serif">Interested in this Project?</h3>
+                  <p className="text-gray-600 mb-6">
+                    Contact our sales team to learn more about availability and pricing.
                   </p>
-                  <Link href={route('contact.index')} className="block w-full text-center bg-primary text-white py-2 rounded-md hover:bg-primary/90 transition-colors">
+                  <Link href={route('contact')} className="block w-full text-center bg-primary text-white py-2 rounded-md hover:bg-primary/90 transition-colors">
                     Contact Us
                   </Link>
                 </div>

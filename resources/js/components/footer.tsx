@@ -62,7 +62,7 @@ export default function Footer() {
                 </Link>
               </li> */}
               <li>
-                <Link href={route("serviced-plots.index")} className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("serviced-plots")} className="text-blue-100 hover:text-white transition-colors">
             Serviced Plots
           </Link>
               </li>
@@ -72,7 +72,7 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={route("downloads.index")} className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("downloads")} className="text-blue-100 hover:text-white transition-colors">
                   Downloads & Resources
                 </Link>
               </li>
@@ -82,12 +82,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href={route("about.index")} className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("about")} className="text-blue-100 hover:text-white transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href={route("contact.index")} className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("contact")} className="text-blue-100 hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>

@@ -73,19 +73,19 @@ export default function Header() {
     { name: "News", href: route("news.index") },
     // Replaced Residential Houses with Careers dropdown; keep other items
     { name: "Current Projects", href: route("projects.index") },
-    { name: "Downloads", href: route("downloads.index") },
-    { name: "Contact", href: route("contact.index") },
+    { name: "Downloads", href: route("downloads") },
+    { name: "Contact", href: route("contact") },
   ];
 
   const aboutSubmenuItems = [
-    { name: "About Us", href: route("about.index") },
-    { name: "Board of Directors", href: route("board-members.index") },
-    { name: "Management", href: route("management.index") },
-    { name: "Gallery", href: route("gallery.index") },
+    { name: "About Us", href: route("about") },
+    { name: "Board of Directors", href: route("board-members") },
+    { name: "Management", href: route("management") },
+    { name: "Gallery", href: route("gallery") },
   ];
 
   const servicedPlotsSubmenuItems = [
-    { name: "Serviced Plots", href: route("serviced-plots.index") },
+    { name: "Serviced Plots", href: route("serviced-plots") },
     {
       name: "Residential & Commercial",
       href: route("serviced-plots.residential-commercial"),
@@ -169,9 +169,9 @@ export default function Header() {
               >
                 <DropdownTrigger
                   className={`flex items-center space-x-1 text-sm font-medium transition-colors duration-200 ${
-                    isActive(route("about.index")) ||
-                    isActive(route("board-members.index")) ||
-                    isActive(route("management.index"))
+                    isActive(route("about")) ||
+                    isActive(route("board-members")) ||
+                    isActive(route("management"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}
@@ -517,7 +517,7 @@ export default function Header() {
                 <Link
                   href={navigationItems.find((i) => i.name === "Contact")!.href}
                   className={`text-base font-medium transition-colors duration-200 ${
-                    isActive("/contact")
+                    isActive(route("contact"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}

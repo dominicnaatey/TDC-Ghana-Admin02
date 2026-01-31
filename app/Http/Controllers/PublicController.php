@@ -50,7 +50,7 @@ class PublicController extends Controller
 
     public function about()
     {
-        return Inertia::render('About/Index');
+        return Inertia::render('About');
     }
 
     public function projects()
@@ -80,47 +80,47 @@ class PublicController extends Controller
 
     public function downloads()
     {
-        return Inertia::render('Downloads/Index');
+        return Inertia::render('Downloads');
     }
 
     public function contact()
     {
-        return Inertia::render('Contact/Index');
+        return Inertia::render('Contact');
     }
 
     public function gallery()
     {
-        return Inertia::render('Gallery/Index');
+        return Inertia::render('Gallery');
     }
 
     public function servicedPlots()
     {
-        return Inertia::render('ServicedPlots/Index');
+        return Inertia::render('ServicedPlots');
     }
 
     public function residentialCommercial()
     {
-        return Inertia::render('ServicedPlots/ResidentialCommercial');
+        return Inertia::render('ResidentialCommercial');
     }
 
     public function plotOptions()
     {
-        return Inertia::render('ServicedPlots/PlotOptions');
+        return Inertia::render('PlotOptions');
     }
 
     public function whyChoose()
     {
-        return Inertia::render('ServicedPlots/WhyChoose');
+        return Inertia::render('WhyChoose');
     }
 
     public function jobOpenings()
     {
-        return Inertia::render('Careers/JobOpenings');
+        return Inertia::render('JobOpenings');
     }
 
     public function consultancy()
     {
-        return Inertia::render('Careers/Consultancy');
+        return Inertia::render('Consultancy');
     }
 
     public function post(Post $post)
