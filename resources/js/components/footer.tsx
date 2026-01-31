@@ -1,4 +1,5 @@
 import { Link } from "@inertiajs/react";
+import { route } from "ziggy-js";
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Youtube, Instagram } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTiktok } from "@fortawesome/free-brands-svg-icons";
@@ -56,37 +57,37 @@ export default function Footer() {
             <h4 className="text-white font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
               {/* <li>
-                <Link href="/housing" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("projects.index")} className="text-blue-100 hover:text-white transition-colors">
                   Housing Projects
                 </Link>
               </li> */}
               <li>
-                <Link href="/serviced-plots" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("serviced-plots.index")} className="text-blue-100 hover:text-white transition-colors">
             Serviced Plots
           </Link>
               </li>
               <li>
-                <Link href="/projects" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("projects.index")} className="text-blue-100 hover:text-white transition-colors">
                   Development Projects
                 </Link>
               </li>
               <li>
-                <Link href="/downloads" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("downloads.index")} className="text-blue-100 hover:text-white transition-colors">
                   Downloads & Resources
                 </Link>
               </li>
               <li>
-                <Link href="/news" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("news.index")} className="text-blue-100 hover:text-white transition-colors">
                   News & Updates
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("about.index")} className="text-blue-100 hover:text-white transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href="/contact" className="text-blue-100 hover:text-white transition-colors">
+                <Link href={route("contact.index")} className="text-blue-100 hover:text-white transition-colors">
                   Contact Us
                 </Link>
               </li>

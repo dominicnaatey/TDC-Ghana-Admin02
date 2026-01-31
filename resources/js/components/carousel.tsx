@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import LeadershipSection from "./leadership-section";
 import { Link } from "@inertiajs/react";
+import { route } from "ziggy-js";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
@@ -320,7 +321,7 @@ const Carousel = () => {
     <div className="bg-linear-to-br from-primary/5 to-accent/5 pb-10">
       <div className="max-w-7xl mx-auto px-4 md:px-6 lg:px-8">
         <div className="flex justify-center">
-          <Link href="/gallery" className="inline-block">
+          <Link href={route('gallery.index')} className="inline-block">
             <Button className="px-6 py-3 text-sm md:text-base font-normal rounded-md shadow-md hover:shadow-lg transition-all cursor-pointer">
               <span className="">View Gallery</span>
               <ArrowRight className="ml-auto h-4 w-4" />

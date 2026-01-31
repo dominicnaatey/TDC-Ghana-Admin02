@@ -1,5 +1,9 @@
 import { Head, Link } from '@inertiajs/react';
 import { News } from '@/lib/types/news';
+import MainLayout from '@/Layouts/MainLayout';
+import { route } from 'ziggy-js';
+import { format } from 'date-fns';
+import { ChevronLeft } from 'lucide-react';
 
 interface Post extends News {
     featured_image_url?: string;
@@ -9,55 +13,69 @@ interface Post extends News {
 }
 
 export default function Show({ post }: { post: Post }) {
-    return (
-        <>
-            <Head title={post.title} />
-            <div className="min-h-screen bg-gray-100">
-                <nav className="bg-white shadow-sm">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex justify-between h-16">
-                            <div className="flex">
-                                <div className="shrink-0 flex items-center">
-                                    <Link href="/" className="font-bold text-xl text-gray-800">My App</Link>
-                                </div>
-                                <div className="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
-                                    <Link href="/" className="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                                        Home
-                                    </Link>
-                                    <Link href="/posts" className="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                                        Posts
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
+    // Helper function to resolve image URL
+    const resolveImage = (n: Post) => {
+        if (n.featured_image) return n.featured_image;
+        
+        const raw = String(n.featured_image_path ?? '').trim();
+        if (!raw) return null;
+    
+        if (/^https?:\/\//i.test(raw)) return raw;
+    
+        return raw;
+    }
 
-                <main className="py-10">
-                    <div className="max-w-4xl mx-auto sm:px-6 lg:px-8">
-                        <article className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                            {post.featured_image_url && (
-                                <img src={post.featured_image_url} alt={post.title} className="w-full h-96 object-cover" />
-                            )}
-                            <div className="p-8">
-                                <div className="flex items-center mb-4">
-                                    <span className="text-sm font-semibold bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full">{post.category?.name}</span>
-                                    <span className="text-sm text-gray-500 ml-auto">{post.published_at ? new Date(post.published_at).toLocaleDateString() : ''}</span>
-                                </div>
-                                <h1 className="text-4xl font-bold text-gray-900 mb-6">{post.title}</h1>
-                                
-                                <div className="prose max-w-none" dangerouslySetInnerHTML={{ __html: post.content || '' }} />
-                                
-                                <div className="mt-8 pt-8 border-t border-gray-200">
-                                    <Link href="/posts" className="text-indigo-600 hover:text-indigo-900 font-medium">
-                                        &larr; Back to Posts
-                                    </Link>
-                                </div>
-                            </div>
-                        </article>
+    const imageUrl = resolveImage(post);
+
+    return (
+        <MainLayout>
+            <Head title={post.title} />
+            <div className="min-h-screen bg-gray-50 py-12">
+                <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    {/* Back Link */}
+                    <div className="mb-8">
+                        <Link 
+                            href={route('news.index')} 
+                            className="inline-flex items-center text-gray-600 hover:text-primary transition-colors font-medium"
+                        >
+                            <ChevronLeft className="w-5 h-5 mr-1" />
+                            Back to News
+                        </Link>
                     </div>
+
+                    <article className="bg-white rounded-2xl overflow-hidden shadow-sm">
+                        {imageUrl && (
+                            <div className="aspect-video w-full overflow-hidden">
+                                <img 
+                                    src={imageUrl} 
+                                    alt={post.title} 
+                                    className="w-full h-full object-cover" 
+                                />
+                            </div>
+                        )}
+                        
+                        <div className="p-8 md:p-12">
+                            <div className="flex flex-wrap items-center gap-4 mb-6">
+                                <span className="text-sm font-semibold bg-primary/10 text-primary px-3 py-1 rounded-full">
+                                    {post.category?.name || 'News'}
+                                </span>
+                                <span className="text-sm text-gray-500">
+                                    {post.published_at ? format(new Date(post.published_at), 'MMMM d, yyyy') : ''}
+                                </span>
+                            </div>
+
+                            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-8 font-serif leading-tight">
+                                {post.title}
+                            </h1>
+                            
+                            <div 
+                                className="prose prose-lg max-w-none text-gray-700 prose-headings:font-serif prose-headings:text-gray-900 prose-a:text-primary prose-img:rounded-xl" 
+                                dangerouslySetInnerHTML={{ __html: post.content || '' }} 
+                            />
+                        </div>
+                    </article>
                 </main>
             </div>
-        </>
+        </MainLayout>
     );
 }

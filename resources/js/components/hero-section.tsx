@@ -3,6 +3,7 @@ import { ArrowRight, Building, Loader2 } from "lucide-react";
 import MuxPlayer from "@mux/mux-player-react";
 import { useState } from "react";
 import { Link } from "@inertiajs/react";
+import { route } from "ziggy-js";
 
 export default function HeroSection() {
   const [videoError, setVideoError] = useState(false);
@@ -34,7 +35,7 @@ export default function HeroSection() {
                 size="lg"
                 className="bg-primary hover:bg-primary/90 text-primary-foreground h-14 px-8 text-lg w-full sm:flex-1"
               >
-                <Link href="/projects">
+                <Link href={route('projects.index')}>
                   Current Projects
                   <ArrowRight className="ml-2 h-6 w-6" />
                 </Link>
@@ -45,7 +46,7 @@ export default function HeroSection() {
                 variant="outline"
                 className="border-primary text-primary hover:bg-primary hover:text-primary-foreground bg-transparent h-14 px-8 text-lg w-full sm:flex-1"
               >
-                <Link href="/contact">Contact Us</Link>
+                <Link href={route('contact.index')}>Contact Us</Link>
               </Button>
             </div>
 

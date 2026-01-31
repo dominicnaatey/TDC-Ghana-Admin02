@@ -33,7 +33,7 @@ class PublicController extends Controller
         ]);
     }
 
-    public function posts()
+    public function news()
     {
         $posts = Post::with('category:id,name')
             ->where('is_published', true)
@@ -46,6 +46,81 @@ class PublicController extends Controller
         return Inertia::render('Posts/Index', [
             'posts' => $posts,
         ]);
+    }
+
+    public function about()
+    {
+        return Inertia::render('About/Index');
+    }
+
+    public function projects()
+    {
+        $projects = Project::where('is_published', true)
+            ->orderBy('published_at', 'desc')
+            ->paginate(12)
+            ->withQueryString();
+
+        $projects->getCollection()->transform(fn ($project) => $this->transformProject($project));
+
+        return Inertia::render('Projects/Index', [
+            'projects' => $projects,
+        ]);
+    }
+
+    public function project(Project $project)
+    {
+        if (!$project->is_published) {
+            abort(404);
+        }
+
+        return Inertia::render('Projects/Show', [
+            'project' => $this->transformProject($project),
+        ]);
+    }
+
+    public function downloads()
+    {
+        return Inertia::render('Downloads/Index');
+    }
+
+    public function contact()
+    {
+        return Inertia::render('Contact/Index');
+    }
+
+    public function gallery()
+    {
+        return Inertia::render('Gallery/Index');
+    }
+
+    public function servicedPlots()
+    {
+        return Inertia::render('ServicedPlots/Index');
+    }
+
+    public function residentialCommercial()
+    {
+        return Inertia::render('ServicedPlots/ResidentialCommercial');
+    }
+
+    public function plotOptions()
+    {
+        return Inertia::render('ServicedPlots/PlotOptions');
+    }
+
+    public function whyChoose()
+    {
+        return Inertia::render('ServicedPlots/WhyChoose');
+    }
+
+    public function jobOpenings()
+    {
+        return Inertia::render('Careers/JobOpenings');
+    }
+
+    public function consultancy()
+    {
+        return Inertia::render('Careers/Consultancy');
     }
 
     public function post(Post $post)

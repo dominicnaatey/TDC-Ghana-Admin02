@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, usePage } from "@inertiajs/react";
+import { route } from "ziggy-js";
 import {
   Dropdown,
   DropdownContent,
@@ -68,39 +69,46 @@ export default function Header() {
   }, [isCompact]);
 
   const navigationItems = [
-    { name: "Home", href: "/" },
-    { name: "News", href: "/news" },
+    { name: "Home", href: route("home") },
+    { name: "News", href: route("news.index") },
     // Replaced Residential Houses with Careers dropdown; keep other items
-    { name: "Current Projects", href: "/projects" },
-    { name: "Downloads", href: "/downloads" },
-    { name: "Contact", href: "/contact" },
+    { name: "Current Projects", href: route("projects.index") },
+    { name: "Downloads", href: route("downloads.index") },
+    { name: "Contact", href: route("contact.index") },
   ];
 
   const aboutSubmenuItems = [
-    { name: "About Us", href: "/about" },
-    { name: "Board of Directors", href: "/board-of-directors" },
-    { name: "Management", href: "/management" },
-    { name: "Gallery", href: "/gallery" },
+    { name: "About Us", href: route("about.index") },
+    { name: "Board of Directors", href: route("board-members.index") },
+    { name: "Management", href: route("management.index") },
+    { name: "Gallery", href: route("gallery.index") },
   ];
 
   const servicedPlotsSubmenuItems = [
-    { name: "Serviced Plots", href: "/serviced-plots" },
+    { name: "Serviced Plots", href: route("serviced-plots.index") },
     {
       name: "Residential & Commercial",
-      href: "/serviced-plots/residential-commercial",
+      href: route("serviced-plots.residential-commercial"),
     },
     {
       name: "Plot Options & Prices",
-      href: "/serviced-plots/plot-options-prices",
+      href: route("serviced-plots.plot-options"),
     },
-    { name: "Why Choose TDC Plots", href: "/serviced-plots/why-choose-tdc" },
+    { name: "Why Choose TDC Plots", href: route("serviced-plots.why-choose") },
   ];
 
   const isActive = (href: string) => {
-    if (href === "/") {
-      return pathname === "/";
+    // route() returns full URL, so we compare pathname or check startsWith
+    try {
+        const urlObj = new URL(href);
+        // Compare pathnames to handle domain/subdir correctly
+        if (urlObj.pathname === new URL(route("home")).pathname) {
+             return pathname === "/" || pathname === "/TDC-Ghana-Admin02" || pathname === "/TDC-Ghana-Admin02/";
+        }
+        return pathname.includes(urlObj.pathname);
+    } catch (e) {
+        return false;
     }
-    return pathname.startsWith(href);
   };
 
   return (
@@ -108,7 +116,7 @@ export default function Header() {
       <div className="container mx-auto px-4">
         <div className="flex h-16 items-center justify-between">
           {/* Logo and Brand */}
-          <Link href="/" className="flex items-center space-x-3">
+          <Link href={route("home")} className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
               <img
                 src="/tdc_logo_2.png"
@@ -129,9 +137,9 @@ export default function Header() {
           >
             {/* Home Link */}
             <Link
-              href="/"
+              href={route("home")}
               className={`text-sm font-medium transition-colors duration-200 ${
-                isActive("/")
+                isActive(route("home"))
                   ? "text-accent"
                   : "text-gray-700 hover:text-accent"
               }`}
@@ -161,9 +169,9 @@ export default function Header() {
               >
                 <DropdownTrigger
                   className={`flex items-center space-x-1 text-sm font-medium transition-colors duration-200 ${
-                    isActive("/about") ||
-                    isActive("/board-of-directors") ||
-                    isActive("/management")
+                    isActive(route("about.index")) ||
+                    isActive(route("board-members.index")) ||
+                    isActive(route("management.index"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}
@@ -224,7 +232,7 @@ export default function Header() {
               >
                 <DropdownTrigger
                   className={`flex items-center space-x-1 text-sm font-medium transition-colors duration-200 ${
-                    isActive("/serviced-plots")
+                    isActive(route("serviced-plots.index"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}
@@ -299,7 +307,7 @@ export default function Header() {
               <Dropdown isOpen={isCareersDropdownOpen} setIsOpen={setIsCareersDropdownOpen}>
                 <DropdownTrigger
                   className={`flex items-center space-x-1 text-sm font-medium transition-colors duration-200 ${
-                    isActive("/careers")
+                    isActive(route("careers.job-openings")) || isActive(route("careers.consultancy"))
                       ? "text-accent"
                       : "text-gray-700 hover:text-accent"
                   }`}
@@ -321,9 +329,9 @@ export default function Header() {
                 >
                   <DropdownClose>
                     <Link
-                      href="/careers/job-openings"
+                      href={route("careers.job-openings")}
                       className={`block px-4 py-2 text-sm transition-colors duration-200 ${
-                        isActive("/careers/job-openings")
+                        isActive(route("careers.job-openings"))
                           ? "text-accent bg-gray-50"
                           : "text-gray-700 hover:text-accent hover:bg-gray-50"
                       }`}
@@ -333,9 +341,9 @@ export default function Header() {
                   </DropdownClose>
                   <DropdownClose>
                     <Link
-                      href="/careers/consultancy-service"
+                      href={route("careers.consultancy")}
                       className={`block px-4 py-2 text-sm transition-colors duration-200 ${
-                        isActive("/careers/consultancy-service")
+                        isActive(route("careers.consultancy"))
                           ? "text-accent bg-gray-50"
                           : "text-gray-700 hover:text-accent hover:bg-gray-50"
                       }`}
@@ -352,7 +360,7 @@ export default function Header() {
               <Link
                 href={navigationItems.find((i) => i.name === "Contact")!.href}
                 className={`text-sm font-medium transition-colors duration-200 ${
-                  isActive("/contact")
+                  isActive(route("contact.index"))
                     ? "text-accent"
                     : "text-gray-700 hover:text-accent"
                 }`}

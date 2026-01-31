@@ -1,5 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 import { News } from '@/lib/types/news';
+import MainLayout from '@/Layouts/MainLayout';
+import { route } from 'ziggy-js';
+import { format } from 'date-fns';
 
 interface Post extends News {
     featured_image_url?: string;
@@ -18,82 +21,98 @@ interface PaginatedPosts {
 }
 
 export default function Index({ posts }: { posts: PaginatedPosts }) {
-    return (
-        <>
-            <Head title="Posts" />
-            <div className="min-h-screen bg-gray-100">
-                <nav className="bg-white shadow-sm">
-                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                        <div className="flex justify-between h-16">
-                            <div className="flex">
-                                <div className="shrink-0 flex items-center">
-                                    <Link href="/" className="font-bold text-xl text-gray-800">My App</Link>
-                                </div>
-                                <div className="hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
-                                    <Link href="/" className="border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                                        Home
-                                    </Link>
-                                    <Link href="/posts" className="border-indigo-500 text-gray-900 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium">
-                                        Posts
-                                    </Link>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
+    // Helper function to resolve image URL
+    const resolveImage = (n: Post) => {
+        if (n.featured_image) return n.featured_image;
+        
+        const raw = String(n.featured_image_path ?? '').trim();
+        if (!raw) return "/placeholder.svg";
+    
+        if (/^https?:\/\//i.test(raw)) return raw;
+    
+        return raw;
+    }
 
-                <main className="py-10">
-                    <div className="max-w-7xl mx-auto sm:px-6 lg:px-8">
-                        <div className="px-4 sm:px-0">
-                            <h1 className="text-3xl font-bold text-gray-900 mb-8">All Posts</h1>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                                {posts.data.map((post) => (
-                                    <div key={post.id} className="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                                        {post.featured_image_url && (
-                                            <img src={post.featured_image_url} alt={post.title} className="w-full h-48 object-cover" />
-                                        )}
-                                        <div className="p-6">
-                                            <div className="flex items-center mb-2">
-                                                <span className="text-xs font-semibold bg-indigo-100 text-indigo-800 px-2 py-1 rounded">{post.category?.name}</span>
-                                                <span className="text-xs text-gray-500 ml-auto">{post.published_at ? new Date(post.published_at).toLocaleDateString() : ''}</span>
-                                            </div>
-                                            <h3 className="text-lg font-bold text-gray-900 mb-2">
-                                                <Link href={`/posts/${post.slug}`} className="hover:text-indigo-600">
-                                                    {post.title}
-                                                </Link>
-                                            </h3>
-                                            <p className="text-gray-600 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-                                            <Link href={`/posts/${post.slug}`} className="text-indigo-600 hover:text-indigo-900 text-sm font-medium">
-                                                Read more &rarr;
-                                            </Link>
-                                        </div>
+    return (
+        <MainLayout>
+            <Head title="News & Updates" />
+            
+            <div className="py-12 bg-gray-50 min-h-screen">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-12">
+                        <h1 className="text-3xl md:text-4xl font-bold text-gray-900 font-serif mb-4">News & Updates</h1>
+                        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+                            Stay informed about our latest projects, community initiatives, and development progress across Ghana.
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        {posts.data.map((post) => (
+                            <Link 
+                                key={post.id} 
+                                href={route('news.show', String(post.slug ?? '').trim().toLowerCase())}
+                                className="group flex flex-col bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+                            >
+                                <div className="aspect-video overflow-hidden">
+                                    <img 
+                                        src={resolveImage(post)} 
+                                        alt={post.title} 
+                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                    />
+                                </div>
+                                <div className="p-6 flex flex-col flex-1">
+                                    <div className="flex items-center justify-between mb-3">
+                                        <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-1 rounded-full">
+                                            {post.category?.name || 'News'}
+                                        </span>
+                                        <span className="text-xs text-gray-500">
+                                            {post.published_at ? format(new Date(post.published_at), 'MMM d, yyyy') : ''}
+                                        </span>
                                     </div>
-                                ))}
-                            </div>
-                            
-                            {/* Pagination */}
-                            <div className="mt-6">
-                                {posts.links.map((link, key) => (
+                                    <h2 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-primary transition-colors line-clamp-2">
+                                        {post.title}
+                                    </h2>
+                                    <div 
+                                        className="text-gray-600 text-sm line-clamp-3 mb-4 flex-1"
+                                        dangerouslySetInnerHTML={{ __html: post.excerpt || '' }}
+                                    />
+                                    <span className="text-primary text-sm font-medium flex items-center mt-auto">
+                                        Read more <span className="ml-1 group-hover:translate-x-1 transition-transform">&rarr;</span>
+                                    </span>
+                                </div>
+                            </Link>
+                        ))}
+                    </div>
+
+                    {/* Pagination */}
+                    {posts.links.length > 3 && (
+                        <div className="mt-12 flex justify-center">
+                            <nav className="flex items-center gap-1">
+                                {posts.links.map((link, i) => (
                                     link.url ? (
                                         <Link
-                                            key={key}
+                                            key={i}
                                             href={link.url}
-                                            className={`px-3 py-1 mr-1 mb-1 border rounded text-sm ${link.active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-gray-700 hover:bg-gray-100'}`}
+                                            className={`px-4 py-2 text-sm rounded-md transition-colors ${
+                                                link.active
+                                                    ? 'bg-primary text-white font-medium'
+                                                    : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
+                                            }`}
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     ) : (
                                         <span
-                                            key={key}
-                                            className="px-3 py-1 mr-1 mb-1 border rounded text-sm text-gray-400"
+                                            key={i}
+                                            className="px-4 py-2 text-sm text-gray-400 border border-gray-200 rounded-md bg-gray-50"
                                             dangerouslySetInnerHTML={{ __html: link.label }}
                                         />
                                     )
                                 ))}
-                            </div>
+                            </nav>
                         </div>
-                    </div>
-                </main>
+                    )}
+                </div>
             </div>
-        </>
+        </MainLayout>
     );
 }

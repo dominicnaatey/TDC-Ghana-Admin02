@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { MapPin, Calendar, ArrowRight } from "lucide-react"
 import { Link } from "@inertiajs/react"
+import { route } from "ziggy-js"
 import { format } from "date-fns"
 
 interface Project {
@@ -36,7 +37,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
         <div className="max-w-6xl mx-auto">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
             {featuredProjects.map((project) => (
-              <Link key={project.id} href={`/projects/${project.slug}`} className="group">
+              <Link key={project.id} href={route('projects.show', project.slug)} className="group">
                 <article className="space-y-4">
                   {project.featured_image && (
                     <div className="aspect-2/1 overflow-hidden rounded-md">
