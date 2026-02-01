@@ -3,10 +3,7 @@ interface BoardHeroProps {
   description?: string;
 }
 
-export default function BoardHero({
-  title = "Board of Directors",
-  description = "Meet the distinguished leaders guiding TDC Ghana Ltd towards excellence in real estate development and sustainable urban planning."
-}: BoardHeroProps) {
+export default function BoardHero() {
   return (
     <section className="relative  overflow-hidden">
       {/* Background Image */}
