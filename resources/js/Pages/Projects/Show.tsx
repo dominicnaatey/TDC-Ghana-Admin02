@@ -4,6 +4,7 @@ import { route } from 'ziggy-js';
 import { format } from 'date-fns';
 import { ChevronLeft, MapPin, Calendar, Activity, Info } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { asset } from "@/lib/utils";
 
 interface Project {
   id: number;
@@ -40,7 +41,7 @@ export default function Show({ project }: { project: Project }) {
             {/* Hero Image */}
             <div className="relative h-64 md:h-96 w-full">
               <img 
-                src={project.featured_image || "/placeholder.svg"} 
+                src={project.featured_image ? asset(project.featured_image) : asset("/placeholder.svg")} 
                 alt={project.title} 
                 className="w-full h-full object-cover" 
               />

@@ -3,6 +3,7 @@ import { News } from '@/lib/types/news';
 import MainLayout from '@/Layouts/MainLayout';
 import { route } from 'ziggy-js';
 import { format } from 'date-fns';
+import { asset } from "@/lib/utils";
 
 interface Post extends News {
     featured_image_url?: string;
@@ -26,11 +27,11 @@ export default function Index({ posts }: { posts: PaginatedPosts }) {
         if (n.featured_image) return n.featured_image;
         
         const raw = String(n.featured_image_path ?? '').trim();
-        if (!raw) return "/placeholder.svg";
+        if (!raw) return asset("/placeholder.svg");
     
         if (/^https?:\/\//i.test(raw)) return raw;
     
-        return raw;
+        return asset(raw);
     }
 
     return (

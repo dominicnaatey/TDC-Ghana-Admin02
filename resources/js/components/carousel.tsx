@@ -4,6 +4,7 @@ import { Link } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import { asset } from "@/lib/utils";
 
 interface CarouselItem {
   src: string;
@@ -234,7 +235,7 @@ const Carousel = () => {
                 }}
               >
                 <img
-                  src={item.src}
+                  src={asset(item.src)}
                   className="absolute block w-full h-full object-cover"
                   alt={`Slide ${index + 1}`}
                 />

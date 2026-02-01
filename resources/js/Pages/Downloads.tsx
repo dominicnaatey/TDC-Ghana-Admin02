@@ -5,6 +5,7 @@ import MainLayout from '@/Layouts/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { FileText, Download, Calendar, Eye } from "lucide-react"
+import { asset } from "@/lib/utils"
 
 const documentCategories = [
   {
@@ -51,7 +52,7 @@ export default function Downloads({ baseUrl }: { baseUrl: string }) {
           {/* Background Image */}
           <div className="absolute inset-0">
             <img
-              src="/bg-primary.jpg"
+              src={asset("/bg-primary.jpg")}
               alt="TDC Ghana Building"
               className="w-full h-full object-cover object-center"
             />

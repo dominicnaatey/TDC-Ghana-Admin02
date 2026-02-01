@@ -48,7 +48,7 @@ export default function Index({ projects }: { projects: PaginatedProjects }) {
               >
                 <div className="aspect-video overflow-hidden">
                   <img 
-                    src={project.featured_image || "/placeholder.svg"} 
+                    src={project.featured_image ? asset(project.featured_image) : asset("/placeholder.svg")} 
                     alt={project.title} 
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />

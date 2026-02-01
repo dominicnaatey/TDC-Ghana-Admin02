@@ -4,6 +4,7 @@ import { MapPin, Calendar, ArrowRight } from "lucide-react"
 import { Link } from "@inertiajs/react"
 import { route } from "ziggy-js"
 import { format } from "date-fns"
+import { asset } from "@/lib/utils"
 
 interface Project {
   id: number;
@@ -42,7 +43,7 @@ export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
                   {project.featured_image && (
                     <div className="aspect-2/1 overflow-hidden rounded-md">
                       <img
-                        src={project.featured_image || "/placeholder.svg"}
+                        src={asset(project.featured_image)}
                         alt={project.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />

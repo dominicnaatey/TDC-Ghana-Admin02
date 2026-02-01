@@ -4,6 +4,7 @@ import { Link } from "@inertiajs/react"
 import { route } from "ziggy-js"
 import { format } from "date-fns"
 import type { News } from "@/lib/types/news"
+import { asset } from "@/lib/utils"
 
 interface NewsSectionProps {
   news: News[];
@@ -26,7 +27,7 @@ export default function NewsSection({ news }: NewsSectionProps) {
     // Absolute http(s) URLs: use as-is
     if (/^https?:\/\//i.test(raw)) return raw
 
-    return raw;
+    return asset(raw);
   }
 
   return (

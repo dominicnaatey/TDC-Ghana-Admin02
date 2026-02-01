@@ -21,7 +21,8 @@ export default function BoardMembersPage({ members }: Props) {
         <MainLayout>
             <Head title="Board of Directors | TDC Ghana Ltd" />
             <BoardHero />
-            <BoardMembers members={members} />
+
+            <BoardMembers data={members} />
         </MainLayout>
     );
 }

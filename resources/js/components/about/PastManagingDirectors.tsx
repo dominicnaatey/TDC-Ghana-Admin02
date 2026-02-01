@@ -42,7 +42,7 @@ export default function PastManagingDirectors() {
               className="relative w-full aspect-square rounded-lg overflow-hidden bg-muted flex items-center justify-center"
             >
               <img
-                src={src}
+                src={asset(src)}
                 alt={`Past Managing Director ${idx + 1}`}
                 className="absolute inset-0 object-contain w-full h-full"
               />

@@ -1,3 +1,5 @@
+import { asset } from "@/lib/utils";
+
 interface ManagementHeroProps {
   title?: string;
   description?: string;
@@ -12,7 +14,7 @@ export default function ManagementHero({
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/bg-primary.jpg"
+          src={asset("/bg-primary.jpg")}
           alt="TDC Ghana Management Team"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />

@@ -56,7 +56,7 @@ export default function ManagementMembers({ members }: Props) {
             >
               <div className="relative aspect-3/4 w-full overflow-hidden">
                 <img
-                  src={member.image}
+                  src={asset(member.image)}
                   alt={member.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -81,7 +81,7 @@ export default function ManagementMembers({ members }: Props) {
             <div className="flex flex-col md:flex-row">
               <div className="w-full md:w-2/5 relative h-64 md:h-auto">
                 <img
-                  src={selectedMember.image}
+                  src={asset(selectedMember.image)}
                   alt={selectedMember.name}
                   className="w-full h-full object-cover absolute inset-0"
                 />

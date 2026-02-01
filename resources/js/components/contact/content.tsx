@@ -65,7 +65,7 @@ export default function ContactContent() {
           {/* Background Image */}
           <div className="absolute inset-0">
             <img
-              src="/bg-primary.jpg"
+              src={asset("/bg-primary.jpg")}
               alt="TDC Ghana Building"
               className="w-full h-full object-cover object-center"
             />

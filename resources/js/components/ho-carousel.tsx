@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { asset } from "@/lib/utils";
 
 interface CarouselItem {
   src: string;
@@ -61,7 +62,7 @@ const HoCarousel = () => {
                 style={{ transitionDelay: index === currentSlide ? "0ms" : "100ms" }}
               >
                 <img
-                  src={item.src}
+                  src={asset(item.src)}
                   className="absolute block w-full h-full object-cover"
                   alt={item.caption || `Slide ${index + 1}`}
                 />

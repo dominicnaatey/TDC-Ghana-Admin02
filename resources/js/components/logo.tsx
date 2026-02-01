@@ -1,8 +1,10 @@
-export function Logo() {
+import { asset } from "@/lib/utils";
+
+export const Logo = () => {
   return (
-    <div className="relative h-8 max-w-[10.847rem]">
+    <div className="flex items-center gap-2">
       <img
-        src="/tdc_logo.png"
+        src={asset("/tdc_logo.png")}
         width={173}
         height={32}
         className="object-contain"

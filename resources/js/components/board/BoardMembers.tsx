@@ -1,6 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
+import { asset } from "@/lib/utils";
 import {
   Dialog,
   DialogContent,
@@ -295,7 +296,7 @@ export default function BoardMembers() {
                 <div className="flex flex-col md:flex-row items-start py-8 px-4 sm:py-12 sm:px-6 md:py-16 md:px-8 lg:px-12">
                   <div className="md:w-1/3  mb-6 md:mb-0 md:mr-12 flex-shrink-0">
                     <img
-                      src={selectedMember.image}
+                      src={asset(selectedMember.image)}
                       alt={`Portrait of ${titleCaseName(selectedMember.name)}`}
                       className="rounded-lg shadow-md w-full aspect-[14/15] object-cover object-top"
                     />

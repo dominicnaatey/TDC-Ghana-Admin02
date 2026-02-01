@@ -1,3 +1,5 @@
+import { asset } from "@/lib/utils";
+
 interface AboutHeroProps {
   title?: string;
   description?: string;
@@ -12,7 +14,7 @@ export default function AboutHero({
       {/* Background Image */}
       <div className="absolute inset-0">
         <img
-          src="/bg-primary.jpg"
+          src={asset("/bg-primary.jpg")}
           alt="TDC Ghana Building"
           className="absolute inset-0 w-full h-full object-cover object-center"
           // style={{ objectPosition: '50% 35%' }}

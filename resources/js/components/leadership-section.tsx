@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { asset } from "@/lib/utils";
 
 type Leader = {
   name: string;
@@ -91,7 +92,7 @@ const LeaderCard = ({ leader, aspectRatio = "4 / 5" }: { leader: Leader; aspectR
           style={{ width: '100%', aspectRatio }}
         >
           <img
-            src={hadError ? "/placeholder.svg" : leader.imageSrc}
+            src={hadError ? asset("/placeholder.svg") : asset(leader.imageSrc)}
             alt={`Portrait of ${leader.name}`}
             className="absolute inset-0 w-full h-full object-cover"
             onError={() => setHadError(true)}

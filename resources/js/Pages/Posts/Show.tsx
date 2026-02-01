@@ -4,6 +4,7 @@ import MainLayout from '@/Layouts/MainLayout';
 import { route } from 'ziggy-js';
 import { format } from 'date-fns';
 import { ChevronLeft } from 'lucide-react';
+import { asset } from "@/lib/utils";
 
 interface Post extends News {
     featured_image_url?: string;
@@ -21,9 +22,9 @@ export default function Show({ post }: { post: Post }) {
         if (!raw) return null;
     
         if (/^https?:\/\//i.test(raw)) return raw;
-    
-        return raw;
-    }
+
+    return asset(raw);
+}
 
     const imageUrl = resolveImage(post);
 

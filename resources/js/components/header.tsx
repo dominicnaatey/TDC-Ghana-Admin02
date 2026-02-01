@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { route } from "ziggy-js";
+import { asset } from "@/lib/utils";
 import {
   Dropdown,
   DropdownContent,
@@ -119,7 +120,7 @@ export default function Header() {
           <Link href={route("home")} className="flex items-center space-x-3">
             <div className="flex items-center space-x-2">
               <img
-                src="/tdc_logo_2.png"
+                src={asset("/tdc_logo_2.png")}
                 alt="TDC Ghana Logo"
                 className="h-12 w-auto"
               />

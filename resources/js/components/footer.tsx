@@ -3,6 +3,7 @@ import { route } from "ziggy-js";
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Youtube, Instagram } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTiktok } from "@fortawesome/free-brands-svg-icons";
+import { asset } from "@/lib/utils";
 
 export default function Footer() {
   return (
@@ -14,7 +15,7 @@ export default function Footer() {
             <div className="flex items-center space-x-3 mb-4">
               <div className="w-10 h-10 relative">
                 <img
-                  src="/tdc_logo.png"
+                  src={asset("/tdc_logo.png")}
                   alt="TDC Ghana Ltd Logo"
                   width={40}
                   height={40}
