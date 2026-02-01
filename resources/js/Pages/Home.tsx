@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import MainLayout from '@/layouts/MainLayout';
+import MainLayout from '@/Layouts/MainLayout';
 import HeroSection from '@/components/hero-section';
 import FeaturedProjects from '@/components/featured-projects';
 import NewsSection from '@/components/news-section';
