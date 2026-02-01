@@ -80,7 +80,9 @@ class PublicController extends Controller
 
     public function downloads()
     {
-        return Inertia::render('Downloads');
+        return Inertia::render('Downloads', [
+            'baseUrl' => url('/')
+        ]);
     }
 
     public function contact()

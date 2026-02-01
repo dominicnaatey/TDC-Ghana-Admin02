@@ -42,7 +42,7 @@ const documentCategories = [
   },
 ]
 
-export default function Downloads() {
+export default function Downloads({ baseUrl }: { baseUrl: string }) {
   return (
     <MainLayout>
       <Head title="Downloads" />
@@ -110,7 +110,7 @@ export default function Downloads() {
                           <Button 
                             variant="outline" 
                             size="sm"
-                            onClick={() => window.open(`/documents/${doc.filename}`, '_blank')}
+                            onClick={() => window.open(`${baseUrl}/documents/${encodeURIComponent(doc.filename)}`, '_blank')}
                           >
                             <Eye className="w-4 h-4 mr-2" />
                             Preview
@@ -120,7 +120,7 @@ export default function Downloads() {
                             className="bg-primary hover:bg-primary/90 text-primary-foreground"
                             onClick={() => {
                               const link = document.createElement('a');
-                              link.href = `/documents/${doc.filename}`;
+                              link.href = `${baseUrl}/documents/${encodeURIComponent(doc.filename)}`;
                               link.download = doc.filename;
                               document.body.appendChild(link);
                               link.click();
