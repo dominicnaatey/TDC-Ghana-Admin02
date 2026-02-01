@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { useState } from "react";
 
-interface BoardMember {
+export interface BoardMember {
   id: number;
   name: string;
   position: string;
@@ -173,7 +173,13 @@ const boardMembers: BoardMember[] = [
   },
 ];
 
-export default function BoardMembers() {
+interface BoardMembersProps {
+  data?: BoardMember[];
+}
+
+export default function BoardMembers({ data }: BoardMembersProps = {}) {
+  const members = (data && data.length > 0) ? data : boardMembers;
+
   const [selectedMember, setSelectedMember] = useState<BoardMember | null>(
     null
   );
@@ -201,7 +207,7 @@ export default function BoardMembers() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 lg:gap-8">
-          {boardMembers.map((member) => (
+          {members.map((member) => (
             <div
               key={member.id}
               className="text-center cursor-pointer group"
