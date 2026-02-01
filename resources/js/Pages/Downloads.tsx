@@ -1,5 +1,5 @@
 import { Head } from '@inertiajs/react';
-import MainLayout from '@/Layouts/MainLayout';
+import MainLayout from '@/layouts/MainLayout';
 
 export default function Downloads() {
   return (
