@@ -3,7 +3,7 @@ interface BoardHeroProps {
   description?: string;
 }
 
-export default function BoardHero({ 
+export default function BoardHero({
   title = "Board of Directors",
   description = "Meet the distinguished leaders guiding TDC Ghana Ltd towards excellence in real estate development and sustainable urban planning."
 }: BoardHeroProps) {
@@ -24,10 +24,10 @@ export default function BoardHero({
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end h-[30vh] md:h-[43vh]">
         <div className="text-center w-full">
           <h1 className="text-4xl lg:text-5xl font-bold text-white font-serif">
-            {title}
+            {/* {title} */}
           </h1>
           <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
-            {description}
+            {/* {description} */}
           </p>
         </div>
       </div>
