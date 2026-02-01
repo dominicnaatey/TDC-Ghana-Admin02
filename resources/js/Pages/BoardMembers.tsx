@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import MainLayout from '@/Layouts/MainLayout';
 import BoardHero from '@/components/board/BoardHero';
 import BoardMembers from '@/components/board/BoardMembers';
 
@@ -15,14 +16,12 @@ interface Props {
     members: BoardMember[];
 }
 
-export default function Index({ members }: Props) {
+export default function BoardMembersPage({ members }: Props) {
     return (
-        <>
+        <MainLayout>
             <Head title="Board of Directors | TDC Ghana Ltd" />
-            <main className="min-h-screen">
-                <BoardHero />
-                <BoardMembers members={members} />
-            </main>
-        </>
+            <BoardHero />
+            <BoardMembers members={members} />
+        </MainLayout>
     );
 }

@@ -1,4 +1,5 @@
 import { Head } from '@inertiajs/react';
+import MainLayout from '@/Layouts/MainLayout';
 import ManagementHero from '@/components/management/ManagementHero';
 import ManagementMembers from '@/components/management/ManagementMembers';
 
@@ -15,14 +16,12 @@ interface Props {
     members: ManagementMember[];
 }
 
-export default function Index({ members }: Props) {
+export default function Management({ members }: Props) {
     return (
-        <>
+        <MainLayout>
             <Head title="Management Team | TDC Ghana Ltd" />
-            <main className="min-h-screen">
-                <ManagementHero />
-                <ManagementMembers members={members} />
-            </main>
-        </>
+            <ManagementHero />
+            <ManagementMembers members={members} />
+        </MainLayout>
     );
 }
