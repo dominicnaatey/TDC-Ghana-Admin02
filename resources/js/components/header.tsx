@@ -416,9 +416,9 @@ export default function Header() {
               >
               {/* Home Link */}
               <Link
-                href="/"
+                href={route("home")}
                 className={`text-base font-medium transition-colors duration-200 ${
-                  isActive("/")
+                  isActive(route("home"))
                     ? "text-accent"
                     : "text-gray-700 hover:text-accent"
                 }`}
@@ -494,8 +494,8 @@ export default function Header() {
                   Careers
                 </div>
                 {[
-                  { name: "Job Openings", href: "/careers/job-openings" },
-                  { name: "Consultancy Service", href: "/careers/consultancy-service" },
+                  { name: "Job Openings", href: route("careers.job-openings") },
+                  { name: "Consultancy Service", href: route("careers.consultancy") },
                 ].map((item) => (
                   <Link
                     key={item.name}
