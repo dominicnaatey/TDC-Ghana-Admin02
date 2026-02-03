@@ -76,7 +76,7 @@ export default function Index() {
                 >
                   <article className="space-y-4">
                     {project.featured_image && (
-                      <div className="aspect-[2/1] overflow-hidden rounded-md">
+                      <div className="aspect-2/1 overflow-hidden rounded-md">
                         <img
                           src={project.featured_image ? asset(project.featured_image) : asset("/placeholder.svg")}
                           alt={project.title}

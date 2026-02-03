@@ -1,17 +1,18 @@
 import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
+import ConsultancyServiceClient from "@/components/careers/ConsultancyServiceClient";
 
-export default function Consultancy() {
+export default function ConsultancyServicePage() {
   return (
     <MainLayout>
-      <Head title="Consultancy Service" />
-      <div className="py-20 px-4 max-w-7xl mx-auto text-center">
-        <h1 className="text-4xl font-bold mb-6 font-serif">Consultancy Service</h1>
-        <p className="text-lg text-gray-600">Expert advice and services for your development projects.</p>
-        <div className="mt-12 p-12 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-          <p className="text-gray-500 italic">Service details coming soon...</p>
-        </div>
-      </div>
+      <Head>
+        <title>Consultancy Services | TDC Ghana</title>
+        <meta name="description" content="Professional consulting services for housing, land development, and urban planning. Explore services, pricing, and inquire directly." />
+        <meta property="og:title" content="Consultancy Services | TDC Ghana" />
+        <meta property="og:description" content="Professional consulting services for housing and land development." />
+        <meta property="og:type" content="website" />
+      </Head>
+      <ConsultancyServiceClient />
     </MainLayout>
   );
 }

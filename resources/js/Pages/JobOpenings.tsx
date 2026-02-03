@@ -1,17 +1,18 @@
 import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
+import JobOpeningsClient from "@/components/careers/JobOpeningsClient";
 
-export default function JobOpenings() {
+export default function JobOpeningsPage() {
   return (
     <MainLayout>
-      <Head title="Job Openings" />
-      <div className="py-20 px-4 max-w-7xl mx-auto text-center">
-        <h1 className="text-4xl font-bold mb-6 font-serif">Job Openings</h1>
-        <p className="text-lg text-gray-600">Join our team and help build the future of Ghana.</p>
-        <div className="mt-12 p-12 bg-gray-50 rounded-lg border border-dashed border-gray-300">
-          <p className="text-gray-500 italic">No current vacancies. Please check back later.</p>
-        </div>
-      </div>
+      <Head>
+        <title>Job Openings | TDC Ghana</title>
+        <meta name="description" content="Explore current job opportunities at TDC Ghana. Filter by department, location, or job type and apply online." />
+        <meta property="og:title" content="Job Openings | TDC Ghana" />
+        <meta property="og:description" content="Explore current job opportunities at TDC Ghana." />
+        <meta property="og:type" content="website" />
+      </Head>
+      <JobOpeningsClient />
     </MainLayout>
   );
 }
