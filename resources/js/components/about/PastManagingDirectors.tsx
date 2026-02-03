@@ -1,3 +1,5 @@
+import { asset } from "@/lib/utils";
+
 export default function PastManagingDirectors() {
   const images = [
     "/pastmds/1.jpg",
