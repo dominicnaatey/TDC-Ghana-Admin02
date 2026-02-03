@@ -197,7 +197,13 @@ class PublicController extends Controller
     private function transformMember($member)
     {
         $data = $member->toArray();
-        $data['image'] = $member->image_path ? Storage::url($member->image_path) : null;
+        
+        if ($member->image_path && str_starts_with($member->image_path, 'management/')) {
+            $data['image'] = '/images/' . $member->image_path;
+        } else {
+            $data['image'] = $member->image_path ? Storage::url($member->image_path) : null;
+        }
+
         return $data;
     }
 }

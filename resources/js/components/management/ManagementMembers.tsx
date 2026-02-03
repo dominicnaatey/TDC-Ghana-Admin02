@@ -7,6 +7,7 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { asset } from "@/lib/utils";
 
 interface ManagementMember {
   id: number;
