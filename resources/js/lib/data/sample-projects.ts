@@ -468,5 +468,17 @@ export function getFeaturedProjects() {
 
 export function getProjectBySlug(slug: string) {
   const norm = String(slug || '').trim().toLowerCase();
-  return sampleProjects.find((project) => project.slug.toLowerCase() === norm);
+  return sampleProjects.find(
+    (project) => String(project.slug || '').trim().toLowerCase() === norm
+  );
+}
+
+export function getProjectsByType(type: string) {
+  return sampleProjects.filter((project) => project.project_type === type);
+}
+
+export function getProjectsByStatus(
+  status: "completed" | "ongoing" | "planning"
+) {
+  return sampleProjects.filter((project) => project.status === status);
 }

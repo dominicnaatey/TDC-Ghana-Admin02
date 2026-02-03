@@ -67,14 +67,12 @@ class PublicController extends Controller
         ]);
     }
 
-    public function project(Project $project)
+    public function project($slug)
     {
-        if (!$project->is_published) {
-            abort(404);
-        }
-
+        // Pass the slug to the view, let the frontend handle the data lookup from sample-projects.ts
         return Inertia::render('Projects/Show', [
-            'project' => $this->transformProject($project),
+            'slug' => $slug,
+            'project' => null, // Optional: pass null or try to find it if you want hybrid approach
         ]);
     }
 

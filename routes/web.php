@@ -19,7 +19,7 @@ Route::get('/gallery/{slug}', [PublicController::class, 'galleryAlbum'])->name('
 
 // Projects
 Route::get('/projects', [PublicController::class, 'projects'])->name('projects.index');
-Route::get('/projects/{project:slug}', [PublicController::class, 'project'])->name('projects.show');
+Route::get('/projects/{slug}', [PublicController::class, 'project'])->name('projects.show');
 
 // Serviced Plots
 Route::get('/serviced-plots', [PublicController::class, 'servicedPlots'])->name('serviced-plots');
