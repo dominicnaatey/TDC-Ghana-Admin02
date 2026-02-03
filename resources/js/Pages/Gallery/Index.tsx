@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 import MainLayout from '@/Layouts/MainLayout';
 import { getAllAlbums } from '@/lib/data/sample-gallery';
 import { asset } from '@/lib/utils';
@@ -24,7 +25,7 @@ export default function Gallery() {
             {albums.map((album, idx) => (
               <Link
                 key={idx}
-                href={`/gallery/${album.slug}`}
+                href={route('gallery.album', album.slug)}
                 className="group relative overflow-hidden rounded-lg shadow-lg transition-all duration-300 hover:shadow-2xl hover:-translate-y-1"
               >
                 <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent pointer-events-none z-10"></div>

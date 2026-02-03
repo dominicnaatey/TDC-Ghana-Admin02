@@ -90,12 +90,12 @@ class PublicController extends Controller
 
     public function gallery()
     {
-        return Inertia::render('Gallery');
+        return Inertia::render('Gallery/Index');
     }
 
     public function galleryAlbum($slug)
     {
-        return Inertia::render('GalleryAlbum', [
+        return Inertia::render('Gallery/Show', [
             'slug' => $slug
         ]);
     }

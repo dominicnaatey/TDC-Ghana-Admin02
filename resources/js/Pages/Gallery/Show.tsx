@@ -1,4 +1,5 @@
 import { Head, Link } from '@inertiajs/react';
+import { route } from 'ziggy-js';
 import MainLayout from '@/Layouts/MainLayout';
 import LightboxGallery from '@/components/gallery/LightboxGallery';
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,7 @@ export default function GalleryAlbum({ slug }: { slug: string }) {
       <MainLayout>
         <div className="py-20 px-4 text-center">
           <h1 className="text-2xl font-bold mb-4">Album Not Found</h1>
-          <Link href="/gallery" className="text-blue-600 hover:underline">
+          <Link href={route('gallery')} className="text-blue-600 hover:underline">
             Back to Gallery
           </Link>
         </div>
@@ -32,7 +33,7 @@ export default function GalleryAlbum({ slug }: { slug: string }) {
         <div className="pt-4">
           <div className="max-w-7xl mx-auto px-4 md:px-8 py-2">
             <Button variant="ghost" asChild className="text-gray-600 hover:text-accent hover:bg-transparent p-0 h-auto">
-              <Link href="/gallery">
+              <Link href={route('gallery')}>
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Gallery
               </Link>

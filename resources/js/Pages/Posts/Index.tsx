@@ -24,7 +24,7 @@ interface PaginatedPosts {
 export default function Index({ posts }: { posts: PaginatedPosts }) {
     // Helper function to resolve image URL
     const resolveImage = (n: Post) => {
-        if (n.featured_image) return n.featured_image;
+        if (n.featured_image_url) return n.featured_image_url;
         
         const raw = String(n.featured_image_path ?? '').trim();
         if (!raw) return asset("/placeholder.svg");
