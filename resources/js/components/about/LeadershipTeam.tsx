@@ -1,6 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { leadership } from "@/lib/data/about-data";
+import { asset } from "@/lib/utils";
 
 export default function LeadershipTeam() {
   return (
