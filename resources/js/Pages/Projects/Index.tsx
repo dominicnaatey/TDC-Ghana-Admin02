@@ -4,6 +4,7 @@ import { route } from 'ziggy-js';
 import { format } from 'date-fns';
 import { MapPin, Calendar } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { asset } from '@/lib/utils';
 
 interface Project {
   id: number;

@@ -62,7 +62,7 @@ export const sampleProjects: Project[] = [
     completion_date: "2026-02-28",
     budget: 85000000,
     beneficiaries: 0,
-    featured_image: "/projects/project1/1.jpg",
+    featured_image: "/images/projects/project1/1.jpg",
     project_type: "Infrastructure",
     featured: true,
     facilities: [
@@ -88,12 +88,12 @@ export const sampleProjects: Project[] = [
       "Cafeteria/Restaurant space to complement Conference Facility",
     ],
     image_collection: [
-      "/projects/project1/2.jpg",
-      "/projects/project1/3.jpg",
-      "/projects/project1/4.jpg",
-      "/projects/project1/5.jpg",
-      "/projects/project1/6.jpg",
-      "/projects/project1/7.jpg",
+      "/images/projects/project1/2.jpg",
+      "/images/projects/project1/3.jpg",
+      "/images/projects/project1/4.jpg",
+      "/images/projects/project1/5.jpg",
+      "/images/projects/project1/6.jpg",
+      "/images/projects/project1/7.jpg",
     ],
   },
   {
@@ -108,7 +108,7 @@ export const sampleProjects: Project[] = [
     completion_date: "2025-12-31",
     budget: 15000000,
     beneficiaries: 0,
-    featured_image: "/projects/project3/1.jpg",
+    featured_image: "/images/projects/project3/1.jpg",
     project_type: "Housing",
     featured: true,
     announcement:
@@ -143,11 +143,11 @@ export const sampleProjects: Project[] = [
       whatsapp: "+233552569887",
     },
     image_collection: [
-      "/projects/project3/2.jpg",
-      "/projects/project3/3.jpg",
-      "/projects/project3/4.jpg",
-      "/projects/project5/2.jpg", 
-      "/projects/project5/3.jpg"
+      "/images/projects/project3/2.jpg",
+      "/images/projects/project3/3.jpg",
+      "/images/projects/project3/4.jpg",
+      "/images/projects/project5/2.jpg", 
+      "/images/projects/project5/3.jpg"
     ],
   },
   {
@@ -163,7 +163,7 @@ export const sampleProjects: Project[] = [
     completion_date: "2026-12-31",
     budget: 50000000,
     beneficiaries: 0,
-    featured_image: "/projects/project2/1.jpg",
+    featured_image: "/images/projects/project2/1.jpg",
     project_type: "Housing",
     featured: true,
     phase_info: {
@@ -182,7 +182,7 @@ export const sampleProjects: Project[] = [
       "Children's Playground",
       "Supermarkets and Retail Stores provided",
     ],
-    image_collection: ["/projects/project2/2.jpg", "/projects/project2/3.jpg"],
+    image_collection: ["/images/projects/project2/2.jpg", "/images/projects/project2/3.jpg"],
   },
   {
     id: 4,
@@ -197,7 +197,7 @@ export const sampleProjects: Project[] = [
     completion_date: "2025-06-30",
     budget: 8000000,
     beneficiaries: 0,
-    featured_image: "/projects/project4/1.JPG",
+    featured_image: "/images/projects/project4/1.JPG",
     project_type: "Hospitality",
     featured: true,
     highlights:
@@ -214,21 +214,21 @@ export const sampleProjects: Project[] = [
       "Dedicated laundry area",
     ],
     image_collection: [
-      "/projects/project4/2.JPG",
-      "/projects/project4/2.JPG",
-      "/projects/project4/3.JPG",
-      "/projects/project4/4.JPG",
-      "/projects/project4/5.JPG",
-      "/projects/project4/6.JPG",
-      "/projects/project4/7.JPG",
-      "/projects/project4/8.JPG",
-      "/projects/project4/9.JPG",
-      "/projects/project4/10.JPG",
-      "/projects/project4/11.JPG",
-      "/projects/project4/12.JPG",
-      "/projects/project4/13.JPG",
-      "/projects/project4/14.JPG",
-      "/projects/project4/15.JPG",
+      "/images/projects/project4/2.JPG",
+      "/images/projects/project4/2.JPG",
+      "/images/projects/project4/3.JPG",
+      "/images/projects/project4/4.JPG",
+      "/images/projects/project4/5.JPG",
+      "/images/projects/project4/6.JPG",
+      "/images/projects/project4/7.JPG",
+      "/images/projects/project4/8.JPG",
+      "/images/projects/project4/9.JPG",
+      "/images/projects/project4/10.JPG",
+      "/images/projects/project4/11.JPG",
+      "/images/projects/project4/12.JPG",
+      "/images/projects/project4/13.JPG",
+      "/images/projects/project4/14.JPG",
+      "/images/projects/project4/15.JPG",
     ],
   },
   // {
@@ -243,10 +243,10 @@ export const sampleProjects: Project[] = [
   //   completion_date: "2026-12-31",
   //   budget: 0,
   //   beneficiaries: 0,
-  //   featured_image: "/projects/project5/1.jpg",
+  //   featured_image: "/images/projects/project5/1.jpg",
   //   project_type: "Housing",
   //   featured: false,
-  //   image_collection: ["/projects/project5/2.jpg", "/projects/project5/3.jpg"],
+  //   image_collection: ["/images/projects/project5/2.jpg", "/images/projects/project5/3.jpg"],
   // },
   {
     id: 6,
@@ -260,17 +260,17 @@ export const sampleProjects: Project[] = [
     completion_date: "2026-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project6/site 3, 15 storey 3d/1.jpg",
+    featured_image: "/images/projects/project6/site 3, 15 storey 3d/1.jpg",
     project_type: "Housing",
     featured: false,
     image_collection: [
-      "/projects/project6/FLOOR PLANS/1.jpg",
-      "/projects/project6/FLOOR PLANS/2.jpg",
-      "/projects/project6/FLOOR PLANS/3.jpg",
-      "/projects/project6/FLOOR PLANS/4.jpg",
-      "/projects/project6/site 3, 15 storey 3d/1.jpg",
-      "/projects/project6/site 3, 15 storey 3d/2.jpg",
-      "/projects/project6/site 3, 15 storey 3d/3.png",
+      "/images/projects/project6/FLOOR PLANS/1.jpg",
+      "/images/projects/project6/FLOOR PLANS/2.jpg",
+      "/images/projects/project6/FLOOR PLANS/3.jpg",
+      "/images/projects/project6/FLOOR PLANS/4.jpg",
+      "/images/projects/project6/site 3, 15 storey 3d/1.jpg",
+      "/images/projects/project6/site 3, 15 storey 3d/2.jpg",
+      "/images/projects/project6/site 3, 15 storey 3d/3.png",
     ],
   },
   {
@@ -285,10 +285,10 @@ export const sampleProjects: Project[] = [
     completion_date: "2025-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project7/1.jpg",
+    featured_image: "/images/projects/project7/1.jpg",
     project_type: "Community",
     featured: false,
-    image_collection: ["/projects/project7/2.jpg", "/projects/project7/3.jpg"],
+    image_collection: ["/images/projects/project7/2.jpg", "/images/projects/project7/3.jpg"],
   },
   {
     id: 8,
@@ -302,15 +302,15 @@ export const sampleProjects: Project[] = [
     completion_date: "2026-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project8/kaizer 3ds/1.jpg",
+    featured_image: "/images/projects/project8/kaizer 3ds/1.jpg",
     project_type: "Housing",
     featured: false,
     image_collection: [
-      "/projects/project8/floor plans/1.jpg",
-      "/projects/project8/floor plans/2.jpg",
-      "/projects/project8/kaizer 3ds/1.jpg",
-      "/projects/project8/kaizer 3ds/2.jpg",
-      "/projects/project8/kaizer 3ds/3.jpg",
+      "/images/projects/project8/floor plans/1.jpg",
+      "/images/projects/project8/floor plans/2.jpg",
+      "/images/projects/project8/kaizer 3ds/1.jpg",
+      "/images/projects/project8/kaizer 3ds/2.jpg",
+      "/images/projects/project8/kaizer 3ds/3.jpg",
     ],
   },
   {
@@ -354,7 +354,7 @@ Your exclusive gateway to a lifestyle of elegance, comfort, and unmatched views 
     completion_date: "2026-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project9/comm 2 habour view apt 3ds/3.jpg",
+    featured_image: "/images/projects/project9/comm 2 habour view apt 3ds/3.jpg",
     project_type: "Housing",
     featured: false,
     facilities: [
@@ -367,11 +367,11 @@ Your exclusive gateway to a lifestyle of elegance, comfort, and unmatched views 
       "Well-planned circulation for safety and convenience",
     ],
     image_collection: [
-      "/projects/project9/FLOOR PLAN/2.jpg",
-      "/projects/project9/FLOOR PLAN/3.jpg",
-      "/projects/project9/comm 2 habour view apt 3ds/1.jpg",
-      "/projects/project9/comm 2 habour view apt 3ds/2.jpg",
-      "/projects/project9/comm 2 habour view apt 3ds/3.jpg",
+      "/images/projects/project9/FLOOR PLAN/2.jpg",
+      "/images/projects/project9/FLOOR PLAN/3.jpg",
+      "/images/projects/project9/comm 2 habour view apt 3ds/1.jpg",
+      "/images/projects/project9/comm 2 habour view apt 3ds/2.jpg",
+      "/images/projects/project9/comm 2 habour view apt 3ds/3.jpg",
     ],
   },
   {
@@ -386,7 +386,7 @@ Your exclusive gateway to a lifestyle of elegance, comfort, and unmatched views 
     completion_date: "2025-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project10/1.jpg",
+    featured_image: "/images/projects/project10/1.jpg",
     project_type: "Hospitality",
     featured: false,
     facilities: [
@@ -408,12 +408,12 @@ Your exclusive gateway to a lifestyle of elegance, comfort, and unmatched views 
       "Community-focused leisure and wellness hub",
     ],
     image_collection: [
-      "/projects/project10/2.jpg",
-      "/projects/project10/3.jpg",
-      "/projects/project10/4.jpg",
-      "/projects/project10/5.jpg",
-      "/projects/project10/6.jpg",
-      "/projects/project10/7.jpg",
+      "/images/projects/project10/2.jpg",
+      "/images/projects/project10/3.jpg",
+      "/images/projects/project10/4.jpg",
+      "/images/projects/project10/5.jpg",
+      "/images/projects/project10/6.jpg",
+      "/images/projects/project10/7.jpg",
     ],
   },
 
@@ -440,19 +440,19 @@ The Ho project is expected to pave the way for TDC’s broader nationwide housin
     completion_date: "2027-12-31",
     budget: 0,
     beneficiaries: 0,
-    featured_image: "/projects/project11/1.jpg",
+    featured_image: "/images/projects/project11/1.jpg",
     project_type: "Housing",
     featured: false,
     image_collection: [
-      "/projects/project11/2.jpg",
-      "/projects/project11/3.jpg",
-      "/projects/project11/4.jpg",
-      "/projects/project11/5.jpg",
-      "/projects/project11/6.jpg",
-      "/projects/project11/7.jpg",
-      "/projects/project11/8.jpg",
-      "/projects/project11/9.jpg",
-      "/projects/project11/10.jpg",
+      "/images/projects/project11/2.jpg",
+      "/images/projects/project11/3.jpg",
+      "/images/projects/project11/4.jpg",
+      "/images/projects/project11/5.jpg",
+      "/images/projects/project11/6.jpg",
+      "/images/projects/project11/7.jpg",
+      "/images/projects/project11/8.jpg",
+      "/images/projects/project11/9.jpg",
+      "/images/projects/project11/10.jpg",
     ],
   },
 ];
@@ -468,17 +468,5 @@ export function getFeaturedProjects() {
 
 export function getProjectBySlug(slug: string) {
   const norm = String(slug || '').trim().toLowerCase();
-  return sampleProjects.find(
-    (project) => String(project.slug || '').trim().toLowerCase() === norm
-  );
-}
-
-export function getProjectsByType(type: string) {
-  return sampleProjects.filter((project) => project.project_type === type);
-}
-
-export function getProjectsByStatus(
-  status: "completed" | "ongoing" | "planning"
-) {
-  return sampleProjects.filter((project) => project.status === status);
+  return sampleProjects.find((project) => project.slug.toLowerCase() === norm);
 }
