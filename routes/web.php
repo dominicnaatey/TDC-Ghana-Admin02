@@ -15,6 +15,7 @@ Route::get('/about', [PublicController::class, 'about'])->name('about');
 Route::get('/management', [PublicController::class, 'management'])->name('management');
 Route::get('/board-of-directors', [PublicController::class, 'boardMembers'])->name('board-members');
 Route::get('/gallery', [PublicController::class, 'gallery'])->name('gallery');
+Route::get('/gallery/{slug}', [PublicController::class, 'galleryAlbum'])->name('gallery.album');
 
 // Projects
 Route::get('/projects', [PublicController::class, 'projects'])->name('projects.index');
