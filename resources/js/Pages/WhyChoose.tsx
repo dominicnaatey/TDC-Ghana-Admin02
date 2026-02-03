@@ -101,16 +101,16 @@ export default function WhyChoose() {
   return (
     <MainLayout>
       <Head title="Why Choose TDC Plots" />
-      <div className="min-h-screen bg-gradient-to-br from-green-50 to-blue-50">
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-50">
         {/* Hero Section */}
         <section className="relative py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto text-center">
-            <Badge className="mb-4 bg-green-100 text-green-800 border-green-200">
+            <Badge className="mb-4 bg-blue-100 text-blue-800 border-blue-200">
               <Award className="w-4 h-4 mr-2" />
               Award-Winning Developer
             </Badge>
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Why Choose <span className="text-green-600">TDC Plots?</span>
+              Why Choose <span className="text-[#0D3562]">TDC Plots?</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
               Discover what makes TDC Ghana the preferred choice for discerning property investors and homeowners. 
@@ -119,7 +119,7 @@ export default function WhyChoose() {
             <div className="flex flex-wrap justify-center gap-4">
               {achievements.map((achievement, index) => (
                 <div key={index} className="text-center">
-                  <div className="text-3xl font-bold text-green-600">{achievement.number}</div>
+                  <div className="text-3xl font-bold text-[#0D3562]">{achievement.number}</div>
                   <div className="text-sm text-gray-600">{achievement.label}</div>
                 </div>
               ))}
@@ -141,8 +141,8 @@ export default function WhyChoose() {
                 return (
                   <Card key={index} className="h-full hover:shadow-lg transition-shadow">
                     <CardHeader>
-                      <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
-                        <IconComponent className="w-6 h-6 text-green-600" />
+                      <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                        <IconComponent className="w-6 h-6 text-[#0D3562]" />
                       </div>
                       <CardTitle className="text-xl font-bold">{advantage.title}</CardTitle>
                       <CardDescription>{advantage.description}</CardDescription>
@@ -151,7 +151,7 @@ export default function WhyChoose() {
                       <ul className="space-y-2">
                         {advantage.features.map((feature, idx) => (
                           <li key={idx} className="flex items-center text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-green-500 mr-2 flex-shrink-0" />
+                            <CheckCircle2 className="w-4 h-4 text-[#0D3562] mr-2 flex-shrink-0" />
                             {feature}
                           </li>
                         ))}
@@ -175,7 +175,7 @@ export default function WhyChoose() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {whyChooseReasons.map((reason, index) => (
                 <div key={index} className="flex items-center p-4 bg-gray-50 rounded-lg">
-                  <CheckCircle2 className="w-6 h-6 text-green-500 mr-4 flex-shrink-0" />
+                  <CheckCircle2 className="w-6 h-6 text-[#0D3562] mr-4 flex-shrink-0" />
                   <span className="text-gray-800 font-medium">{reason}</span>
                 </div>
               ))}
@@ -228,7 +228,7 @@ export default function WhyChoose() {
                 { step: "4", title: "Handover & Title Transfer", description: "Receive your fully serviced plot with complete legal documentation" }
               ].map((item, index) => (
                 <div key={index} className="flex items-start">
-                  <div className="flex-shrink-0 w-12 h-12 bg-green-600 text-white rounded-full flex items-center justify-center font-bold mr-6">
+                  <div className="flex-shrink-0 w-12 h-12 bg-[#0D3562] text-white rounded-full flex items-center justify-center font-bold mr-6">
                     {item.step}
                   </div>
                   <div>
@@ -242,7 +242,7 @@ export default function WhyChoose() {
         </section>
 
         {/* CTA Section */}
-        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-green-600 text-white">
+        <section className="py-16 px-4 sm:px-6 lg:px-8 bg-[#0D3562] text-white">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl font-bold mb-4">Ready to Join Our Success Stories?</h2>
             <p className="text-xl mb-8 opacity-90">
@@ -253,12 +253,12 @@ export default function WhyChoose() {
                 <Phone className="w-5 h-5 mr-2" />
                 Schedule a Consultation
               </Button>
-              <Button size="lg" variant="outline" className="flex items-center text-white border-white hover:bg-white hover:text-green-600">
+              <Button size="lg" variant="outline" className="flex items-center text-white border-white hover:bg-white hover:text-[#0D3562]">
                 <ArrowRight className="w-5 h-5 mr-2" />
                 View Available Plots
               </Button>
             </div>
-            <div className="mt-8 pt-8 border-t border-green-500 opacity-75">
+            <div className="mt-8 pt-8 border-t border-white/20 opacity-75">
               <div className="flex flex-col sm:flex-row gap-4 justify-center text-sm">
                 <div className="flex items-center">
                   <Phone className="w-4 h-4 mr-2" />
