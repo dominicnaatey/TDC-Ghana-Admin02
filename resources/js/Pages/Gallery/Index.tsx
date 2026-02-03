@@ -2,7 +2,7 @@ import { Head, Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
 import MainLayout from '@/Layouts/MainLayout';
 import { getAllAlbums } from '@/lib/data/sample-gallery';
-import { asset } from '@/lib/utils';
+import { asset } from '@/Pages/utils';
 
 export default function Gallery() {
   const albums = getAllAlbums();

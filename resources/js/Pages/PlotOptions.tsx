@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
-import { asset } from '@/lib/utils';
+import { asset } from '@/Pages/utils';
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 

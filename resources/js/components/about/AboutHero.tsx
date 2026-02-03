@@ -1,4 +1,4 @@
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 interface AboutHeroProps {
   title?: string;

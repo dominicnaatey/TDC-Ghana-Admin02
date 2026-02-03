@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 type Leader = {
   name: string;

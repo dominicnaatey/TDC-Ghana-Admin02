@@ -1,6 +1,6 @@
 import * as React from "react"
 import * as SelectPrimitive from "@radix-ui/react-select"
-import { cn } from "@/lib/utils"
+import { cn } from "@/Pages/utils"
 
 const Select = SelectPrimitive.Root
 const SelectValue = SelectPrimitive.Value

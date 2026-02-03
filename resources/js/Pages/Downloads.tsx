@@ -5,7 +5,7 @@ import MainLayout from '@/Layouts/MainLayout';
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { FileText, Download, Calendar, Eye } from "lucide-react"
-import { asset } from "@/lib/utils"
+import { asset } from "@/Pages/utils"
 
 const documentCategories = [
   {

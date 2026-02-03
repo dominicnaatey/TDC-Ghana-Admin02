@@ -4,7 +4,7 @@ import { Link } from "@inertiajs/react"
 import { route } from "ziggy-js"
 import { format } from "date-fns"
 import type { News } from "@/lib/types/news"
-import { asset } from "@/lib/utils"
+import { asset } from "@/Pages/utils"
 
 interface NewsSectionProps {
   news: News[];

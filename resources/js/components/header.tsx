@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { route } from "ziggy-js";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 import {
   Dropdown,
   DropdownContent,

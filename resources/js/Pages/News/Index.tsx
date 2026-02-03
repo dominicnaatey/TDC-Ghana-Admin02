@@ -1,7 +1,7 @@
 "use client";
 
-import { Suspense, useState, useEffect, useRef, useCallback } from "react";
-import { Head, Link } from '@inertiajs/react';
+import { useState, useEffect, useRef, useCallback } from "react";
+import { Head, Link, router } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -12,7 +12,6 @@ import {
   Bookmark,
 } from "lucide-react";
 import { formatDistanceToNow, format } from "date-fns";
-import { listNewsCached, invalidateNewsCache } from "@/lib/news-cache";
 import { route } from "ziggy-js";
 
 function NewsCardSkeleton() {
@@ -82,13 +81,14 @@ function NewsCard({ article }: { article: any }) {
     path = path.replace(/^news\/posts\//, "posts/");
     path = path.replace(/^\/news\/posts\//, "/posts/");
 
-    // ensure leading slash and collapse duplicates
-    if (!path.startsWith("/")) path = "/" + path;
-    path = path.replace(/\/{2,}/g, "/");
-
     // map '/posts/*' to '/storage/posts/*' (actual public path on remote)
     if (path.startsWith("/posts/")) {
       path = "/storage" + path;
+    }
+    
+    // map '/news/*' to '/images/news/*' for old news images
+    if (path.startsWith("/news/")) {
+        path = "/images" + path;
     }
     
     // Use asset helper logic or absolute URL
@@ -147,9 +147,9 @@ function NewsCard({ article }: { article: any }) {
                 <div className="flex items-center gap-1">
                   <CalendarDays className="w-4 h-4" />
                   <span>
-                    {formatDistanceToNow(new Date(article.published_at), {
+                    {article.published_at ? formatDistanceToNow(new Date(article.published_at), {
                       addSuffix: true,
-                    })}
+                    }) : ""}
                   </span>
                 </div>
                 <span className="text-gray-300">·</span>
@@ -205,7 +205,7 @@ function NewsCard({ article }: { article: any }) {
             {/* Engagement and Date */}
             <div className="flex items-center justify-between pt-2">
               <div className="flex items-center space-x-4 text-xs text-gray-500">
-                <span>{format(new Date(article.published_at), "MMM d")}</span>
+                <span>{article.published_at ? format(new Date(article.published_at), "MMM d") : ""}</span>
                 <div className="flex items-center space-x-1">
                   <Heart className="w-3 h-3" />
                   <span>{Math.floor(Math.random() * 100) + 10}</span>
@@ -235,47 +235,25 @@ function NewsCard({ article }: { article: any }) {
   );
 }
 
-function NewsList() {
-  const [displayedNews, setDisplayedNews] = useState<any[]>([]);
-  const [page, setPage] = useState(1);
-  const [lastPage, setLastPage] = useState(1);
-  const [isLoading, setIsLoading] = useState(true);
-  const [hasMore, setHasMore] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+function NewsList({ 
+    articles, 
+    isLoading, 
+    hasMore, 
+    onLoadMore 
+}: { 
+    articles: any[], 
+    isLoading: boolean, 
+    hasMore: boolean, 
+    onLoadMore: () => void 
+}) {
   const desktopObserverRef = useRef<HTMLDivElement>(null);
   const mobileObserverRef = useRef<HTMLDivElement>(null);
-
-  const loadPage = useCallback(async (p: number) => {
-    try {
-      setIsLoading(true);
-      const payload = await listNewsCached({ page: p, per_page: 10, sort: 'published_at', order: 'desc' });
-      setDisplayedNews((prev) => (p === 1 ? payload.data : [...prev, ...payload.data]));
-      setLastPage(payload.meta.last_page);
-      setHasMore(p < payload.meta.last_page);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch news');
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    loadPage(1);
-  }, [loadPage]);
-
-  const loadMoreNews = useCallback(() => {
-    if (isLoading || !hasMore) return;
-    const next = page + 1;
-    setPage(next);
-    loadPage(next);
-  }, [page, hasMore, isLoading, loadPage]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting && hasMore && !isLoading) {
-          loadMoreNews();
+          onLoadMore();
         }
       },
       { threshold: 0.1 }
@@ -290,9 +268,9 @@ function NewsList() {
     }
 
     return () => observer.disconnect();
-  }, [loadMoreNews, hasMore, isLoading]);
+  }, [onLoadMore, hasMore, isLoading]);
 
-  if (displayedNews.length === 0 && !isLoading) {
+  if (articles.length === 0 && !isLoading) {
     return (
       <div
         className="text-center py-16"
@@ -312,7 +290,7 @@ function NewsList() {
     <>
       {/* Desktop Layout */}
       <div className="max-w-4xl mx-auto hidden md:block">
-        {displayedNews.map((article) => (
+        {articles.map((article) => (
           <NewsCard key={article.id} article={article} />
         ))}
 
@@ -329,7 +307,7 @@ function NewsList() {
         {hasMore && <div ref={desktopObserverRef} className="h-10" />}
 
         {/* End message */}
-        {!hasMore && displayedNews.length > 0 && (
+        {!hasMore && articles.length > 0 && (
           <div className="text-center py-8 text-gray-500">
             <p>You've reached the end of our stories</p>
           </div>
@@ -338,7 +316,7 @@ function NewsList() {
 
       {/* Mobile Layout - Single Column */}
       <div className="max-w-2xl mx-auto md:hidden">
-        {displayedNews.map((article) => (
+        {articles.map((article) => (
           <NewsCard key={article.id} article={article} />
         ))}
 
@@ -355,7 +333,7 @@ function NewsList() {
         {hasMore && <div ref={mobileObserverRef} className="h-10" />}
 
         {/* End message */}
-        {!hasMore && displayedNews.length > 0 && (
+        {!hasMore && articles.length > 0 && (
           <div className="text-center py-8 text-gray-500">
             <p>You've reached the end of our stories</p>
           </div>
@@ -365,7 +343,40 @@ function NewsList() {
   );
 }
 
-export default function Index() {
+export default function Index({ posts }: { posts: any }) {
+  // Initialize with server-side props
+  const [displayedNews, setDisplayedNews] = useState<any[]>(posts?.data || []);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  // Update local state when posts prop changes (e.g. infinite scroll via Inertia)
+  useEffect(() => {
+    if (posts?.data && posts.current_page > 1) {
+      setDisplayedNews(prev => {
+        // Prevent duplicates
+        const existingIds = new Set(prev.map(p => p.id));
+        const newPosts = posts.data.filter((p: any) => !existingIds.has(p.id));
+        return [...prev, ...newPosts];
+      });
+    } else if (posts?.data && posts.current_page === 1) {
+        // Reset if we're back on page 1 (e.g. filter change or hard navigation)
+        setDisplayedNews(posts.data);
+    }
+  }, [posts]);
+
+  const hasMore = !!posts?.next_page_url;
+
+  const loadMoreNews = useCallback(() => {
+    if (isLoading || !hasMore) return;
+    
+    setIsLoading(true);
+    router.visit(posts.next_page_url, {
+        preserveState: true,
+        preserveScroll: true,
+        only: ['posts'],
+        onFinish: () => setIsLoading(false)
+    });
+  }, [posts, isLoading, hasMore]);
+
   return (
     <MainLayout>
       <Head title="News & Updates" />
@@ -390,27 +401,12 @@ export default function Index() {
 
         {/* News Content */}
         <div className="container mx-auto px-4 py-8">
-          <Suspense
-            fallback={
-              <>
-                {/* Desktop Skeleton */}
-                <div className="max-w-4xl mx-auto hidden md:block">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <NewsCardSkeleton key={i} />
-                  ))}
-                </div>
-
-                {/* Mobile Skeleton */}
-                <div className="max-w-2xl mx-auto md:hidden">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <MobileNewsCardSkeleton key={i} />
-                  ))}
-                </div>
-              </>
-            }
-          >
-            <NewsList />
-          </Suspense>
+            <NewsList 
+                articles={displayedNews} 
+                isLoading={isLoading} 
+                hasMore={hasMore} 
+                onLoadMore={loadMoreNews}
+            />
         </div>
       </div>
     </MainLayout>

@@ -4,7 +4,7 @@ import { MapPin, Calendar, ArrowRight } from "lucide-react"
 import { Link } from "@inertiajs/react"
 import { route } from "ziggy-js"
 import { format } from "date-fns"
-import { asset } from "@/lib/utils"
+import { asset } from "@/Pages/utils"
 
 interface Project {
   id: number;

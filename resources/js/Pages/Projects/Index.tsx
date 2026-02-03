@@ -8,7 +8,7 @@ import { MapPin, Calendar, Users, DollarSign } from "lucide-react";
 import { sampleProjects } from "@/lib/data/sample-projects";
 import { format } from "date-fns";
 import { route } from 'ziggy-js';
-import { asset } from '@/lib/utils';
+import { asset } from '@/Pages/utils';
 
 export default function Index() {
   // Use sample projects data

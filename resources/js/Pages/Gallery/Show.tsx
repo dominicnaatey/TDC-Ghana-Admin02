@@ -5,7 +5,7 @@ import LightboxGallery from '@/components/gallery/LightboxGallery';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import { getAlbumBySlug } from "@/lib/data/sample-gallery";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 export default function GalleryAlbum({ slug }: { slug: string }) {
   const album = getAlbumBySlug(slug);

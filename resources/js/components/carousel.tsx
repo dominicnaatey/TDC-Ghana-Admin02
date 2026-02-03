@@ -4,7 +4,7 @@ import { Link } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 interface CarouselItem {
   src: string;

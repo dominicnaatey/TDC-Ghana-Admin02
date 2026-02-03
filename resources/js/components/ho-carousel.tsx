@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 interface CarouselItem {
   src: string;

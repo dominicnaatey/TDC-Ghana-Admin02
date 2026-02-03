@@ -1,4 +1,4 @@
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 export const Logo = () => {
   return (

@@ -43,7 +43,7 @@ class PublicController extends Controller
 
         $posts->getCollection()->transform(fn ($post) => $this->transformPost($post));
 
-        return Inertia::render('Posts/Index', [
+        return Inertia::render('News/Index', [
             'posts' => $posts,
         ]);
     }
@@ -138,8 +138,17 @@ class PublicController extends Controller
         
         $post->load('category');
 
-        return Inertia::render('Posts/Show', [
+        $relatedNews = Post::with('category:id,name')
+            ->where('is_published', true)
+            ->where('id', '!=', $post->id)
+            ->orderBy('published_at', 'desc')
+            ->take(4)
+            ->get()
+            ->map(fn ($p) => $this->transformPost($p));
+
+        return Inertia::render('News/Show', [
             'post' => $this->transformPost($post),
+            'relatedNews' => $relatedNews,
         ]);
     }
 
@@ -186,6 +195,10 @@ class PublicController extends Controller
             // Use Regex to replace any path ending in /storage/ with the correct storage URL
             // This catches src="/storage/", src="storage/", src="../posts/2/storage/", etc.
             $data['content'] = preg_replace('/src=".*?\/storage\//', 'src="' . $storageUrl, $data['content']);
+
+            // Replace old /news/ paths with /images/news/
+            $data['content'] = str_replace('src="/news/', 'src="/images/news/', $data['content']);
+            $data['content'] = str_replace('src="news/', 'src="images/news/', $data['content']);
         }
         
         return $data;

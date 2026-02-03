@@ -2,7 +2,7 @@ import { PropsWithChildren } from 'react';
 import Header from '@/components/header';
 import Footer from '@/components/footer';
 import { Head } from '@inertiajs/react';
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 export default function MainLayout({ children }: PropsWithChildren) {
     return (

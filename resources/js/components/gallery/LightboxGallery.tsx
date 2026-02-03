@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 interface GalleryLightboxProps {
   images: string[];

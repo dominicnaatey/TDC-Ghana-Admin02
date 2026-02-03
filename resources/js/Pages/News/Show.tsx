@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Head, Link } from "@inertiajs/react";
 import MainLayout from "@/Layouts/MainLayout";
 import { format } from "date-fns";
@@ -13,8 +12,8 @@ import {
   Linkedin,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { listNewsCached } from "@/lib/news-cache";
 import { News } from "@/lib/types/news";
+import { route } from "ziggy-js";
 
 interface Post extends News {
   featured_image_url?: string;
@@ -27,28 +26,10 @@ interface Post extends News {
   read_time?: number;
 }
 
-export default function Show({ post }: { post: Post }) {
-  const [relatedNews, setRelatedNews] = useState<News[]>([]);
-  const [relatedApiError, setRelatedApiError] = useState<Error | null>(null);
-
+export default function Show({ post, relatedNews }: { post: Post, relatedNews: News[] }) {
   // Debug flags (client-side equivalent)
   const DEBUG = import.meta.env.DEV;
   const SHOW_DEBUG_INFO = DEBUG && false; // Disable by default unless needed
-
-  useEffect(() => {
-    // Fetch related news
-    listNewsCached({ per_page: 4, sort: "published_at", order: "desc" })
-      .then((res) => {
-        const filtered = res.data
-          .filter((n) => n.id !== post.id)
-          .slice(0, 4); // Fetch 4 items as in example
-        setRelatedNews(filtered);
-      })
-      .catch((err) => {
-        setRelatedApiError(err);
-        setRelatedNews([]);
-      });
-  }, [post.id]);
 
   // Helper to resolve image URL
   const resolveImageSrc = (a: any) => {
@@ -59,6 +40,10 @@ export default function Show({ post }: { post: Post }) {
     if (/^https?:\/\//i.test(raw)) return raw;
 
     let path = raw.replace(/\\/g, "/");
+
+    // drop route prefix like 'news/'
+    // path = path.replace(/^news\//, "");
+    // path = path.replace(/^\/news\//, "/");
 
     // fix 'news/posts/...'
     path = path.replace(/^news\/posts\//, "posts/");
@@ -75,6 +60,11 @@ export default function Show({ post }: { post: Post }) {
     // map '/posts/*' to '/storage/posts/*' (actual public path on remote)
     if (path.startsWith("/posts/")) {
       path = "/storage" + path;
+    }
+
+    // map '/news/*' to '/images/news/*' for old news images
+    if (path.startsWith("/news/")) {
+        path = "/images" + path;
     }
 
     const appUrl = import.meta.env.VITE_APP_URL || "";
@@ -135,6 +125,16 @@ export default function Show({ post }: { post: Post }) {
   const twitterHref = `https://twitter.com/intent/tweet?url=${encodeURIComponent(currentUrl)}&text=${encodeURIComponent(post.title || '')}`;
   const facebookHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(currentUrl)}`;
   const linkedinHref = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(currentUrl)}`;
+
+  // Safe route helper for related news links
+  const getArticleUrl = (slug: string) => {
+    const normalized = String(slug || '').trim().toLowerCase();
+    try {
+        return route('news.show', normalized);
+    } catch {
+        return `/news/${normalized}`;
+    }
+  };
 
   return (
     <MainLayout>
@@ -287,10 +287,10 @@ export default function Show({ post }: { post: Post }) {
 
             {relatedNews.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {relatedNews.slice(0, 4).map((related) => (
+                {relatedNews.map((related) => (
                   <Link
                     key={related.id}
-                    href={route('news.show', related.slug)}
+                    href={getArticleUrl(related.slug)}
                     className="group"
                   >
                     <article className="space-y-4">
@@ -318,7 +318,7 @@ export default function Show({ post }: { post: Post }) {
                         <div className="flex items-center justify-between pt-2">
                           <div className="flex items-center space-x-4 text-xs text-gray-500">
                             <span>
-                              {format(new Date(related.published_at), "MMM d")}
+                              {related.published_at ? format(new Date(related.published_at), "MMM d") : ""}
                             </span>
                             <div className="flex items-center space-x-1">
                               <Heart className="w-3 h-3" />
@@ -357,9 +357,6 @@ export default function Show({ post }: { post: Post }) {
                     <li>• No other articles exist in the "{categoryLabel}" category</li>
                     <li>• All articles in this category are drafts</li>
                     <li>• The current article is the only published article in this category</li>
-                    {relatedApiError && (
-                      <li>• API service is temporarily unavailable</li>
-                    )}
                   </ul>
                 </div>
                 

@@ -1,7 +1,7 @@
 "use client";
 
 import { Card, CardContent } from "@/components/ui/card";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 import {
   Dialog,
   DialogContent,

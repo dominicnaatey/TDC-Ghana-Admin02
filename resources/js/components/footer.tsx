@@ -3,7 +3,7 @@ import { route } from "ziggy-js";
 import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Youtube, Instagram } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faTiktok } from "@fortawesome/free-brands-svg-icons";
-import { asset } from "@/lib/utils";
+import { asset } from "@/Pages/utils";
 
 export default function Footer() {
   return (
