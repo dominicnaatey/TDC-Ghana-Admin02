@@ -1,14 +1,6 @@
 import { asset } from "@/lib/utils";
 
-interface ManagementHeroProps {
-  title?: string;
-  description?: string;
-}
-
-export default function ManagementHero({ 
-  title = "Management Team",
-  description = "Meet the experienced management team driving TDC Ghana Ltd's operations and strategic initiatives in real estate development and sustainable urban planning."
-}: ManagementHeroProps) {
+export default function ManagementHero() {
   return (
     <section className="relative overflow-hidden">
       {/* Background Image */}
@@ -25,12 +17,6 @@ export default function ManagementHero({
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-end h-[30vh] md:h-[43vh]">
         <div className="text-center mb-8 w-full">
-          <h1 className="text-4xl lg:text-5xl font-bold text-white font-serif mb-6">
-            {title}
-          </h1>
-          <p className="text-xl text-gray-100 max-w-3xl mx-auto leading-relaxed">
-            {description}
-          </p>
         </div>
       </div>
     </section>
