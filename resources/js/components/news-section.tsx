@@ -11,7 +11,7 @@ interface NewsSectionProps {
 }
 
 export default function NewsSection({ news }: NewsSectionProps) {
-  const newsItems = news || [];
+  const newsItems = (news || []).slice(0, 3);
   const isLoading = false;
 
   // Normalize image URL like /news and /news/[slug] pages
