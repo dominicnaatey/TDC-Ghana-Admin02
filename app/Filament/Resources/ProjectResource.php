@@ -184,8 +184,7 @@ class ProjectResource extends Resource
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\IconColumn::make('is_published')
                     ->boolean(),
-                Tables\Columns\IconColumn::make('is_featured')
-                    ->boolean(),
+                Tables\Columns\ToggleColumn::make('is_featured'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -195,36 +194,7 @@ class ProjectResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make()
-                    ->label('Quick Edit')
-                    ->form([
-                        Forms\Components\Select::make('status')
-                            ->options([
-                                'planning' => 'Planning',
-                                'ongoing' => 'Ongoing',
-                                'completed' => 'Completed',
-                            ])
-                            ->required(),
-                        Forms\Components\Select::make('project_type')
-                            ->options([
-                                'Infrastructure' => 'Infrastructure',
-                                'Housing' => 'Housing',
-                                'Community' => 'Community',
-                                'Industrial' => 'Industrial',
-                                'Energy' => 'Energy',
-                                'Utilities' => 'Utilities',
-                                'Hospitality' => 'Hospitality',
-                            ])
-                            ->searchable(),
-                        Forms\Components\Toggle::make('is_published')
-                            ->label('Published'),
-                        Forms\Components\Toggle::make('is_featured')
-                            ->label('Featured'),
-                    ]),
-                Tables\Actions\Action::make('full_edit')
-                    ->label('Full Edit')
-                    ->icon('heroicon-m-pencil')
-                    ->url(fn (Project $record): string => Pages\EditProject::getUrl(['record' => $record])),
+                Tables\Actions\EditAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
