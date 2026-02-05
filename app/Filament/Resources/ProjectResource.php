@@ -107,6 +107,7 @@ class ProjectResource extends Resource
                                     ->reorderable()
                                     ->disk('public')
                                     ->directory('projects/gallery')
+                                    ->panelLayout('grid')
                                     ->columnSpanFull(),
                             ]),
 
