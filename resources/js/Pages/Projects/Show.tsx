@@ -9,6 +9,7 @@ import {
   MapPin, 
   ArrowLeft, 
   Phone, 
+  MessageCircle,
   Mail, 
   CheckCircle,
   Clock,
@@ -241,7 +242,7 @@ export default function Show({ slug, project, contactInfo }: { slug: string, pro
                         <Button className="w-full bg-[#0D3562] hover:bg-[#0D3562]/90" size="lg" asChild>
                           <a href={`tel:${contactInfo.telephone}`}>
                             <Phone className="w-4 h-4 mr-2" />
-                            Call: {contactInfo.telephone}
+                            {contactInfo.telephone}
                           </a>
                         </Button>
                       )}
@@ -250,19 +251,26 @@ export default function Show({ slug, project, contactInfo }: { slug: string, pro
                         <Button key={index} className="w-full bg-[#0D3562] hover:bg-[#0D3562]/90" size="lg" asChild>
                           <a href={`tel:${mobile}`}>
                             <Phone className="w-4 h-4 mr-2" />
-                            Call: {mobile}
+                            {mobile}
                           </a>
                         </Button>
                       ))}
 
                       {contactInfo.whatsapp && (
-                        <Button variant="outline" className="w-full bg-green-50 hover:bg-green-100 text-green-700 border-green-200" size="lg" asChild>
+                        <Button variant="outline" className="w-full bg-green-50 hover:bg-green-100 hover:text-green-900 text-green-700 border-green-200" size="lg" asChild>
                           <a href={`https://wa.me/${contactInfo.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer">
-                            <Phone className="w-4 h-4 mr-2" />
-                            WhatsApp: {contactInfo.whatsapp}
+                            <MessageCircle className="w-4 h-4 mr-2" />
+                            {contactInfo.whatsapp}
                           </a>
                         </Button>
                       )}
+
+                      <Button variant="outline" className="w-full" size="lg" asChild>
+                         <Link href={route('contact')}>
+                           <Mail className="w-4 h-4 mr-2" />
+                           Email Inquiry
+                         </Link>
+                      </Button>
                     </>
                   ) : (
                     <>
