@@ -11,7 +11,14 @@ interface FeaturedProjectsProps {
 }
 
 export default function FeaturedProjects({ projects = [] }: FeaturedProjectsProps) {
-  const featuredProjects = projects && projects.length > 0 ? projects.slice(0, 3) : [];
+  // Filter to ensure only featured projects are displayed and limit to 3
+  const featuredProjects = projects
+    .filter(project => project.is_featured)
+    .slice(0, 3);
+
+  if (featuredProjects.length === 0) {
+    return null;
+  }
 
   return (
     <section className="py-16 lg:py-24 bg-background">
