@@ -57,9 +57,16 @@ export default function Show({ post, relatedNews }: { post: Post, relatedNews: N
     // collapse duplicates
     path = path.replace(/\/{2,}/g, "/");
 
-    // map '/posts/*' to '/storage/posts/*' (actual public path on remote)
-    if (path.startsWith("/posts/")) {
-      path = "/storage" + path;
+    // map 'posts/*' or '/posts/*' to '/storage/posts/*'
+    if (path.startsWith("posts/") || path.startsWith("/posts/")) {
+        // Ensure leading slash
+        if (!path.startsWith("/")) {
+            path = "/" + path;
+        }
+        // Prepend /storage if not present
+        if (!path.startsWith("/storage")) {
+            path = "/storage" + path;
+        }
     }
 
     // map '/news/*' to '/images/news/*' for old news images
