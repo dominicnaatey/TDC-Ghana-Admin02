@@ -18,7 +18,33 @@ import {
 } from "lucide-react";
 import LightboxGallery from "@/components/gallery/LightboxGallery";
 
-export default function Show({ slug, project, contactInfo }: { slug: string, project: any, contactInfo?: any }) {
+interface Project {
+  title: string;
+  status: string;
+  project_type: string;
+  location?: string;
+  featured_image?: string;
+  image_collection?: string[];
+  description: string;
+  announcement?: string;
+  apartment_types?: { type: string; floor_area_sqm: number }[];
+  payment_details?: {
+    bank: string;
+    account_number: string;
+    currency: string;
+  };
+  note?: string;
+  facilities?: string[];
+  features?: string[];
+}
+
+interface ContactInfo {
+  telephone?: string;
+  mobile_numbers?: string[];
+  whatsapp?: string;
+}
+
+export default function Show({ project, contactInfo }: { project: Project, contactInfo?: ContactInfo }) {
   if (!project) {
     return (
       <MainLayout>
