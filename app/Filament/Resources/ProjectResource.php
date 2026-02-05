@@ -171,7 +171,6 @@ class ProjectResource extends Resource
                     }),
                 Tables\Columns\TextColumn::make('project_type')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('cover_image_path'),
                 Tables\Columns\TextColumn::make('start_date')
                     ->date()
                     ->sortable()
