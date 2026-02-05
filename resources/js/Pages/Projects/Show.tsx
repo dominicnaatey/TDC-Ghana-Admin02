@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import LightboxGallery from "@/components/gallery/LightboxGallery";
 
-export default function Show({ slug, project }: { slug: string, project: any }) {
+export default function Show({ slug, project, contactInfo }: { slug: string, project: any, contactInfo?: any }) {
   if (!project) {
     return (
       <MainLayout>
@@ -234,10 +234,19 @@ export default function Show({ slug, project }: { slug: string, project: any }) 
                   <CardTitle>Get More Information</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Project-specific contact info */}
-                  {project.contact ? (
+                  {/* Global Contact Info */}
+                  {contactInfo ? (
                     <>
-                      {project.contact.mobile.map((mobile, index) => (
+                      {contactInfo.telephone && (
+                        <Button className="w-full bg-[#0D3562] hover:bg-[#0D3562]/90" size="lg" asChild>
+                          <a href={`tel:${contactInfo.telephone}`}>
+                            <Phone className="w-4 h-4 mr-2" />
+                            Call: {contactInfo.telephone}
+                          </a>
+                        </Button>
+                      )}
+
+                      {contactInfo.mobile_numbers && Array.isArray(contactInfo.mobile_numbers) && contactInfo.mobile_numbers.map((mobile: string, index: number) => (
                         <Button key={index} className="w-full bg-[#0D3562] hover:bg-[#0D3562]/90" size="lg" asChild>
                           <a href={`tel:${mobile}`}>
                             <Phone className="w-4 h-4 mr-2" />
@@ -245,11 +254,12 @@ export default function Show({ slug, project }: { slug: string, project: any }) 
                           </a>
                         </Button>
                       ))}
-                      {project.contact.whatsapp && (
+
+                      {contactInfo.whatsapp && (
                         <Button variant="outline" className="w-full bg-green-50 hover:bg-green-100 text-green-700 border-green-200" size="lg" asChild>
-                          <a href={`https://wa.me/${project.contact.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer">
+                          <a href={`https://wa.me/${contactInfo.whatsapp.replace(/[^0-9]/g, '')}`} target="_blank" rel="noopener noreferrer">
                             <Phone className="w-4 h-4 mr-2" />
-                            WhatsApp: {project.contact.whatsapp}
+                            WhatsApp: {contactInfo.whatsapp}
                           </a>
                         </Button>
                       )}

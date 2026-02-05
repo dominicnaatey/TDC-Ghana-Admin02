@@ -7,6 +7,7 @@ use App\Models\Post;
 use App\Models\Project;
 use App\Models\ManagementMember;
 use App\Models\BoardMember;
+use App\Models\ProjectContactInfo;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
 
@@ -74,9 +75,12 @@ class PublicController extends Controller
             ->where('is_published', true)
             ->firstOrFail();
 
+        $contactInfo = ProjectContactInfo::first();
+
         return Inertia::render('Projects/Show', [
             'slug' => $slug,
             'project' => $this->transformProject($project),
+            'contactInfo' => $contactInfo,
         ]);
     }
 
