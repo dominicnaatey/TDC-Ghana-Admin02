@@ -99,7 +99,7 @@ class ProjectResource extends Resource
                                     ->image()
                                     ->disk('public')
                                     ->directory('projects')
-                                    ->columnSpanFull(),
+                                    ->columnSpan(1),
                                 Forms\Components\FileUpload::make('image_gallery')
                                     ->label('Image Collection')
                                     ->image()
@@ -108,8 +108,8 @@ class ProjectResource extends Resource
                                     ->disk('public')
                                     ->directory('projects/gallery')
                                     ->panelLayout('grid')
-                                    ->columnSpanFull(),
-                            ]),
+                                    ->columnSpan(3),
+                            ])->columns(3),
 
                         Forms\Components\Section::make('Features & Facilities')
                             ->schema([
