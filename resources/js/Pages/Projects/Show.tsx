@@ -15,14 +15,9 @@ import {
   Building,
   Target
 } from "lucide-react";
-import { getProjectBySlug } from "@/lib/data/sample-projects";
 import LightboxGallery from "@/components/gallery/LightboxGallery";
 
-export default function Show({ slug }: { slug: string }) {
-  // Decode slug if needed, similar to the example but usually Inertia handles URL decoding
-  const normalizedSlug = (slug || '').trim().toLowerCase();
-  const project = getProjectBySlug(normalizedSlug);
-
+export default function Show({ slug, project }: { slug: string, project: any }) {
   if (!project) {
     return (
       <MainLayout>

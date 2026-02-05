@@ -22,6 +22,7 @@ class PublicController extends Controller
             ->map(fn ($post) => $this->transformPost($post));
 
         $projects = Project::where('is_published', true)
+            ->where('is_featured', true)
             ->orderBy('published_at', 'desc')
             ->take(3)
             ->get()
@@ -69,10 +70,13 @@ class PublicController extends Controller
 
     public function project($slug)
     {
-        // Pass the slug to the view, let the frontend handle the data lookup from sample-projects.ts
+        $project = Project::where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
         return Inertia::render('Projects/Show', [
             'slug' => $slug,
-            'project' => null, // Optional: pass null or try to find it if you want hybrid approach
+            'project' => $this->transformProject($project),
         ]);
     }
 
@@ -209,6 +213,26 @@ class PublicController extends Controller
         $data = $project->toArray();
         $data['title'] = $project->name;
         $data['featured_image'] = $project->cover_image_path ? Storage::url($project->cover_image_path) : null;
+
+        // Map image_gallery to image_collection with full URLs
+        if ($project->image_gallery) {
+            $data['image_collection'] = array_map(function($path) {
+                return Storage::url($path);
+            }, $project->image_gallery);
+        } else {
+            $data['image_collection'] = [];
+        }
+
+        // Map announcements array to single announcement string
+        if ($project->announcements && count($project->announcements) > 0) {
+            $data['announcement'] = is_array($project->announcements) ? implode("\n", $project->announcements) : $project->announcements;
+        }
+
+        // Map other fields
+        $data['completion_date'] = $project->end_date;
+        $data['contact'] = $project->contact_info;
+        $data['phase_info'] = $project->phasing;
+
         return $data;
     }
 

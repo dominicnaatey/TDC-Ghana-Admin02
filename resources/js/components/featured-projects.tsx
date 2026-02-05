@@ -6,22 +6,12 @@ import { route } from "ziggy-js"
 import { format } from "date-fns"
 import { asset } from "@/Pages/utils"
 
-interface Project {
-  id: number;
-  title: string;
-  slug: string;
-  location: string | null;
-  start_date: string | null;
-  status: string;
-  featured_image: string | null;
-}
-
 interface FeaturedProjectsProps {
-  projects: Project[];
+  projects?: any[];
 }
 
-export default function FeaturedProjects({ projects }: FeaturedProjectsProps) {
-  const featuredProjects = projects || [];
+export default function FeaturedProjects({ projects = [] }: FeaturedProjectsProps) {
+  const featuredProjects = projects && projects.length > 0 ? projects.slice(0, 3) : [];
 
   return (
     <section className="py-16 lg:py-24 bg-background">

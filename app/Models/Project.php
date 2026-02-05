@@ -30,6 +30,7 @@ class Project extends Model
         'payment_details' => 'array',
         'phasing' => 'array',
         'announcements' => 'array',
+        'contact_info' => 'array',
     ];
 
     public function contactInfo()

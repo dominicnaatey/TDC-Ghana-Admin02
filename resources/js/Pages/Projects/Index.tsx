@@ -5,14 +5,20 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { MapPin, Calendar, Users, DollarSign } from "lucide-react";
-import { sampleProjects } from "@/lib/data/sample-projects";
 import { format } from "date-fns";
 import { route } from 'ziggy-js';
 import { asset } from '@/Pages/utils';
 
-export default function Index() {
-  // Use sample projects data
-  const projects = sampleProjects;
+interface IndexProps {
+  projects: {
+    data: any[];
+    links: any[];
+    meta: any;
+  };
+}
+
+export default function Index({ projects }: IndexProps) {
+  const projectList = projects.data || [];
 
   return (
     <MainLayout>
@@ -61,14 +67,14 @@ export default function Index() {
           </div> */}
 
           {/* Projects Grid */}
-          {projects.length === 0 ? (
+          {projectList.length === 0 ? (
             <div className="text-center py-12">
               <h3 className="text-lg font-semibold text-gray-900 mb-2">No projects found</h3>
               <p className="text-gray-600">Check back later for updates on our development projects.</p>
             </div>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project) => (
+              {projectList.map((project) => (
                 <Link
                   key={project.id}
                   href={route('projects.show', project.slug || '')}
