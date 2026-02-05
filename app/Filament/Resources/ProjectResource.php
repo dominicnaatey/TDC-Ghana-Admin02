@@ -164,22 +164,14 @@ class ProjectResource extends Resource
                     ->sortable()
                     ->wrap()
                     ->width('450px'),
-                Tables\Columns\SelectColumn::make('status')
-                    ->options([
-                        'planning' => 'Planning',
-                        'ongoing' => 'Ongoing',
-                        'completed' => 'Completed',
-                    ]),
-                Tables\Columns\SelectColumn::make('project_type')
-                    ->options([
-                        'Infrastructure' => 'Infrastructure',
-                        'Housing' => 'Housing',
-                        'Community' => 'Community',
-                        'Industrial' => 'Industrial',
-                        'Energy' => 'Energy',
-                        'Utilities' => 'Utilities',
-                        'Hospitality' => 'Hospitality',
-                    ])
+                Tables\Columns\TextColumn::make('status')
+                    ->badge()
+                    ->color(fn (string $state): string => match ($state) {
+                        'planning' => 'gray',
+                        'ongoing' => 'warning',
+                        'completed' => 'success',
+                    }),
+                Tables\Columns\TextColumn::make('project_type')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('start_date')
                     ->date()
@@ -190,8 +182,10 @@ class ProjectResource extends Resource
                     ->date()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\ToggleColumn::make('is_published'),
-                Tables\Columns\ToggleColumn::make('is_featured'),
+                Tables\Columns\IconColumn::make('is_published')
+                    ->boolean(),
+                Tables\Columns\IconColumn::make('is_featured')
+                    ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
@@ -201,7 +195,36 @@ class ProjectResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                Tables\Actions\EditAction::make()
+                    ->label('Quick Edit')
+                    ->form([
+                        Forms\Components\Select::make('status')
+                            ->options([
+                                'planning' => 'Planning',
+                                'ongoing' => 'Ongoing',
+                                'completed' => 'Completed',
+                            ])
+                            ->required(),
+                        Forms\Components\Select::make('project_type')
+                            ->options([
+                                'Infrastructure' => 'Infrastructure',
+                                'Housing' => 'Housing',
+                                'Community' => 'Community',
+                                'Industrial' => 'Industrial',
+                                'Energy' => 'Energy',
+                                'Utilities' => 'Utilities',
+                                'Hospitality' => 'Hospitality',
+                            ])
+                            ->searchable(),
+                        Forms\Components\Toggle::make('is_published')
+                            ->label('Published'),
+                        Forms\Components\Toggle::make('is_featured')
+                            ->label('Featured'),
+                    ]),
+                Tables\Actions\Action::make('full_edit')
+                    ->label('Full Edit')
+                    ->icon('heroicon-m-pencil')
+                    ->url(fn (Project $record): string => Pages\EditProject::getUrl(['record' => $record])),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
