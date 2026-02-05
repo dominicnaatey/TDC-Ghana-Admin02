@@ -164,14 +164,22 @@ class ProjectResource extends Resource
                     ->sortable()
                     ->wrap()
                     ->width('450px'),
-                Tables\Columns\TextColumn::make('status')
-                    ->badge()
-                    ->color(fn (string $state): string => match ($state) {
-                        'planning' => 'gray',
-                        'ongoing' => 'warning',
-                        'completed' => 'success',
-                    }),
-                Tables\Columns\TextColumn::make('project_type')
+                Tables\Columns\SelectColumn::make('status')
+                    ->options([
+                        'planning' => 'Planning',
+                        'ongoing' => 'Ongoing',
+                        'completed' => 'Completed',
+                    ]),
+                Tables\Columns\SelectColumn::make('project_type')
+                    ->options([
+                        'Infrastructure' => 'Infrastructure',
+                        'Housing' => 'Housing',
+                        'Community' => 'Community',
+                        'Industrial' => 'Industrial',
+                        'Energy' => 'Energy',
+                        'Utilities' => 'Utilities',
+                        'Hospitality' => 'Hospitality',
+                    ])
                     ->searchable(),
                 Tables\Columns\TextColumn::make('start_date')
                     ->date()
@@ -182,10 +190,8 @@ class ProjectResource extends Resource
                     ->date()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\IconColumn::make('is_published')
-                    ->boolean(),
-                Tables\Columns\IconColumn::make('is_featured')
-                    ->boolean(),
+                Tables\Columns\ToggleColumn::make('is_published'),
+                Tables\Columns\ToggleColumn::make('is_featured'),
                 Tables\Columns\TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()
