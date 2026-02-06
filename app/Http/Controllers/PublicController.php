@@ -9,6 +9,7 @@ use App\Models\ManagementMember;
 use App\Models\BoardMember;
 use App\Models\ProjectContactInfo;
 use App\Models\Gallery;
+use App\Models\CarouselItem;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
 
@@ -30,9 +31,23 @@ class PublicController extends Controller
             ->get()
             ->map(fn ($project) => $this->transformProject($project));
 
+        $carouselItems = CarouselItem::where('is_active', true)
+            ->orderBy('sort_order', 'asc')
+            ->get()
+            ->map(fn ($item) => [
+                'id' => $item->id,
+                'src' => Storage::url($item->image_path),
+                'caption' => [
+                    'title' => $item->title,
+                    'description' => $item->description,
+                    'position' => $item->position,
+                ]
+            ]);
+
         return Inertia::render('Home', [
             'posts' => $posts,
             'projects' => $projects,
+            'carouselItems' => $carouselItems,
         ]);
     }
 

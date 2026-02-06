@@ -10,16 +10,17 @@ import HoCarousel from '@/components/ho-carousel';
 interface HomeProps {
   posts: any[];
   projects: any[];
+  carouselItems: any[];
 }
 
-export default function Home({ posts, projects }: HomeProps) {
+export default function Home({ posts, projects, carouselItems }: HomeProps) {
   return (
     <MainLayout>
       <Head title="Home" />
       
       <HeroSection />
 
-      <Carousel />
+      <Carousel items={carouselItems} />
       
       <LeadershipSection />
       
