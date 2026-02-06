@@ -41,10 +41,12 @@ class GalleryResource extends Resource
                     ->schema([
                         Forms\Components\FileUpload::make('images')
                             ->label('Gallery Images')
+                            ->helperText('The first image serves as the album cover. Drag to reorder.')
                             ->multiple()
                             ->reorderable()
                             ->image()
                             ->directory('gallery-albums')
+                            ->panelLayout('grid')
                             ->required()
                             ->columnSpanFull(),
                     ]),
