@@ -16,4 +16,13 @@ class EditGallery extends EditRecord
             Actions\DeleteAction::make(),
         ];
     }
+
+    protected function getSaveFormAction(): \Filament\Actions\Action
+    {
+        return parent::getSaveFormAction()
+            ->extraAttributes([
+                'wire:loading.attr' => 'disabled',
+                'wire:target' => 'save',
+            ]);
+    }
 }
