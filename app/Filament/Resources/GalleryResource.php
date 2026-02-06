@@ -33,6 +33,8 @@ class GalleryResource extends Resource
                         Forms\Components\TextInput::make('slug')
                             ->required()
                             ->unique(ignoreRecord: true)
+                            ->live(onBlur: true)
+                            ->afterStateUpdated(fn ($state, Forms\Set $set) => $set('slug', Str::slug($state)))
                             ->maxLength(255),
                         Forms\Components\Textarea::make('description')
                             ->columnSpanFull(),
