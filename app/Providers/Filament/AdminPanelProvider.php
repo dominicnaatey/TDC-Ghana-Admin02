@@ -36,6 +36,7 @@ class AdminPanelProvider extends PanelProvider
             ->brandLogo(asset('/tdc_logo_2.png'))
             ->brandLogoHeight('3rem')
             ->favicon(asset('/favicon.ico'))
+            ->unsavedChangesAlerts()
             ->colors([
                 'primary' => Color::Amber,
             ])
