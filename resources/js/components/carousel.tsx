@@ -9,7 +9,6 @@ export interface CarouselItem {
   id?: number;
   src: string;
   caption?: {
-    title?: string;
     description?: string;
     position?: 'bottom-left' | 'bottom-right' | 'bottom-center' | 'top-left' | 'top-right' | 'top-center' | 'center';
   };
@@ -142,19 +141,12 @@ const Carousel = ({ items = [] }: CarouselProps) => {
                 />
                 
                 {/* Caption Overlay */}
-                {item.caption && (item.caption.title || item.caption.description) && (
+                {item.caption && item.caption.description && (
                   <div className={getPositionClasses(item.caption.position)}>
                     <div className="bg-black/70 backdrop-blur-sm rounded-lg py-2 px-3 sm:py-2 sm:px-4 text-white shadow-lg border border-white/10">
-                      {item.caption.title && (
-                        <h3 className="text-xs sm:text-sm md:text-base font-bold mb-1 sm:mb-2 text-white leading-tight truncate sm:whitespace-normal">
-                          {item.caption.title}
-                        </h3>
-                      )}
-                      {item.caption.description && (
-                        <p className="text-xs sm:text-xs md:text-base text-gray-200 leading-tight truncate sm:whitespace-normal sm:leading-relaxed">
-                          {item.caption.description}
-                        </p>
-                      )}
+                      <p className="text-xs sm:text-xs md:text-base text-gray-200 leading-tight truncate sm:whitespace-normal sm:leading-relaxed">
+                        {item.caption.description}
+                      </p>
                     </div>
                   </div>
                 )}

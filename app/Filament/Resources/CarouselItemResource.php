@@ -31,10 +31,8 @@ class CarouselItemResource extends Resource
                             ->required()
                             ->directory('carousel')
                             ->columnSpanFull(),
-                        Forms\Components\TextInput::make('title')
-                            ->label('Caption Title (Optional)'),
                         Forms\Components\Textarea::make('description')
-                            ->label('Caption Description (Optional)')
+                            ->label('Caption')
                             ->rows(2),
                         Forms\Components\Select::make('position')
                             ->label('Caption Position')
@@ -69,14 +67,10 @@ class CarouselItemResource extends Resource
             ->columns([
                 Tables\Columns\ImageColumn::make('image_path')
                     ->label('Image'),
-                Tables\Columns\TextColumn::make('title')
-                    ->label('Title')
-                    ->searchable()
-                    ->placeholder('No Title'),
                 Tables\Columns\TextColumn::make('description')
-                    ->label('Description')
+                    ->label('Caption')
                     ->limit(50)
-                    ->placeholder('No Description'),
+                    ->placeholder('No Caption'),
                 Tables\Columns\TextColumn::make('position')
                     ->badge(),
                 Tables\Columns\IconColumn::make('is_active')

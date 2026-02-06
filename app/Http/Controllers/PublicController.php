@@ -38,7 +38,6 @@ class PublicController extends Controller
                 'id' => $item->id,
                 'src' => Storage::url($item->image_path),
                 'caption' => [
-                    'title' => $item->title,
                     'description' => $item->description,
                     'position' => $item->position,
                 ]
