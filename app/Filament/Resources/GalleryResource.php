@@ -46,6 +46,7 @@ class GalleryResource extends Resource
                             ->helperText('The first image serves as the album cover. Drag to reorder.')
                             ->multiple()
                             ->reorderable()
+                            ->appendFiles()
                             ->image()
                             ->directory('gallery-albums')
                             ->panelLayout('grid')
