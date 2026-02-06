@@ -1,11 +1,18 @@
 import { Head, Link } from '@inertiajs/react';
 import { route } from 'ziggy-js';
 import MainLayout from '@/Layouts/MainLayout';
-import { getAllAlbums } from '@/lib/data/sample-gallery';
 import { asset } from '@/Pages/utils';
 
-export default function Gallery() {
-  const albums = getAllAlbums();
+interface GalleryAlbum {
+  slug: string;
+  title: string;
+  images: string[];
+  description?: string;
+  date?: string;
+}
+
+export default function Gallery({ galleries }: { galleries: GalleryAlbum[] }) {
+  const albums = galleries;
 
   return (
     <MainLayout>

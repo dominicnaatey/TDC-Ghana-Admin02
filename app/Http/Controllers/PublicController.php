@@ -8,6 +8,7 @@ use App\Models\Project;
 use App\Models\ManagementMember;
 use App\Models\BoardMember;
 use App\Models\ProjectContactInfo;
+use App\Models\Gallery;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Storage;
 
@@ -98,13 +99,24 @@ class PublicController extends Controller
 
     public function gallery()
     {
-        return Inertia::render('Gallery/Index');
+        $galleries = Gallery::where('is_published', true)
+            ->orderBy('published_at', 'desc')
+            ->get()
+            ->map(fn ($gallery) => $this->transformGallery($gallery));
+
+        return Inertia::render('Gallery/Index', [
+            'galleries' => $galleries,
+        ]);
     }
 
     public function galleryAlbum($slug)
     {
+        $gallery = Gallery::where('slug', $slug)
+            ->where('is_published', true)
+            ->firstOrFail();
+
         return Inertia::render('Gallery/Show', [
-            'slug' => $slug
+            'gallery' => $this->transformGallery($gallery),
         ]);
     }
 
@@ -250,6 +262,15 @@ class PublicController extends Controller
             $data['image'] = $member->image_path ? Storage::url($member->image_path) : null;
         }
 
+        return $data;
+    }
+
+    private function transformGallery($gallery)
+    {
+        $data = $gallery->toArray();
+        if (isset($data['images']) && is_array($data['images'])) {
+            $data['images'] = array_map(fn ($image) => Storage::url($image), $data['images']);
+        }
         return $data;
     }
 }

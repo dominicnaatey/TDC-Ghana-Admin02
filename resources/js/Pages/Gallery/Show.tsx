@@ -4,11 +4,18 @@ import MainLayout from '@/Layouts/MainLayout';
 import LightboxGallery from '@/components/gallery/LightboxGallery';
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
-import { getAlbumBySlug } from "@/lib/data/sample-gallery";
 import { asset } from "@/Pages/utils";
 
-export default function GalleryAlbum({ slug }: { slug: string }) {
-  const album = getAlbumBySlug(slug);
+interface GalleryAlbum {
+  slug: string;
+  title: string;
+  images: string[];
+  description?: string;
+  date?: string;
+}
+
+export default function GalleryShow({ gallery }: { gallery: GalleryAlbum }) {
+  const album = gallery;
 
   if (!album) {
     return (
