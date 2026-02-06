@@ -1,6 +1,7 @@
 import { Head } from '@inertiajs/react';
 import MainLayout from '@/Layouts/MainLayout';
 import HeroSection from '@/components/hero-section';
+import Carousel from '@/components/carousel';
 import FeaturedProjects from '@/components/featured-projects';
 import NewsSection from '@/components/news-section';
 import LeadershipSection from '@/components/leadership-section';
@@ -17,6 +18,8 @@ export default function Home({ posts, projects }: HomeProps) {
       <Head title="Home" />
       
       <HeroSection />
+
+      <Carousel />
       
       <LeadershipSection />
       

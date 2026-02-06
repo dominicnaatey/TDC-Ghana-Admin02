@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import LeadershipSection from "./leadership-section";
 import { Link } from "@inertiajs/react";
 import { route } from "ziggy-js";
 import { Button } from "@/components/ui/button";
@@ -331,9 +330,6 @@ const Carousel = () => {
         </div>
       </div>
     </div>
-
-    {/* Leadership Section */}
-    <LeadershipSection />
   </>
 );
 };
