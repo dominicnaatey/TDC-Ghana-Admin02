@@ -19,7 +19,7 @@ export default function BoardMembersPage({ members }: Props) {
       </Head>
       
       <BoardHero />
-      <BoardMembers data={members} />
+      <BoardMembers members={members} />
     </MainLayout>
   );
 }

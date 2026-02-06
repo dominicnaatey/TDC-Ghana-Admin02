@@ -11,10 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('board_members', function (Blueprint $table) {
+        Schema::create('management_members', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->string('position');
+            $table->json('qualifications')->nullable();
             $table->string('image_path')->nullable();
             $table->text('bio')->nullable();
             $table->integer('sort_order')->default(0);
@@ -28,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('board_members');
+        Schema::dropIfExists('management_members');
     }
 };

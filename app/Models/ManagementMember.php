@@ -21,5 +21,6 @@ class ManagementMember extends Model
 
     protected $casts = [
         'qualifications' => 'array',
+        'is_active' => 'boolean',
     ];
 }

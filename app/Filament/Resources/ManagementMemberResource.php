@@ -3,25 +3,20 @@
 namespace App\Filament\Resources;
 
 use App\Filament\Resources\ManagementMemberResource\Pages;
-use App\Filament\Resources\ManagementMemberResource\RelationManagers;
 use App\Models\ManagementMember;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
-use Illuminate\Database\Eloquent\Builder;
-use Illuminate\Database\Eloquent\SoftDeletingScope;
 
 class ManagementMemberResource extends Resource
 {
     protected static ?string $model = ManagementMember::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-users';
-
-    protected static ?string $navigationGroup = 'Management';
-
-    protected static ?string $navigationLabel = 'Management';
+    protected static ?string $navigationIcon = 'heroicon-o-briefcase';
+    
+    protected static ?string $navigationLabel = 'Management Team';
 
     public static function form(Form $form): Form
     {
@@ -29,24 +24,28 @@ class ManagementMemberResource extends Resource
             ->schema([
                 Forms\Components\TextInput::make('name')
                     ->required()
-                    ->maxLength(191),
+                    ->maxLength(255),
                 Forms\Components\TextInput::make('position')
                     ->required()
-                    ->maxLength(191),
-                Forms\Components\Repeater::make('qualifications')
-                    ->schema([
-                        Forms\Components\TextInput::make('qualification')
-                            ->required()
-                            ->maxLength(255),
-                    ])
-                    ->columnSpanFull(),
+                    ->maxLength(255),
                 Forms\Components\FileUpload::make('image_path')
+                    ->label('Image')
                     ->image()
-                    ->directory('management'),
+                    ->directory('team')
+                    ->columnSpanFull(),
                 Forms\Components\RichEditor::make('bio')
                     ->columnSpanFull(),
-                Forms\Components\Toggle::make('is_active')
-                    ->required(),
+                Forms\Components\Repeater::make('qualifications')
+                    ->simple(
+                        Forms\Components\TextInput::make('qualification')
+                            ->required(),
+                    )
+                    ->columnSpanFull(),
+                Forms\Components\TextInput::make('sort_order')
+                    ->numeric()
+                    ->default(0),
+                Forms\Components\Checkbox::make('is_active')
+                    ->default(true),
             ]);
     }
 
@@ -54,18 +53,17 @@ class ManagementMemberResource extends Resource
     {
         return $table
             ->columns([
+                Tables\Columns\ImageColumn::make('image_path')
+                    ->label('Image'),
                 Tables\Columns\TextColumn::make('name')
                     ->searchable(),
                 Tables\Columns\TextColumn::make('position')
                     ->searchable(),
-                Tables\Columns\ImageColumn::make('image_path'),
+                Tables\Columns\TextColumn::make('sort_order')
+                    ->sortable(),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean(),
                 Tables\Columns\TextColumn::make('created_at')
-                    ->dateTime()
-                    ->sortable()
-                    ->toggleable(isToggledHiddenByDefault: true),
-                Tables\Columns\TextColumn::make('updated_at')
                     ->dateTime()
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
@@ -75,12 +73,14 @@ class ManagementMemberResource extends Resource
             ])
             ->actions([
                 Tables\Actions\EditAction::make(),
+                Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
                 Tables\Actions\BulkActionGroup::make([
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
-            ]);
+            ])
+            ->defaultSort('sort_order', 'asc');
     }
 
     public static function getRelations(): array

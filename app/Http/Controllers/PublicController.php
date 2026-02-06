@@ -5,8 +5,8 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Post;
 use App\Models\Project;
-use App\Models\ManagementMember;
 use App\Models\BoardMember;
+use App\Models\ManagementMember;
 use App\Models\ProjectContactInfo;
 use App\Models\Gallery;
 use App\Models\CarouselItem;
@@ -189,6 +189,7 @@ class PublicController extends Controller
     public function management()
     {
         $members = ManagementMember::where('is_active', true)
+            ->orderBy('sort_order', 'asc')
             ->get()
             ->map(fn ($member) => $this->transformMember($member));
 
@@ -200,6 +201,7 @@ class PublicController extends Controller
     public function boardMembers()
     {
         $members = BoardMember::where('is_active', true)
+            ->orderBy('sort_order', 'asc')
             ->get()
             ->map(fn ($member) => $this->transformMember($member));
 
@@ -270,6 +272,8 @@ class PublicController extends Controller
     {
         $data = $member->toArray();
         
+        // Remove direct mapping if images are now all in storage
+        // But keep fallback if old paths exist (though we migrated them)
         if ($member->image_path && str_starts_with($member->image_path, 'management/')) {
             $data['image'] = '/images/' . $member->image_path;
         } else {

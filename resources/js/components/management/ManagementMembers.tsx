@@ -28,16 +28,28 @@ function titleCaseName(name: string): string {
     .split(" ")
     .map((part) => {
       if (!part) return part;
-      const hasTrailingComma = part.endsWith(",");
-      const core = hasTrailingComma ? part.slice(0, -1) : part;
-      const titled = core
-        .split("-")
-        .map((seg) => {
-          if (!seg) return seg;
-          return seg.charAt(0).toUpperCase() + seg.slice(1).toLowerCase();
-        })
-        .join("-");
-      return hasTrailingComma ? `${titled},` : titled;
+      const leadingMatch = part.match(/^[\(\"\']+/);
+      const trailingMatch = part.match(/[\)\"\'\.,]+$/);
+      const leading = leadingMatch ? leadingMatch[0] : "";
+      const trailing = trailingMatch ? trailingMatch[0] : "";
+      const core = part.slice(leading.length, part.length - trailing.length);
+
+      const lettersOnly = core.replace(/[^A-Za-z]/g, "");
+      const isAllCapsShort =
+        lettersOnly.length > 0 &&
+        lettersOnly === lettersOnly.toUpperCase() &&
+        lettersOnly.length <= 4;
+
+      const titledCore = isAllCapsShort
+        ? core.toUpperCase()
+        : core
+            .split("-")
+            .map((seg) =>
+              seg ? seg.charAt(0).toUpperCase() + seg.slice(1).toLowerCase() : seg
+            )
+            .join("-");
+
+      return `${leading}${titledCore}${trailing}`;
     })
     .join(" ");
 }
@@ -57,11 +69,11 @@ export default function ManagementMembers({ members }: Props) {
             >
               <div className="relative aspect-3/4 w-full overflow-hidden">
                 <img
-                  src={asset(member.image)}
+                  src={member.image}
                   alt={member.name}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-90 transition-opacity" />
                 <div className="absolute bottom-0 left-0 right-0 p-6 text-white transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
                   <h3 className="text-xl font-bold mb-1 font-serif">
                     {titleCaseName(member.name)}
@@ -82,7 +94,7 @@ export default function ManagementMembers({ members }: Props) {
             <div className="flex flex-col md:flex-row">
               <div className="w-full md:w-2/5 relative h-64 md:h-auto">
                 <img
-                  src={asset(selectedMember.image)}
+                  src={selectedMember.image}
                   alt={selectedMember.name}
                   className="w-full h-full object-cover absolute inset-0"
                 />
