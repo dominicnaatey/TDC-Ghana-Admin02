@@ -36,6 +36,7 @@ class ContactController extends Controller
 
             Mail::send([], [], function ($message) use ($data, $receiverEmail) {
                 $message->to($receiverEmail)
+                    ->replyTo($data['email'], $data['name'])
                     ->subject($data['subject'] ?? 'New Contact Form Submission')
                     ->html($this->buildEmailContent($data));
             });

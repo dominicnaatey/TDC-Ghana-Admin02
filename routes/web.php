@@ -41,3 +41,40 @@ Route::get('/admin/logout-action', function () {
     session()->regenerateToken();
     return redirect('/admin/login');
 })->name('filament.admin.auth.logout.get');
+
+Route::get('/debug-mail', function () {
+    try {
+        $settings = \App\Models\MailSetting::first();
+        $config = config('mail.mailers.smtp');
+        $receiver = config('mail.contact_receiver_email');
+        
+        // Hide password for safety
+        if (isset($config['password'])) {
+            $config['password'] = '******';
+        }
+
+        $result = [
+            'settings_from_db' => $settings ? $settings->toArray() : 'No settings found',
+            'current_config' => $config,
+            'receiver_email' => $receiver,
+            'from_address' => config('mail.from'),
+        ];
+
+        if ($receiver) {
+            \Illuminate\Support\Facades\Mail::raw('This is a test email from debug route.', function ($message) use ($receiver) {
+                $message->to($receiver)
+                    ->subject('Debug Test Email');
+            });
+            $result['send_status'] = 'Mail::raw called successfully';
+        } else {
+            $result['send_status'] = 'Skipped sending - no receiver email';
+        }
+
+        return $result;
+    } catch (\Exception $e) {
+        return [
+            'error' => $e->getMessage(),
+            'trace' => $e->getTraceAsString(),
+        ];
+    }
+});
