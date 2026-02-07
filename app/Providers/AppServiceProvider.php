@@ -73,6 +73,7 @@ class AppServiceProvider extends ServiceProvider
                     
                     // Force mailer to SMTP if settings are present
                     Config::set('mail.default', 'smtp');
+                    Config::set('mail.mailers.smtp.transport', 'smtp');
                 }
             }
         } catch (\Exception $e) {
