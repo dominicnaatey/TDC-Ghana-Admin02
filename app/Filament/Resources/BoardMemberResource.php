@@ -16,6 +16,8 @@ class BoardMemberResource extends Resource
 
     protected static ?string $navigationIcon = 'heroicon-o-user-group';
     
+    protected static ?string $navigationGroup = 'Management';
+
     protected static ?string $navigationLabel = 'Board Members';
 
     public static function form(Form $form): Form
@@ -28,12 +30,16 @@ class BoardMemberResource extends Resource
                 Forms\Components\TextInput::make('position')
                     ->required()
                     ->maxLength(255),
-                Forms\Components\FileUpload::make('image_path')
-                    ->label('Image')
-                    ->image()
-                    ->directory('team')
-                    ->columnSpanFull(),
-                Forms\Components\RichEditor::make('bio')
+                Forms\Components\Grid::make(3)
+                    ->schema([
+                        Forms\Components\FileUpload::make('image_path')
+                            ->label('Image')
+                            ->image()
+                            ->directory('team')
+                            ->columnSpan(1),
+                        Forms\Components\RichEditor::make('bio')
+                            ->columnSpan(3),
+                    ])
                     ->columnSpanFull(),
                 Forms\Components\Repeater::make('qualifications')
                     ->simple(
