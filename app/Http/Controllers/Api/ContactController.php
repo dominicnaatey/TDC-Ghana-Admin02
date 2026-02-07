@@ -8,10 +8,14 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 
+use Illuminate\Support\Facades\Log;
+
 class ContactController extends Controller
 {
     public function submit(Request $request)
     {
+        Log::info('Contact form submission started', ['ip' => $request->ip(), 'data' => $request->all()]);
+
         $validator = Validator::make($request->all(), [
             'name' => 'required|string|max:255',
             'email' => 'required|email',
@@ -21,14 +25,16 @@ class ContactController extends Controller
         ]);
 
         if ($validator->fails()) {
+            Log::warning('Contact form validation failed', ['errors' => $validator->errors()]);
             return response()->json(['error' => $validator->errors()->first()], 422);
         }
 
         try {
-            // Get receiver email from config (which is dynamically set from DB in AppServiceProvider)
             $receiverEmail = Config::get('mail.contact_receiver_email');
+            Log::info('Contact form receiver resolved', ['receiver_email' => $receiverEmail]);
 
             if (!$receiverEmail) {
+                Log::error('Contact receiver email not configured');
                 return response()->json(['error' => 'Contact receiver email not configured.'], 500);
             }
 
@@ -41,8 +47,10 @@ class ContactController extends Controller
                     ->html($this->buildEmailContent($data));
             });
 
+            Log::info('Contact form email sent to mailer successfully');
             return response()->json(['message' => 'Message sent successfully.']);
         } catch (\Exception $e) {
+            Log::error('Contact form sending failed', ['error' => $e->getMessage(), 'trace' => $e->getTraceAsString()]);
             return response()->json(['error' => 'Failed to send message: ' . $e->getMessage()], 500);
         }
     }

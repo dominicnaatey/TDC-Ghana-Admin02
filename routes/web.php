@@ -45,35 +45,77 @@ Route::get('/admin/logout-action', function () {
 Route::get('/debug-mail', function () {
     try {
         $settings = \App\Models\MailSetting::first();
-        $config = config('mail.mailers.smtp');
         $receiver = config('mail.contact_receiver_email');
+        $sender = config('mail.from.address');
         
-        // Hide password for safety
-        if (isset($config['password'])) {
-            $config['password'] = '******';
+        $results = [];
+
+        // Test 1: Current Configuration (usually 465/SSL)
+        try {
+            \Illuminate\Support\Facades\Mail::raw('Test 1: Current Configuration', function ($message) use ($receiver) {
+                $message->to($receiver)
+                    ->subject('Debug Test 1: Current Config');
+            });
+            $results['test_1'] = 'Success';
+        } catch (\Exception $e) {
+            $results['test_1'] = 'Error: ' . $e->getMessage();
         }
 
-        $result = [
-            'settings_from_db' => $settings ? $settings->toArray() : 'No settings found',
-            'current_config' => $config,
-            'receiver_email' => $receiver,
-            'from_address' => config('mail.from'),
+        // Test 2: Alternative Port 587 / TLS
+        if ($settings) {
+            // Backup original config
+            $originalTransport = config('mail.mailers.smtp.transport');
+            $originalPort = config('mail.mailers.smtp.port');
+            $originalEncryption = config('mail.mailers.smtp.encryption');
+
+            // Set new config
+            config(['mail.mailers.smtp.port' => 587]);
+            config(['mail.mailers.smtp.encryption' => 'tls']);
+            
+            // Re-create transport (Laravel caches mailers, so we need to purge)
+            \Illuminate\Support\Facades\Mail::purge('smtp');
+
+            try {
+                \Illuminate\Support\Facades\Mail::raw('Test 2: Port 587 / TLS', function ($message) use ($receiver) {
+                    $message->to($receiver)
+                        ->subject('Debug Test 2: Port 587 TLS');
+                });
+                $results['test_2'] = 'Success';
+            } catch (\Exception $e) {
+                $results['test_2'] = 'Error: ' . $e->getMessage();
+            }
+
+            // Restore config
+            config(['mail.mailers.smtp.port' => $originalPort]);
+            config(['mail.mailers.smtp.encryption' => $originalEncryption]);
+            \Illuminate\Support\Facades\Mail::purge('smtp');
+        }
+
+        // Test 3: Send to Self (Sender = Receiver) to rule out spam filters
+        try {
+            \Illuminate\Support\Facades\Mail::raw('Test 3: Sending to Self', function ($message) use ($sender) {
+                $message->to($sender)
+                    ->subject('Debug Test 3: Self Send');
+            });
+            $results['test_3_self_send'] = "Sent to $sender: Success";
+        } catch (\Exception $e) {
+            $results['test_3_self_send'] = 'Error: ' . $e->getMessage();
+        }
+
+        return [
+            'config_summary' => [
+                'host' => config('mail.mailers.smtp.host'),
+                'port' => config('mail.mailers.smtp.port'),
+                'encryption' => config('mail.mailers.smtp.encryption'),
+                'from' => $sender,
+                'to' => $receiver,
+            ],
+            'results' => $results,
         ];
 
-        if ($receiver) {
-            \Illuminate\Support\Facades\Mail::raw('This is a test email from debug route.', function ($message) use ($receiver) {
-                $message->to($receiver)
-                    ->subject('Debug Test Email');
-            });
-            $result['send_status'] = 'Mail::raw called successfully';
-        } else {
-            $result['send_status'] = 'Skipped sending - no receiver email';
-        }
-
-        return $result;
     } catch (\Exception $e) {
         return [
-            'error' => $e->getMessage(),
+            'critical_error' => $e->getMessage(),
             'trace' => $e->getTraceAsString(),
         ];
     }
