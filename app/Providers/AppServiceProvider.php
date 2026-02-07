@@ -70,6 +70,9 @@ class AppServiceProvider extends ServiceProvider
                     if ($settings->mail_from_name) Config::set('mail.from.name', $settings->mail_from_name);
                     
                     if ($settings->receiver_email) Config::set('mail.contact_receiver_email', $settings->receiver_email);
+                    
+                    // Force mailer to SMTP if settings are present
+                    Config::set('mail.default', 'smtp');
                 }
             }
         } catch (\Exception $e) {
