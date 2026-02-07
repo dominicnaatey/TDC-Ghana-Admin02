@@ -17,3 +17,5 @@ Route::prefix('v1')->group(function () {
     Route::get('/management', [ApiController::class, 'management']);
     Route::get('/board-members', [ApiController::class, 'boardMembers']);
 });
+
+Route::post('/contact', [App\Http\Controllers\Api\ContactController::class, 'submit']);
