@@ -13,6 +13,7 @@ use App\Overrides\MyHandleRequests;
 
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
+use Illuminate\Support\Facades\Config;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -45,5 +46,34 @@ class AppServiceProvider extends ServiceProvider
             PanelsRenderHook::SIDEBAR_NAV_END,
             fn () => view('filament.sidebar.footer')
         );
+
+        $this->configureMailSettings();
+    }
+
+    protected function configureMailSettings(): void
+    {
+        try {
+            if (Schema::hasTable('mail_settings')) {
+                $settings = \App\Models\MailSetting::first();
+                if ($settings) {
+                    if ($settings->mail_host) Config::set('mail.mailers.smtp.host', $settings->mail_host);
+                    if ($settings->mail_port) Config::set('mail.mailers.smtp.port', $settings->mail_port);
+                    if ($settings->mail_username) Config::set('mail.mailers.smtp.username', $settings->mail_username);
+                    if ($settings->mail_password) Config::set('mail.mailers.smtp.password', $settings->mail_password);
+                    if ($settings->mail_encryption && $settings->mail_encryption !== 'null') {
+                        Config::set('mail.mailers.smtp.encryption', $settings->mail_encryption);
+                    } elseif ($settings->mail_encryption === 'null') {
+                        Config::set('mail.mailers.smtp.encryption', null);
+                    }
+                    
+                    if ($settings->mail_from_address) Config::set('mail.from.address', $settings->mail_from_address);
+                    if ($settings->mail_from_name) Config::set('mail.from.name', $settings->mail_from_name);
+                    
+                    if ($settings->receiver_email) Config::set('mail.contact_receiver_email', $settings->receiver_email);
+                }
+            }
+        } catch (\Exception $e) {
+            // Quietly fail if DB is not ready
+        }
     }
 }
