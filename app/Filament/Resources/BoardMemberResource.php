@@ -80,6 +80,7 @@ class BoardMemberResource extends Resource
                     Tables\Actions\DeleteBulkAction::make(),
                 ]),
             ])
+            ->reorderable('sort_order')
             ->defaultSort('sort_order', 'asc');
     }
 
