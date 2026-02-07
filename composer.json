@@ -81,7 +81,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.2.12"
+            "php": "8.4"
         },
         "optimize-autoloader": true,
         "preferred-install": "dist",
