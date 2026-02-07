@@ -1,14 +1,11 @@
 "use client";
 
-import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
-  DialogDescription,
 } from "@/components/ui/dialog";
-import { useState } from "react";
 
 export interface BoardMember {
   id: number;
@@ -56,109 +53,114 @@ interface BoardMembersProps {
 }
 
 export default function BoardMembers({ members = [] }: BoardMembersProps) {
-  // If no data passed, we don't show anything or show empty state
-  // We removed the hardcoded fallback
-  
-  const [selectedMember, setSelectedMember] = useState<BoardMember | null>(
-    null
-  );
+  const [selectedMember, setSelectedMember] = useState<BoardMember | null>(null);
 
   const handleMemberClick = (member: BoardMember) => {
     setSelectedMember(member);
   };
 
+  const handleCloseDialog = () => {
+    setSelectedMember(null);
+  };
+
   return (
-    <section className="py-20 bg-gray-50">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-          {members.map((member) => (
-            <Card
-              key={member.id}
-              className="group hover:shadow-xl transition-all duration-300 border-none bg-white overflow-hidden cursor-pointer h-full flex flex-col"
-              onClick={() => handleMemberClick(member)}
-            >
-              <div className="relative aspect-[4/5] overflow-hidden">
-                <img
-                  src={member.image}
-                  alt={member.name}
-                  className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
-                  <p className="text-white text-sm font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                    Click to view details
-                  </p>
-                </div>
-              </div>
-              <CardContent className="p-6 text-center relative z-10 bg-white flex-grow flex flex-col justify-center">
-                <h3 className="text-xl font-bold text-gray-900 mb-2 group-hover:text-primary transition-colors">
-                  {titleCaseName(member.name)}
-                </h3>
-                <p className="text-primary font-medium text-sm uppercase tracking-wider">
-                  {member.position}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+    <section className="py-16 lg:py-24 bg-gray-100">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 font-serif mb-4">
+            Board of Directors
+          </h2>
         </div>
 
-        <Dialog
-          open={!!selectedMember}
-          onOpenChange={(open) => !open && setSelectedMember(null)}
-        >
-          <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-            <DialogHeader>
-              <DialogTitle className="text-2xl font-bold text-gray-900">
-                {selectedMember && titleCaseName(selectedMember.name)}
-              </DialogTitle>
-              <DialogDescription className="text-lg text-primary font-medium">
-                {selectedMember?.position}
-              </DialogDescription>
-            </DialogHeader>
+        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-8 lg:gap-8">
+          {members.map((member) => (
+            <div
+              key={member.id}
+              className="text-center cursor-pointer group"
+              onClick={() => handleMemberClick(member)}
+            >
+              <div className="relative w-full aspect-[9/10] mx-auto mb-4 md:mb-6 rounded-lg overflow-hidden bg-gray-200 border-1 border-gray-200 shadow-xl">
+                <img
+                  src={member.image}
+                  alt={titleCaseName(member.name)}
+                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <h3 className="text-base md:text-xl font-bold text-gray-900 text-start md:text-center mb-2 group-hover:text-gray-700 transition-colors">
+                {titleCaseName(member.name)}
+              </h3>
+              <p className="text-sm md:text-base text-gray-600 font-medium text-start md:text-center italic">
+                {member.position}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
 
-            {selectedMember && (
-              <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-8">
-                <div className="md:col-span-5">
-                  <div className="aspect-[3/4] rounded-lg overflow-hidden shadow-lg">
-                    <img
-                      src={selectedMember.image}
-                      alt={selectedMember.name}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-
+      <Dialog open={!!selectedMember} onOpenChange={handleCloseDialog}>
+        <DialogContent className="max-w-6xl max-h-[90vh] p-0 overflow-hidden overflow-y-auto">
+          <DialogTitle className="sr-only">
+            {selectedMember ? titleCaseName(selectedMember.name) : "Board Member Details"}
+          </DialogTitle>
+          {selectedMember && (
+            <div className="w-full">
+              <div className="flex flex-col md:flex-row items-start py-8 px-4 sm:py-12 sm:px-6 md:py-16 md:px-8 lg:px-12">
+                <div className="md:w-1/3 mb-6 md:mb-0 md:mr-12 flex-shrink-0">
+                  <img
+                    src={selectedMember.image}
+                    alt={`Portrait of ${titleCaseName(selectedMember.name)}`}
+                    className="rounded-lg shadow-md w-full aspect-[14/15] object-cover object-top"
+                  />
                   {selectedMember.qualifications &&
                     selectedMember.qualifications.length > 0 && (
-                      <div className="mt-6 bg-gray-50 p-4 rounded-lg border border-gray-100">
-                        <h4 className="font-semibold text-gray-900 mb-3 flex items-center">
-                          <span className="w-1 h-6 bg-primary mr-2 rounded-full"></span>
-                          Qualifications
-                        </h4>
-                        <ul className="space-y-2">
-                          {selectedMember.qualifications.map((qual, idx) => (
-                            <li
-                              key={idx}
-                              className="text-sm text-gray-600 flex items-start"
-                            >
-                              <span className="mr-2 text-primary">•</span>
-                              <span>{qual}</span>
-                            </li>
-                          ))}
+                      <div className="mt-4 bg-gray-50 p-4 rounded-md hidden md:block">
+                        <h3 className="text-base font-bold text-gray-900 mb-2">
+                          QUALIFICATIONS
+                        </h3>
+                        <ul className="list-disc pl-5 text-sm text-gray-800 space-y-1">
+                          {selectedMember.qualifications.map(
+                            (qualification, index) => (
+                              <li key={index}>{qualification}</li>
+                            )
+                          )}
                         </ul>
                       </div>
                     )}
                 </div>
-
-                <div className="md:col-span-7 space-y-4">
-                  <div
-                    className="prose prose-lg max-w-none text-gray-600 leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: selectedMember.bio }}
-                  />
+                <div className="md:w-2/3">
+                  <h1 className="text-2xl font-bold text-black tracking-wider">
+                    {titleCaseName(selectedMember.name)}
+                  </h1>
+                  <h2 className="text-sm font-semibold text-primary-600 tracking-widest mt-2 uppercase">
+                    {selectedMember.position}
+                  </h2>
+                  {selectedMember.qualifications &&
+                    selectedMember.qualifications.length > 0 && (
+                      <div className="mt-4 bg-gray-50 p-4 rounded-md md:hidden">
+                        <h3 className="text-base font-bold text-gray-900 mb-2">
+                          QUALIFICATIONS
+                        </h3>
+                        <ul className="list-disc pl-5 text-sm text-gray-800 space-y-1">
+                          {selectedMember.qualifications.map(
+                            (qualification, index) => (
+                              <li key={index}>{qualification}</li>
+                            )
+                          )}
+                        </ul>
+                      </div>
+                    )}
+                  <div className="mt-6 text-gray-900 text-start space-y-4">
+                    <div
+                      dangerouslySetInnerHTML={{ __html: selectedMember.bio }}
+                      className="prose prose-lg max-w-none"
+                    />
+                  </div>
                 </div>
               </div>
-            )}
-          </DialogContent>
-        </Dialog>
-      </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }
