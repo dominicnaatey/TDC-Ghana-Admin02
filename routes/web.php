@@ -42,24 +42,49 @@ Route::get('/admin/logout-action', function () {
     return redirect('/admin/login');
 })->name('filament.admin.auth.logout.get');
 
-Route::get('/fix-storage', function () {
-    $target = storage_path('app/public');
-    $link = public_path('storage');
+Route::get('/fix-production', function () {
+    $results = [];
 
-    if (file_exists($link)) {
-        return 'The "public/storage" link already exists.';
+    // 1. Clear Caches
+    try {
+        Artisan::call('optimize:clear');
+        $results[] = '✅ Caches cleared (optimize:clear)';
+    } catch (\Exception $e) {
+        $results[] = '❌ Cache clear failed: ' . $e->getMessage();
     }
 
-    if (function_exists('symlink')) {
-        try {
-            symlink($target, $link);
-            return 'Storage link created successfully via symlink().';
-        } catch (\Exception $e) {
-            return 'Failed to create link: ' . $e->getMessage();
+    // 2. Fix Storage Structure
+    $folders = [
+        'framework/sessions',
+        'framework/views',
+        'framework/cache',
+        'framework/cache/data',
+        'logs'
+    ];
+
+    foreach ($folders as $folder) {
+        $path = storage_path($folder);
+        if (!file_exists($path)) {
+            try {
+                mkdir($path, 0755, true);
+                $results[] = "✅ Created directory: storage/$folder";
+            } catch (\Exception $e) {
+                $results[] = "❌ Failed to create storage/$folder: " . $e->getMessage();
+            }
+        } else {
+            $results[] = "ℹ️ Directory exists: storage/$folder";
         }
-    } else {
-        return 'The symlink() function is disabled on this server. Please enable it in your hosting control panel (PHP Configuration -> Disabled Functions).';
     }
+
+    // 3. Check for Build Assets
+    $manifestPath = public_path('build/manifest.json');
+    if (file_exists($manifestPath)) {
+        $results[] = '✅ Build manifest found.';
+    } else {
+        $results[] = '❌ Build manifest MISSING! (public/build/manifest.json). Please upload the "public/build" folder.';
+    }
+
+    return response()->json($results);
 });
 
 
