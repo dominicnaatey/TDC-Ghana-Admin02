@@ -3,8 +3,13 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="description" content="Tema Development Corporation leads Ghana's transformation through innovative housing projects, strategic land development, and essential infrastructure that creates thriving communities.">
 
-        <title inertia>{{ config('app.name', 'Laravel') }}</title>
+        <title inertia>TDC Ghana Ltd - Building Ghana's Future Together</title>
+
+        <link rel="icon" href="/tdc_logo.ico">
+        <link rel="shortcut icon" href="/tdc_logo.ico">
+        <link rel="apple-touch-icon" href="/tdc_logo.ico">
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
