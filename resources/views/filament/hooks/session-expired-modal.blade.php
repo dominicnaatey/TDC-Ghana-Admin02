@@ -1,6 +1,6 @@
 <div
     x-data="{ open: false }"
-    @session-expired-open.window="open = true"
+    x-on:session-expired-open.window="open = true"
     x-show="open"
     style="display: none;"
     class="fixed inset-0 z-[99999] flex items-center justify-center bg-gray-900/50 backdrop-blur-sm p-4"

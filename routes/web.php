@@ -42,4 +42,24 @@ Route::get('/admin/logout-action', function () {
     return redirect('/admin/login');
 })->name('filament.admin.auth.logout.get');
 
+Route::get('/fix-storage', function () {
+    $target = storage_path('app/public');
+    $link = public_path('storage');
+
+    if (file_exists($link)) {
+        return 'The "public/storage" link already exists.';
+    }
+
+    if (function_exists('symlink')) {
+        try {
+            symlink($target, $link);
+            return 'Storage link created successfully via symlink().';
+        } catch (\Exception $e) {
+            return 'Failed to create link: ' . $e->getMessage();
+        }
+    } else {
+        return 'The symlink() function is disabled on this server. Please enable it in your hosting control panel (PHP Configuration -> Disabled Functions).';
+    }
+});
+
 
