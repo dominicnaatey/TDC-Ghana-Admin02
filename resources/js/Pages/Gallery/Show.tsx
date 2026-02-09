@@ -42,7 +42,7 @@ export default function GalleryShow({ gallery }: { gallery: GalleryAlbum }) {
             <Button variant="ghost" asChild className="text-gray-600 hover:text-accent hover:bg-transparent p-0 h-auto">
               <Link href={route('gallery')}>
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Back to Gallery
+                Back to Gallery 
               </Link>
             </Button>
           </div>

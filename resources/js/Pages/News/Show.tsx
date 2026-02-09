@@ -154,10 +154,7 @@ export default function Show({ post, relatedNews }: { post: Post, relatedNews: N
         {/* Header Navigation */}
         <div className="border-b border-gray-200">
           <div className="max-w-4xl mx-auto px-4 py-4">
-            <Button
-              variant="ghost"
-              asChild
-              className="text-gray-600 hover:text-black"
+            <Button variant="ghost" asChild className="text-gray-800 hover:text-accent hover:bg-transparent p-0 h-auto"
             >
               <Link href={route('news.index')}>
                 <ArrowLeft className="w-4 h-4 mr-2" />

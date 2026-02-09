@@ -83,8 +83,9 @@ export default function Show({ project, contactInfo }: { project: Project, conta
         {/* Header */}
         <div className="bg-white border-b">
           <div className="container max-w-7xl mx-auto px-4 py-6">
-            <Button variant="ghost" asChild className="mb-4 pl-0 hover:bg-transparent">
-              <Link href={route('projects.index')} className="flex items-center text-gray-600 hover:text-primary">
+            <Button variant="ghost" asChild className="text-gray-800 hover:text-accent hover:bg-transparent p-0 mb-4 h-auto"
+            >
+              <Link href={route('projects.index')}>
                 <ArrowLeft className="w-4 h-4 mr-2" />
                 Back to Projects
               </Link>
