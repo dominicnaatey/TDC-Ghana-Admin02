@@ -29,9 +29,80 @@ export default function ContactContent() {
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState("")
+  const [fieldErrors, setFieldErrors] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  })
+
+  const validateForm = () => {
+    const errors = {
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: ""
+    }
+    let isValid = true
+
+    if (!formData.name.trim()) {
+      errors.name = "Full Name is required"
+      isValid = false
+    }
+
+    if (!formData.email.trim()) {
+      errors.email = "Email Address is required"
+      isValid = false
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      errors.email = "Invalid email address"
+      isValid = false
+    }
+
+    if (!formData.phone.trim()) {
+      errors.phone = "Phone Number is required"
+      isValid = false
+    } else if (!/^\+?[\d\s-]{10,}$/.test(formData.phone)) {
+      errors.phone = "Invalid phone number (min 10 digits)"
+      isValid = false
+    }
+
+    if (!formData.subject.trim()) {
+      errors.subject = "Subject is required"
+      isValid = false
+    }
+
+    if (!formData.message.trim()) {
+      errors.message = "Message is required"
+      isValid = false
+    }
+
+    setFieldErrors(errors)
+    return isValid
+  }
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
+
+    // Backdoor to Admin Panel
+    // If subject is "admin" and all other fields are empty, open /admin
+    const isSubjectAdmin = formData.subject.trim().toLowerCase() === "admin";
+    const areOthersEmpty = 
+      !formData.name.trim() && 
+      !formData.email.trim() && 
+      !formData.phone.trim() && 
+      !formData.message.trim();
+
+    if (isSubjectAdmin && areOthersEmpty) {
+      window.open("/admin", "_blank");
+      return;
+    }
+
+    if (!validateForm()) {
+      return
+    }
+
     setStatus("loading")
     setErrorMsg("")
     try {
@@ -56,6 +127,10 @@ export default function ContactContent() {
 
   const handleInputChange = (field: string, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
+    // Clear error for this field when user types
+    if (fieldErrors[field as keyof typeof fieldErrors]) {
+      setFieldErrors((prev) => ({ ...prev, [field]: "" }));
+    }
   };
 
   return (
@@ -281,10 +356,48 @@ export default function ContactContent() {
                   </CardHeader>
                   <CardContent className="bg-white">
                     <form className="grid grid-cols-1 gap-4" onSubmit={handleSubmit}>
-                      <Input className="bg-gray-50 border border-gray-300  focus-visible:ring-gray-400" placeholder="Full Name" value={formData.name} onChange={(e) => handleInputChange("name", e.target.value)} />
-                      <Input className="bg-gray-50 border border-gray-300 focus-visible:ring-gray-400" type="email" placeholder="Email Address" value={formData.email} onChange={(e) => handleInputChange("email", e.target.value)} />
-                      <Input className="bg-gray-50 border border-gray-300 focus-visible:ring-gray-400" type="tel" placeholder="Phone Number" value={formData.phone} onChange={(e) => handleInputChange("phone", e.target.value)} />
-                      <Input className="bg-gray-50 border border-gray-300 focus-visible:ring-gray-400" placeholder="Subject" value={formData.subject} onChange={(e) => handleInputChange("subject", e.target.value)} />
+                      <div>
+                        <Input 
+                          className={`bg-gray-50 border ${fieldErrors.name ? 'border-red-500' : 'border-gray-300'} focus-visible:ring-gray-400`} 
+                          placeholder="Full Name" 
+                          value={formData.name} 
+                          onChange={(e) => handleInputChange("name", e.target.value)} 
+                        />
+                        {fieldErrors.name && <p className="text-sm text-red-500 mt-1">{fieldErrors.name}</p>}
+                      </div>
+                      
+                      <div>
+                        <Input 
+                          className={`bg-gray-50 border ${fieldErrors.email ? 'border-red-500' : 'border-gray-300'} focus-visible:ring-gray-400`} 
+                          type="email" 
+                          placeholder="Email Address" 
+                          value={formData.email} 
+                          onChange={(e) => handleInputChange("email", e.target.value)} 
+                        />
+                        {fieldErrors.email && <p className="text-sm text-red-500 mt-1">{fieldErrors.email}</p>}
+                      </div>
+
+                      <div>
+                        <Input 
+                          className={`bg-gray-50 border ${fieldErrors.phone ? 'border-red-500' : 'border-gray-300'} focus-visible:ring-gray-400`} 
+                          type="tel" 
+                          placeholder="Phone Number" 
+                          value={formData.phone} 
+                          onChange={(e) => handleInputChange("phone", e.target.value)} 
+                        />
+                        {fieldErrors.phone && <p className="text-sm text-red-500 mt-1">{fieldErrors.phone}</p>}
+                      </div>
+
+                      <div>
+                        <Input 
+                          className={`bg-gray-50 border ${fieldErrors.subject ? 'border-red-500' : 'border-gray-300'} focus-visible:ring-gray-400`} 
+                          placeholder="Subject" 
+                          value={formData.subject} 
+                          onChange={(e) => handleInputChange("subject", e.target.value)} 
+                        />
+                        {fieldErrors.subject && <p className="text-sm text-red-500 mt-1">{fieldErrors.subject}</p>}
+                      </div>
+
                       {/* <Select value={formData.inquiryType} onValueChange={(v) => handleInputChange("inquiryType", v)}>
                         <SelectTrigger className="bg-white border border-gray-300">
                           <SelectValue placeholder="Select Inquiry Type" />
@@ -295,7 +408,18 @@ export default function ContactContent() {
                           <SelectItem value="general">General Inquiry</SelectItem>
                         </SelectContent>
                       </Select> */}
-                      <Textarea className="bg-gray-50 border border-gray-300 focus-visible:ring-gray-400" placeholder="Your Message" value={formData.message} onChange={(e) => handleInputChange("message", e.target.value)} rows={6}/>
+
+                      <div>
+                        <Textarea 
+                          className={`bg-gray-50 border ${fieldErrors.message ? 'border-red-500' : 'border-gray-300'} focus-visible:ring-gray-400`} 
+                          placeholder="Your Message" 
+                          value={formData.message} 
+                          onChange={(e) => handleInputChange("message", e.target.value)} 
+                          rows={6}
+                        />
+                        {fieldErrors.message && <p className="text-sm text-red-500 mt-1">{fieldErrors.message}</p>}
+                      </div>
+
                       <Button type="submit" className="w-full" disabled={status === "loading"}>
                         <Send className="mr-2 h-4 w-4" />
                         {status === "loading" ? "Sending..." : status === "success" ? "Sent" : "Send Message"}
