@@ -55,6 +55,7 @@ class ManageMailSettings extends Page implements HasForms
                             ->label('Encryption')
                             ->options([
                                 'tls' => 'TLS',
+                                'starttls' => 'STARTTLS (Office 365)',
                                 'ssl' => 'SSL',
                                 'null' => 'None',
                             ])

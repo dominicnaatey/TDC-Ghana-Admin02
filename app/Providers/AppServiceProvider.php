@@ -61,7 +61,12 @@ class AppServiceProvider extends ServiceProvider
                     if ($settings->mail_username) Config::set('mail.mailers.smtp.username', $settings->mail_username);
                     if ($settings->mail_password) Config::set('mail.mailers.smtp.password', $settings->mail_password);
                     if ($settings->mail_encryption && $settings->mail_encryption !== 'null') {
-                        Config::set('mail.mailers.smtp.encryption', $settings->mail_encryption);
+                        $encryption = $settings->mail_encryption;
+                        // Map explicit starttls to tls as Laravel uses 'tls' for STARTTLS
+                        if ($encryption === 'starttls') {
+                            $encryption = 'tls';
+                        }
+                        Config::set('mail.mailers.smtp.encryption', $encryption);
                     } elseif ($settings->mail_encryption === 'null') {
                         Config::set('mail.mailers.smtp.encryption', null);
                     }
