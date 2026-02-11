@@ -1,7 +1,7 @@
 "use client";
 
 import type { FormEvent } from "react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,6 +11,12 @@ import { MapPin, Phone, Mail, Clock, Send, MessageCircle } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWhatsapp, faFacebook, faTwitter, faInstagram, faLinkedin, faYoutube, faTiktok } from "@fortawesome/free-brands-svg-icons";
 import { asset } from "@/Pages/utils";
+
+declare global {
+  interface Window {
+    grecaptcha: any;
+  }
+}
 
 export default function ContactContent() {
   const iconSize = "clamp(18px, 2.5vw, 20px)";
@@ -29,6 +35,43 @@ export default function ContactContent() {
 
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle")
   const [errorMsg, setErrorMsg] = useState("")
+  const [showV2, setShowV2] = useState(false);
+  const [v2Token, setV2Token] = useState<string | null>(null);
+  const v2ContainerRef = useRef<HTMLDivElement>(null);
+  const v2WidgetId = useRef<number | null>(null);
+
+  useEffect(() => {
+    // Load reCAPTCHA v3 script
+    const v3SiteKey = import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY;
+    if (!v3SiteKey) return;
+
+    const script = document.createElement("script");
+    script.src = `https://www.google.com/recaptcha/api.js?render=${v3SiteKey}`;
+    script.async = true;
+    script.defer = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+      const badge = document.querySelector('.grecaptcha-badge');
+      if (badge) badge.remove();
+    };
+  }, []);
+
+  useEffect(() => {
+    if (showV2 && v2ContainerRef.current && window.grecaptcha) {
+      window.grecaptcha.ready(() => {
+        if (v2WidgetId.current === null) {
+          v2WidgetId.current = window.grecaptcha.render(v2ContainerRef.current, {
+            sitekey: import.meta.env.VITE_RECAPTCHA_V2_SITE_KEY,
+            callback: (token: string) => setV2Token(token),
+            "expired-callback": () => setV2Token(null),
+          });
+        }
+      });
+    }
+  }, [showV2]);
+
   const [fieldErrors, setFieldErrors] = useState({
     name: "",
     email: "",
@@ -106,21 +149,56 @@ export default function ContactContent() {
     setStatus("loading")
     setErrorMsg("")
     try {
+      // Execute reCAPTCHA v3
+      const v3SiteKey = import.meta.env.VITE_RECAPTCHA_V3_SITE_KEY;
+      if (!window.grecaptcha) {
+        throw new Error("reCAPTCHA not loaded");
+      }
+
+      const v3Token = await new Promise<string>((resolve, reject) => {
+        window.grecaptcha.ready(() => {
+          window.grecaptcha.execute(v3SiteKey, { action: 'contact_submit' })
+            .then(resolve)
+            .catch(reject);
+        });
+      });
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ 
+          ...formData, 
+          recaptcha_v3_token: v3Token,
+          recaptcha_v2_token: v2Token 
+        }),
       })
+
+      if (res.status === 403) {
+        const body = await res.json()
+        if (body.status === 'v2_fallback_required') {
+          setShowV2(true)
+          setErrorMsg("Please complete the additional verification below.")
+          setStatus("idle")
+          return
+        }
+      }
+
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         setErrorMsg(String(body?.error || "failed"))
         setStatus("error")
         return
       }
+
       setStatus("success")
       setFormData({ name: "", email: "", phone: "", subject: "", inquiryType: "", message: "" })
-    } catch {
-      setErrorMsg("network")
+      setShowV2(false)
+      setV2Token(null)
+      if (v2WidgetId.current !== null && window.grecaptcha) {
+        window.grecaptcha.reset(v2WidgetId.current)
+      }
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : "network")
       setStatus("error")
     }
   }
@@ -419,6 +497,13 @@ export default function ContactContent() {
                         />
                         {fieldErrors.message && <p className="text-sm text-red-500 mt-1">{fieldErrors.message}</p>}
                       </div>
+
+                      {showV2 && (
+                        <div className="flex flex-col items-center my-4 space-y-2">
+                          <p className="text-sm text-gray-600">Verification required:</p>
+                          <div ref={v2ContainerRef}></div>
+                        </div>
+                      )}
 
                       <Button type="submit" className="w-full" disabled={status === "loading"}>
                         <Send className="mr-2 h-4 w-4" />
