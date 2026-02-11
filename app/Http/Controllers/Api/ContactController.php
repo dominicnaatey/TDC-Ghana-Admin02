@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\Validator;
 
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Http;
 
 class ContactController extends Controller
 {
@@ -20,10 +21,57 @@ class ContactController extends Controller
             'phone' => 'nullable|string|max:20',
             'subject' => 'nullable|string|max:255',
             'message' => 'required|string',
+            'recaptcha_v3_token' => 'required|string',
+            'recaptcha_v2_token' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
             return response()->json(['error' => $validator->errors()->first()], 422);
+        }
+
+        // 1. Verify reCAPTCHA v3
+        $v3Response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+            'secret' => config('services.recaptcha.v3.secret_key'),
+            'response' => $request->recaptcha_v3_token,
+            'remoteip' => $request->ip(),
+        ]);
+
+        if (!$v3Response->json('success')) {
+            Log::warning('reCAPTCHA v3 validation failed', [
+                'ip' => $request->ip(),
+                'errors' => $v3Response->json('error-codes')
+            ]);
+            return response()->json(['error' => 'reCAPTCHA verification failed.'], 422);
+        }
+
+        $score = $v3Response->json('score');
+        
+        // 2. Handle low score with v2 fallback
+        if ($score !== null && $score < 0.5) {
+            // Check if v2 token was provided
+            if (!$request->recaptcha_v2_token) {
+                return response()->json([
+                    'status' => 'v2_fallback_required',
+                    'message' => 'Additional verification required.'
+                ], 403);
+            }
+
+            // Verify v2 token
+            $v2Response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                'secret' => config('services.recaptcha.v2.secret_key'),
+                'response' => $request->recaptcha_v2_token,
+                'remoteip' => $request->ip(),
+            ]);
+
+            if (!$v2Response->json('success')) {
+                Log::warning('reCAPTCHA v2 fallback failed', [
+                    'ip' => $request->ip(),
+                    'errors' => $v2Response->json('error-codes')
+                ]);
+                return response()->json(['error' => 'reCAPTCHA v2 verification failed.'], 422);
+            }
+            
+            Log::info('reCAPTCHA v2 fallback successful', ['ip' => $request->ip()]);
         }
 
         try {
