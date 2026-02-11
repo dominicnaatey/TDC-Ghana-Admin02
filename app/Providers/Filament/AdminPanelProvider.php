@@ -31,6 +31,7 @@ class AdminPanelProvider extends PanelProvider
             ->id('admin')
             ->path('admin')
             ->login()
+            ->passwordReset()
             ->userMenuItems([
                 'profile' => MenuItem::make()->label('Profile')->url(fn (): string => Profile::getUrl()),
             ])

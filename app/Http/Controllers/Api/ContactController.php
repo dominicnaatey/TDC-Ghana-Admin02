@@ -52,15 +52,21 @@ class ContactController extends Controller
 
     private function buildEmailContent(array $data): string
     {
+        $name = htmlspecialchars($data['name']);
+        $email = htmlspecialchars($data['email']);
+        $phone = htmlspecialchars($data['phone'] ?? 'N/A');
+        $subject = htmlspecialchars($data['subject'] ?? 'N/A');
+        $message = nl2br(htmlspecialchars($data['message']));
+
         return "
             <h2>New Contact Form Submission</h2>
-            <p><strong>Name:</strong> {$data['name']}</p>
-            <p><strong>Email:</strong> {$data['email']}</p>
-            <p><strong>Phone:</strong> " . ($data['phone'] ?? 'N/A') . "</p>
-            <p><strong>Subject:</strong> " . ($data['subject'] ?? 'N/A') . "</p>
+            <p><strong>Name:</strong> {$name}</p>
+            <p><strong>Email:</strong> {$email}</p>
+            <p><strong>Phone:</strong> {$phone}</p>
+            <p><strong>Subject:</strong> {$subject}</p>
             <br>
             <p><strong>Message:</strong></p>
-            <p>" . nl2br(htmlspecialchars($data['message'])) . "</p>
+            <p>{$message}</p>
         ";
     }
 }

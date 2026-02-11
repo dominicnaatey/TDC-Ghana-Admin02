@@ -8,7 +8,7 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::prefix('v1')->group(function () {
+Route::prefix('v1')->middleware('throttle:api')->group(function () {
     Route::get('/posts', [ApiController::class, 'posts']);
     Route::get('/posts/{post:slug}', [ApiController::class, 'post']);
     Route::get('/categories', [ApiController::class, 'categories']);
@@ -18,4 +18,4 @@ Route::prefix('v1')->group(function () {
     Route::get('/board-members', [ApiController::class, 'boardMembers']);
 });
 
-Route::post('/contact', [App\Http\Controllers\Api\ContactController::class, 'submit']);
+Route::post('/contact', [App\Http\Controllers\Api\ContactController::class, 'submit'])->middleware('throttle:contact');
