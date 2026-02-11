@@ -33,12 +33,14 @@ class SecurityHeaders
         // Note: This is a relatively permissive CSP to avoid breaking common integrations.
         // In a production environment, this should be tightened based on actual needs.
         $csp = "default-src 'self'; ";
-        $csp .= "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; ";
-        $csp .= "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; ";
-        $csp .= "img-src 'self' data: https:; ";
-        $csp .= "font-src 'self' https://fonts.gstatic.com; ";
-        $csp .= "connect-src 'self' https:; ";
-        $csp .= "frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; ";
+        $csp .= "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://mux.com *.mux.com; ";
+        $csp .= "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net https://fonts.bunny.net; ";
+        $csp .= "img-src 'self' data: https: https://image.mux.com *.mux.com; ";
+        $csp .= "media-src 'self' blob: https://mux.com *.mux.com *.mux.io; ";
+        $csp .= "font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net; ";
+        $csp .= "connect-src 'self' https: *.mux.com *.mux.io; ";
+        $csp .= "frame-src 'self' https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://mux.com *.mux.com; ";
+        $csp .= "worker-src 'self' blob:; ";
         $csp .= "object-src 'none';";
         
         $response->headers->set('Content-Security-Policy', $csp);

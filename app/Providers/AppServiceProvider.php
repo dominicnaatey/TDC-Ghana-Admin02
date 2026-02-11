@@ -14,6 +14,7 @@ use App\Overrides\MyHandleRequests;
 use Filament\Support\Facades\FilamentView;
 use Filament\View\PanelsRenderHook;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -69,33 +70,38 @@ class AppServiceProvider extends ServiceProvider
     protected function configureMailSettings(): void
     {
         try {
-            if (Schema::hasTable('mail_settings')) {
-                $settings = \App\Models\MailSetting::first();
-                if ($settings) {
-                    if ($settings->mail_host) Config::set('mail.mailers.smtp.host', $settings->mail_host);
-                    if ($settings->mail_port) Config::set('mail.mailers.smtp.port', $settings->mail_port);
-                    if ($settings->mail_username) Config::set('mail.mailers.smtp.username', $settings->mail_username);
-                    if ($settings->mail_password) Config::set('mail.mailers.smtp.password', $settings->mail_password);
-                    if ($settings->mail_encryption && $settings->mail_encryption !== 'null') {
-                        $encryption = $settings->mail_encryption;
-                        // Map explicit starttls to tls as Laravel uses 'tls' for STARTTLS
-                        if ($encryption === 'starttls') {
-                            $encryption = 'tls';
-                        }
-                        Config::set('mail.mailers.smtp.encryption', $encryption);
-                    } elseif ($settings->mail_encryption === 'null') {
-                        Config::set('mail.mailers.smtp.encryption', null);
-                    }
-                    
-                    if ($settings->mail_from_address) Config::set('mail.from.address', $settings->mail_from_address);
-                    if ($settings->mail_from_name) Config::set('mail.from.name', $settings->mail_from_name);
-                    
-                    if ($settings->receiver_email) Config::set('mail.contact_receiver_email', $settings->receiver_email);
-                    
-                    // Force mailer to SMTP if settings are present
-                    Config::set('mail.default', 'smtp');
-                    Config::set('mail.mailers.smtp.transport', 'smtp');
+            // Cache the settings for 60 minutes to prevent DB queries on every request
+            $settings = Cache::remember('app_mail_settings', 3600, function () {
+                if (Schema::hasTable('mail_settings')) {
+                    return \App\Models\MailSetting::first();
                 }
+                return null;
+            });
+
+            if ($settings) {
+                if ($settings->mail_host) Config::set('mail.mailers.smtp.host', $settings->mail_host);
+                if ($settings->mail_port) Config::set('mail.mailers.smtp.port', $settings->mail_port);
+                if ($settings->mail_username) Config::set('mail.mailers.smtp.username', $settings->mail_username);
+                if ($settings->mail_password) Config::set('mail.mailers.smtp.password', $settings->mail_password);
+                if ($settings->mail_encryption && $settings->mail_encryption !== 'null') {
+                    $encryption = $settings->mail_encryption;
+                    // Map explicit starttls to tls as Laravel uses 'tls' for STARTTLS
+                    if ($encryption === 'starttls') {
+                        $encryption = 'tls';
+                    }
+                    Config::set('mail.mailers.smtp.encryption', $encryption);
+                } elseif ($settings->mail_encryption === 'null') {
+                    Config::set('mail.mailers.smtp.encryption', null);
+                }
+                
+                if ($settings->mail_from_address) Config::set('mail.from.address', $settings->mail_from_address);
+                if ($settings->mail_from_name) Config::set('mail.from.name', $settings->mail_from_name);
+                
+                if ($settings->receiver_email) Config::set('mail.contact_receiver_email', $settings->receiver_email);
+                
+                // Force mailer to SMTP if settings are present
+                Config::set('mail.default', 'smtp');
+                Config::set('mail.mailers.smtp.transport', 'smtp');
             }
         } catch (\Exception $e) {
             // Quietly fail if DB is not ready
