@@ -43,6 +43,8 @@ class AppServiceProvider extends ServiceProvider
             if (file_exists($cacertPath)) {
                 ini_set('curl.cainfo', $cacertPath);
                 ini_set('openssl.cafile', $cacertPath);
+                putenv("CURL_CA_BUNDLE={$cacertPath}");
+                putenv("SSL_CERT_FILE={$cacertPath}");
             }
         }
 

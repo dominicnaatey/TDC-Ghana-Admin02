@@ -74,6 +74,9 @@ return [
 
         'widgets' => [
             'AccountWidget', 'FilamentInfoWidget',
+            'ActiveUsersOneDayWidget', 'ActiveUsersSevenDayWidget', 'ActiveUsersTwentyEightDayWidget',
+            'PageViewsWidget', 'VisitorsWidget', 'SessionsWidget', 'SessionsDurationWidget',
+            'SessionsByCountryWidget', 'SessionsByDeviceWidget', 'MostVisitedPagesWidget', 'TopReferrersListWidget',
         ],
 
         'resources' => [],
