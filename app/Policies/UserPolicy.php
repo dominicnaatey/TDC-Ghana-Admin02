@@ -60,8 +60,13 @@ class UserPolicy
      * @param  \App\Models\User  $user
      * @return bool
      */
-    public function delete(User $user): bool
+    public function delete(User $user, User $model): bool
     {
+        // Prevent deleting the root user
+        if ($model->hasRole('super_admin') || $model->email === 'root@tdc.gh') {
+            return false;
+        }
+
         return $user->can('delete_user');
     }
 
