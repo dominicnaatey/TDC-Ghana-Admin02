@@ -35,6 +35,7 @@ class User extends Authenticatable implements HasAvatar, FilamentUser
      */
     protected $fillable = [
         'name',
+        'username',
         'email',
         'password',
     ];
