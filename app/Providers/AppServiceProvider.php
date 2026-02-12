@@ -52,6 +52,8 @@ class AppServiceProvider extends ServiceProvider
         );
 
         $this->configureMailSettings();
+        
+        $this->configureAnalyticsSettings();
 
         $this->configureRateLimiting();
     }
@@ -65,6 +67,33 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('contact', function (Request $request) {
             return Limit::perMinute(5)->by($request->ip());
         });
+    }
+
+    protected function configureAnalyticsSettings(): void
+    {
+        try {
+            $settings = Cache::remember('app_analytics_settings', 3600, function () {
+                if (Schema::hasTable('analytics_settings')) {
+                    return \App\Models\AnalyticsSetting::first();
+                }
+                return null;
+            });
+
+            if ($settings) {
+                if ($settings->property_id) {
+                    Config::set('analytics.property_id', $settings->property_id);
+                }
+                
+                if ($settings->service_account_json) {
+                    $json = json_decode($settings->service_account_json, true);
+                    if ($json) {
+                        Config::set('analytics.service_account_credentials_json', $json);
+                    }
+                }
+            }
+        } catch (\Exception $e) {
+            // Log error or fail silently if DB connection fails
+        }
     }
 
     protected function configureMailSettings(): void
