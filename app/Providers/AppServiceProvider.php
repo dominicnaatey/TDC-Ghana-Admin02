@@ -37,6 +37,15 @@ class AppServiceProvider extends ServiceProvider
     {
         Schema::defaultStringLength(191);
 
+        // Fix for cURL SSL certificate issue in local development
+        if ($this->app->isLocal()) {
+            $cacertPath = base_path('cacert.pem');
+            if (file_exists($cacertPath)) {
+                ini_set('curl.cainfo', $cacertPath);
+                ini_set('openssl.cafile', $cacertPath);
+            }
+        }
+
         if (env('APP_URL')) {
             $url = env('APP_URL');
             URL::forceRootUrl($url);
