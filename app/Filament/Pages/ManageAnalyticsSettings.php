@@ -10,6 +10,7 @@ use Filament\Pages\Page;
 use Illuminate\Support\Facades\Cache;
 use Filament\Forms\Contracts\HasForms;
 use Filament\Forms\Concerns\InteractsWithForms;
+use Illuminate\Support\Facades\Auth;
 
 class ManageAnalyticsSettings extends Page implements HasForms
 {
@@ -23,6 +24,11 @@ class ManageAnalyticsSettings extends Page implements HasForms
     protected static ?int $navigationSort = 3;
 
     protected static string $view = 'filament.pages.manage-analytics-settings';
+
+    public static function canAccess(): bool
+    {
+        return Auth::user()?->hasRole('super_admin') ?? false;
+    }
 
     public ?array $data = [];
 
