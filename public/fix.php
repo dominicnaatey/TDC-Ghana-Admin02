@@ -1,5 +1,41 @@
 <?php
 
+// Define the password here
+$access_password = '$fix_init'; // CHANGE THIS PASSWORD
+
+$submitted_password = $_POST['password'] ?? '';
+
+if ($submitted_password !== $access_password) {
+    ?>
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Maintenance Access</title>
+        <style>
+            body { font-family: system-ui, -apple-system, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f3f4f6; }
+            .card { background: white; padding: 2rem; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); width: 100%; max-width: 400px; }
+            input { width: 100%; padding: 0.5rem; margin-bottom: 1rem; border: 1px solid #d1d5db; border-radius: 0.375rem; box-sizing: border-box; }
+            button { width: 100%; background: #2563eb; color: white; padding: 0.5rem; border: none; border-radius: 0.375rem; cursor: pointer; font-weight: 500; }
+            button:hover { background: #1d4ed8; }
+            h2 { margin-top: 0; text-align: center; color: #1f2937; }
+        </style>
+    </head>
+    <body>
+        <div class="card">
+            <h2>Maintenance Access</h2>
+            <form method="post">
+                <input type="password" name="password" placeholder="Enter Password" required autofocus>
+                <button type="submit">Run Fixer</button>
+            </form>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
+}
+
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Support\Facades\Artisan;
 
