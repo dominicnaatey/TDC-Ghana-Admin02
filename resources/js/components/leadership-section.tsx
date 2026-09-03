@@ -23,11 +23,11 @@ const DEFAULT_LEADERS: Leader[] = [
     role: "President of The Republic of Ghana",
     imageSrc: "/leadership/1.jpg",
   },
-  // {
-  //   name: "Hon. Kenneth Gilbert Adjei",
-  //   role: "Minister for Works and Housing",
-  //   imageSrc: "/leadership/2.jpg",
-  // },
+  {
+    name: "Hon. Ahmed Ibrahim",
+    role: "Minister for Works and Housing",
+    imageSrc: "/leadership/2.jpg",
+  },
   {
     name: "Mr. Courage Makafui Nunekpeku",
     role: "Managing Director, TDC Ghana Ltd",
@@ -36,7 +36,7 @@ const DEFAULT_LEADERS: Leader[] = [
 ];
 
 const DEFAULT_PARAGRAPHS: string[] = [
-  "Under the leadership of H.E. John Dramani Mahama, Ghana witnessed remarkable strides in governance and development. His vision and commitment to progress led to the appointment of Hon. Kenneth Gilbert Adjei as Minister for Works and Housing, bringing fresh energy and focus to the sector.",
+  "Under the leadership of H.E. John Dramani Mahama, Ghana witnessed remarkable strides in governance and development. His vision and commitment to progress led to the appointment of Hon. Ahmed Ibrahim as Minister for Works and Housing, bringing fresh energy and focus to the sector.",
   "In the same spirit of transformation, Mr. Courage Makafui Nunekpeku was appointed as the Managing Director of TDC Ghana Ltd. Under his stewardship, the face of TDC Ghana has changed significantly, with the establishment of a 24-hour call center to serve clients promptly and efficiently.",
   "Today, TDC Ghana is recognized for delivering prestige and premium services, ensuring that the needs of customers are met with professionalism, speed, and excellence.",
 ];
