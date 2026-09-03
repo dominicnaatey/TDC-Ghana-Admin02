@@ -23,11 +23,11 @@ const DEFAULT_LEADERS: Leader[] = [
     role: "President of The Republic of Ghana",
     imageSrc: "/leadership/1.jpg",
   },
-  {
-    name: "Hon. Kenneth Gilbert Adjei",
-    role: "Minister for Works and Housing",
-    imageSrc: "/leadership/2.jpg",
-  },
+  // {
+  //   name: "Hon. Kenneth Gilbert Adjei",
+  //   role: "Minister for Works and Housing",
+  //   imageSrc: "/leadership/2.jpg",
+  // },
   {
     name: "Mr. Courage Makafui Nunekpeku",
     role: "Managing Director, TDC Ghana Ltd",
