@@ -308,7 +308,7 @@ export default function JobOpeningsClient() {
                 </div>
 
                 {/* Detail Body — scrollable */}
-                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 text-sm text-gray-700">
+                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 text-md text-gray-700">
                   {/* Summary */}
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2">Job Summary</h3>
