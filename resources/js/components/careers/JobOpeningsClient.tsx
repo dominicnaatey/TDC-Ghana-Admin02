@@ -284,9 +284,9 @@ export default function JobOpeningsClient() {
 
             {/* ── Right: Job Detail ── */}
             {displayedActive && (
-              <div className="hidden md:flex flex-col flex-1 sticky top-6 self-start h-[93vh] overflow-y-auto bg-white rounded-xl shadow-sm border border-gray-100">
-                {/* Detail Header */}
-                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
+              <div className="hidden md:flex flex-col flex-1 sticky top-6 self-start h-[93vh] bg-white rounded-xl shadow-sm border border-gray-100">
+                {/* Detail Header — fixed, never scrolls */}
+                <div className="shrink-0 px-6 pt-6 pb-4 border-b border-gray-100">
                   <h2 className="text-xl font-bold text-gray-900">{displayedActive.title}</h2>
                   <p className="text-sm text-gray-600 mt-0.5">
                     {displayedActive.company} · {displayedActive.location}
@@ -307,8 +307,8 @@ export default function JobOpeningsClient() {
                   </div>
                 </div>
 
-                {/* Detail Body */}
-                <div className="px-6 py-5 space-y-6 text-sm text-gray-700">
+                {/* Detail Body — scrollable */}
+                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 text-sm text-gray-700">
                   {/* Summary */}
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2">Job Summary</h3>
