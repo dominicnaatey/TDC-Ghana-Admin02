@@ -284,9 +284,9 @@ export default function JobOpeningsClient() {
 
             {/* ── Right: Job Detail ── */}
             {displayedActive && (
-              <div className="hidden md:flex flex-col flex-1 bg-[#DCDCDC] rounded-xl md:max-h-[calc(100vh-220px)] overflow-y-auto">
+              <div className="hidden md:block flex-1 sticky top-6 self-start h-[93vh] overflow-y-auto bg-white rounded-xl shadow-sm border border-gray-100">
                 {/* Detail Header */}
-                <div className="sticky top-0 bg-[#DCDCDC] px-6 pt-6 pb-4 border-b border-black/10 rounded-t-xl">
+                <div className="px-6 pt-6 pb-4 border-b border-gray-100">
                   <h2 className="text-xl font-bold text-gray-900">{displayedActive.title}</h2>
                   <p className="text-sm text-gray-600 mt-0.5">
                     {displayedActive.company} · {displayedActive.location}
@@ -295,22 +295,16 @@ export default function JobOpeningsClient() {
                     <span className="bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-full">
                       {displayedActive.type}
                     </span>
-                    <span className="bg-white/60 text-gray-700 px-2.5 py-1 rounded-full">
+                    <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full">
                       {displayedActive.department}
                     </span>
-                    <span className="bg-white/60 text-gray-700 px-2.5 py-1 rounded-full">
+                    <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full">
                       Reports to: {displayedActive.reportsTo}
                     </span>
                     <span className="bg-orange-50 text-orange-700 font-semibold px-2.5 py-1 rounded-full">
                       Deadline: {displayedActive.deadline}
                     </span>
                   </div>
-                  <a
-                    href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
-                    className="mt-4 inline-flex items-center justify-center w-full h-11 bg-primary text-primary-foreground font-bold text-sm rounded-lg hover:bg-primary/90 transition"
-                  >
-                    Apply Now
-                  </a>
                 </div>
 
                 {/* Detail Body */}
@@ -361,7 +355,7 @@ export default function JobOpeningsClient() {
                   </div>
 
                   {/* How to Apply */}
-                  <div className="bg-white/50 rounded-xl p-4 space-y-1">
+                  <div className="bg-gray-50 rounded-xl p-4 space-y-1 border border-gray-100">
                     <p className="font-bold text-gray-900">How to Apply</p>
                     <p>
                       Send your CV and cover letter to{" "}
