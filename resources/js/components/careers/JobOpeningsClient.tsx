@@ -235,7 +235,7 @@ export default function JobOpeningsClient() {
           <div className="flex gap-6 items-start">
 
             {/* ── Left: Job List ── */}
-            <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4 md:max-h-[calc(100vh-220px)] md:overflow-y-auto pr-1">
+            <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4 pr-1">
               {filteredJobs.map((job) => {
                 const isActive = job.id === displayedActive?.id
                 return (
