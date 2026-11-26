@@ -232,7 +232,7 @@ export default function JobOpeningsClient() {
         {filteredJobs.length === 0 ? (
           <p className="text-center text-gray-500 mt-8">No matching jobs found.</p>
         ) : (
-          <div className="flex gap-6 items-start">
+          <div className="flex gap-6 items-start relative">
 
             {/* ── Left: Job List ── */}
             <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4 pr-1">
@@ -284,7 +284,7 @@ export default function JobOpeningsClient() {
 
             {/* ── Right: Job Detail ── */}
             {displayedActive && (
-              <div className="hidden md:block flex-1 sticky top-6 self-start h-[93vh] overflow-y-auto bg-white rounded-xl shadow-sm border border-gray-100">
+              <div className="hidden md:flex flex-col flex-1 sticky top-6 self-start h-[93vh] overflow-y-auto bg-white rounded-xl shadow-sm border border-gray-100">
                 {/* Detail Header */}
                 <div className="px-6 pt-6 pb-4 border-b border-gray-100">
                   <h2 className="text-xl font-bold text-gray-900">{displayedActive.title}</h2>
