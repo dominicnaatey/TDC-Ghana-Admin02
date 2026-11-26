@@ -249,7 +249,7 @@ export default function JobOpeningsClient() {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-base font-bold text-text-gray leading-snug">
+                      <h3 className="text-md font-bold text-text-gray leading-snug">
                         {job.title}
                       </h3>
                       <ChevronRight
@@ -258,9 +258,9 @@ export default function JobOpeningsClient() {
                         }`}
                       />
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">{job.company}</p>
+                    <p className="text-base text-gray-500 mt-0.5">{job.company}</p>
 
-                    <div className="flex flex-wrap gap-3 mt-3 text-xs text-gray-500">
+                    <div className="flex flex-wrap gap-3 mt-3 text-sm text-gray-500">
                       <span className="flex items-center gap-1">
                         <MapPin className="w-3.5 h-3.5" /> {job.location}
                       </span>
@@ -270,7 +270,7 @@ export default function JobOpeningsClient() {
                     </div>
 
                     <div className="flex items-center justify-between mt-3">
-                      <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">
+                      <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-lg">
                         {job.type}
                       </span>
                       <span className="flex items-center gap-1 text-xs text-orange-600 font-medium">
