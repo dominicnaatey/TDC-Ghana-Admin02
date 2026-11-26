@@ -312,15 +312,8 @@ export default function JobOpeningsClient() {
         </p>
 
         {/* Search */}
-        <div className="mb-6">
-          <input
-            type="text"
-            placeholder="Search by job title, department, or location…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="w-full md:w-1/2 border border-gray-200 bg-white h-11 px-4 rounded-lg text-sm text-text-gray shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
-          />
-        </div>
+        {/* 
+         */}
 
         {filteredJobs.length === 0 ? (
           <p className="text-center text-gray-500 mt-8">No matching jobs found.</p>
