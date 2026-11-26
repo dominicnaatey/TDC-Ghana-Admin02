@@ -82,5 +82,9 @@
         "yet-another-react-lightbox": "^3.28.0",
         "ziggy-js": "^2.6.0",
         "zod": "^4.3.6"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true,
+        "fsevents@2.3.3": true
     }
 }
