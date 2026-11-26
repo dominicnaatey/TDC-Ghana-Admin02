@@ -192,6 +192,77 @@ const jobs: Job[] = [
   },
 ]
 
+function JobDetail({ job }: { job: Job }) {
+  return (
+    <>
+      {/* Summary */}
+      <div>
+        <h3 className="font-bold text-gray-900 mb-2">Job Summary</h3>
+        <p className="leading-relaxed">{job.summary}</p>
+      </div>
+
+      {/* Responsibilities */}
+      <div>
+        <h3 className="font-bold text-gray-900 mb-2">Key Responsibilities</h3>
+        <ul className="space-y-2">
+          {job.responsibilities.map((r, i) => (
+            <li key={i} className="flex gap-2">
+              <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-gray-400" />
+              {r}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Qualifications */}
+      <div>
+        <h3 className="font-bold text-gray-900 mb-2">Qualifications &amp; Experience</h3>
+        <ul className="space-y-2">
+          {job.qualifications.map((q, i) => (
+            <li key={i} className="flex gap-2">
+              <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-gray-400" />
+              {q}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Competencies */}
+      <div>
+        <h3 className="font-bold text-gray-900 mb-2">Key Competencies</h3>
+        <ul className="space-y-2">
+          {job.competencies.map((c, i) => (
+            <li key={i} className="flex gap-2">
+              <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full bg-gray-400" />
+              {c}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* How to Apply */}
+      <div className="bg-gray-50 rounded-xl p-4 space-y-1 border border-gray-100">
+        <p className="font-bold text-gray-900">How to Apply</p>
+        <p>
+          Send your CV and cover letter to{" "}
+          <a
+            href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(job.applySubject)}`}
+            className="text-primary font-semibold hover:underline"
+          >
+            recruitment@tdc.gov.gh
+          </a>
+        </p>
+        <p>
+          Subject line: <span className="italic">{job.applySubject}</span>
+        </p>
+        <p className="text-xs text-gray-500 pt-1">
+          Only shortlisted candidates will be contacted.
+        </p>
+      </div>
+    </>
+  )
+}
+
 export default function JobOpeningsClient() {
   const [query, setQuery] = useState("")
   const [activeJob, setActiveJob] = useState<Job>(jobs[0])
@@ -213,7 +284,6 @@ export default function JobOpeningsClient() {
   }
 
   return (
-    <>
     <section className="w-full py-16 md:py-20 lg:py-24 px-6 sm:px-10 lg:px-20 bg-gray-50">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
@@ -225,7 +295,7 @@ export default function JobOpeningsClient() {
         </p>
 
         {/* Search */}
-        {/* <div className="mb-6">
+        <div className="mb-6">
           <input
             type="text"
             placeholder="Search by job title, department, or location…"
@@ -233,15 +303,15 @@ export default function JobOpeningsClient() {
             onChange={(e) => setQuery(e.target.value)}
             className="w-full md:w-1/2 border border-gray-200 bg-white h-11 px-4 rounded-lg text-sm text-text-gray shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
           />
-        </div> */}
+        </div>
 
         {filteredJobs.length === 0 ? (
           <p className="text-center text-gray-500 mt-8">No matching jobs found.</p>
         ) : (
-          <div className="flex gap-6 items-start relative">
+          <div className="flex gap-6 items-start">
 
             {/* ── Left: Job List ── */}
-            <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4 pr-1">
+            <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4">
               {filteredJobs.map((job) => {
                 const isActive = job.id === displayedActive?.id
                 return (
@@ -255,7 +325,7 @@ export default function JobOpeningsClient() {
                     }`}
                   >
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="text-md font-bold text-text-gray leading-snug">
+                      <h3 className="text-base font-bold text-text-gray leading-snug">
                         {job.title}
                       </h3>
                       <ChevronRight
@@ -264,7 +334,7 @@ export default function JobOpeningsClient() {
                         }`}
                       />
                     </div>
-                    <p className="text-base text-gray-500 mt-0.5">{job.company}</p>
+                    <p className="text-sm text-gray-500 mt-0.5">{job.company}</p>
 
                     <div className="flex flex-wrap gap-3 mt-3 text-sm text-gray-500">
                       <span className="flex items-center gap-1">
@@ -288,10 +358,10 @@ export default function JobOpeningsClient() {
               })}
             </div>
 
-            {/* ── Right: Job Detail ── */}
+            {/* ── Right: Job Detail (desktop) ── */}
             {displayedActive && (
               <div className="hidden md:flex flex-col flex-1 sticky top-6 self-start h-[93vh] bg-white rounded-xl shadow-sm border border-gray-100">
-                {/* Detail Header — fixed, never scrolls */}
+                {/* Header — never scrolls */}
                 <div className="shrink-0 px-6 pt-6 pb-4 border-b border-gray-100">
                   <h2 className="text-xl font-bold text-gray-900">{displayedActive.title}</h2>
                   <p className="text-sm text-gray-600 mt-0.5">
@@ -313,203 +383,81 @@ export default function JobOpeningsClient() {
                   </div>
                 </div>
 
-                {/* Detail Body — scrollable */}
-                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 text-md text-gray-700">
-                  {/* Summary */}
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-2">Job Summary</h3>
-                    <p className="leading-relaxed">{displayedActive.summary}</p>
-                  </div>
-
-                  {/* Responsibilities */}
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-2">Key Responsibilities</h3>
-                    <ul className="space-y-2">
-                      {displayedActive.responsibilities.map((r, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
-                          {r}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Qualifications */}
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-2">Qualifications & Experience</h3>
-                    <ul className="space-y-2">
-                      {displayedActive.qualifications.map((q, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
-                          {q}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* Competencies */}
-                  <div>
-                    <h3 className="font-bold text-gray-900 mb-2">Key Competencies</h3>
-                    <ul className="space-y-2">
-                      {displayedActive.competencies.map((c, i) => (
-                        <li key={i} className="flex gap-2">
-                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
-                          {c}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  {/* How to Apply */}
-                  <div className="bg-gray-50 rounded-xl p-4 space-y-1 border border-gray-100">
-                    <p className="font-bold text-gray-900">How to Apply</p>
-                    <p>
-                      Send your CV and cover letter to{" "}
-                      <a
-                        href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
-                        className="text-primary font-semibold hover:underline"
-                      >
-                        recruitment@tdc.gov.gh
-                      </a>
-                    </p>
-                    <p>
-                      Subject line:{" "}
-                      <span className="italic">{displayedActive.applySubject}</span>
-                    </p>
-                    <p className="text-xs text-gray-500 pt-1">
-                      Only candidates who meet the specified requirements will be considered and shortlisted.
-                    </p>
-                  </div>
+                {/* Body — scrollable */}
+                <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6 text-sm text-gray-700">
+                  <JobDetail job={displayedActive} />
                 </div>
               </div>
             )}
           </div>
         )}
-        </div>
       </div>
-    </section>
 
-    {/* ── Mobile Bottom Sheet ── */}
-    {sheetOpen && displayedActive && (
-      <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end">
-        {/* Backdrop */}
-        <div
-          className="absolute inset-0 bg-black/40"
-          onClick={() => setSheetOpen(false)}
-        />
+      {/* ── Mobile Bottom Sheet ── */}
+      {sheetOpen && displayedActive && (
+        <div className="md:hidden fixed inset-0 z-50 flex flex-col justify-end">
+          {/* Backdrop */}
+          <div
+            className="absolute inset-0 bg-black/40"
+            onClick={() => setSheetOpen(false)}
+          />
 
-        {/* Sheet */}
-        <div className="relative bg-white rounded-t-2xl flex flex-col max-h-[92vh] shadow-2xl">
-          {/* Drag handle */}
-          <div className="flex justify-center pt-3 pb-1 shrink-0">
-            <div className="w-10 h-1 rounded-full bg-gray-300" />
-          </div>
-
-          {/* Sheet Header — sticky */}
-          <div className="shrink-0 px-5 pt-2 pb-4 border-b border-gray-100">
-            <div className="flex items-start justify-between gap-3">
-              <div className="flex-1">
-                <h2 className="text-lg font-bold text-gray-900 leading-snug">
-                  {displayedActive.title}
-                </h2>
-                <p className="text-sm text-gray-500 mt-0.5">
-                  {displayedActive.company} · {displayedActive.location}
-                </p>
-              </div>
-              <button
-                onClick={() => setSheetOpen(false)}
-                className="shrink-0 p-1.5 rounded-full hover:bg-gray-100 transition mt-0.5"
-              >
-                <X className="w-5 h-5 text-gray-500" />
-              </button>
+          {/* Sheet */}
+          <div className="relative bg-white rounded-t-2xl flex flex-col max-h-[92vh] shadow-2xl">
+            {/* Drag handle */}
+            <div className="flex justify-center pt-3 pb-1 shrink-0">
+              <div className="w-10 h-1 rounded-full bg-gray-300" />
             </div>
 
-            <div className="flex flex-wrap gap-2 mt-3 text-xs">
-              <span className="bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-full">
-                {displayedActive.type}
-              </span>
-              <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full">
-                {displayedActive.department}
-              </span>
-              <span className="bg-orange-50 text-orange-700 font-semibold px-2.5 py-1 rounded-full">
-                Deadline: {displayedActive.deadline}
-              </span>
-            </div>
-          </div>
-
-          {/* Sheet Body — scrollable */}
-          <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-sm text-gray-700">
-            <div>
-              <h3 className="font-bold text-gray-900 mb-1.5">Job Summary</h3>
-              <p className="leading-relaxed">{displayedActive.summary}</p>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-gray-900 mb-1.5">Key Responsibilities</h3>
-              <ul className="space-y-2">
-                {displayedActive.responsibilities.map((r, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400" />
-                    {r}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-gray-900 mb-1.5">Qualifications & Experience</h3>
-              <ul className="space-y-2">
-                {displayedActive.qualifications.map((q, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400" />
-                    {q}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="font-bold text-gray-900 mb-1.5">Key Competencies</h3>
-              <ul className="space-y-2">
-                {displayedActive.competencies.map((c, i) => (
-                  <li key={i} className="flex gap-2">
-                    <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-400" />
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="bg-gray-50 rounded-xl p-4 space-y-1 border border-gray-100">
-              <p className="font-bold text-gray-900">How to Apply</p>
-              <p>
-                Send your CV and cover letter to{" "}
-                <a
-                  href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
-                  className="text-primary font-semibold hover:underline"
+            {/* Sheet Header — sticky */}
+            <div className="shrink-0 px-5 pt-2 pb-4 border-b border-gray-100">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex-1">
+                  <h2 className="text-lg font-bold text-gray-900 leading-snug">
+                    {displayedActive.title}
+                  </h2>
+                  <p className="text-sm text-gray-500 mt-0.5">
+                    {displayedActive.company} · {displayedActive.location}
+                  </p>
+                </div>
+                <button
+                  onClick={() => setSheetOpen(false)}
+                  className="shrink-0 p-1.5 rounded-full hover:bg-gray-100 transition mt-0.5"
                 >
-                  recruitment@tdc.gov.gh
-                </a>
-              </p>
-              <p>Subject line: <span className="italic">{displayedActive.applySubject}</span></p>
-              <p className="text-xs text-gray-400 pt-1">
-                Only shortlisted candidates will be contacted.
-              </p>
+                  <X className="w-5 h-5 text-gray-500" />
+                </button>
+              </div>
+
+              <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                <span className="bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-full">
+                  {displayedActive.type}
+                </span>
+                <span className="bg-gray-100 text-gray-700 px-2.5 py-1 rounded-full">
+                  {displayedActive.department}
+                </span>
+                <span className="bg-orange-50 text-orange-700 font-semibold px-2.5 py-1 rounded-full">
+                  Deadline: {displayedActive.deadline}
+                </span>
+              </div>
+            </div>
+
+            {/* Sheet Body — scrollable */}
+            <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5 text-sm text-gray-700">
+              <JobDetail job={displayedActive} />
+            </div>
+
+            {/* Sheet Footer */}
+            <div className="shrink-0 px-5 py-4 border-t border-gray-100 bg-white">
+              <a
+                href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
+                className="flex items-center justify-center w-full h-12 bg-primary text-primary-foreground font-bold text-base rounded-xl hover:bg-primary/90 transition"
+              >
+                Apply via Email
+              </a>
             </div>
           </div>
-
-          {/* Sheet Footer — sticky apply button */}
-          <div className="shrink-0 px-5 py-4 border-t border-gray-100 bg-white">
-            <a
-              href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
-              className="flex items-center justify-center w-full h-12 bg-primary text-primary-foreground font-bold text-base rounded-xl hover:bg-primary/90 transition"
-            >
-              Apply via Email
-            </a>
-          </div>
         </div>
-      </div>
-    )}
-  </>
+      )}
+    </section>
   )
 }
