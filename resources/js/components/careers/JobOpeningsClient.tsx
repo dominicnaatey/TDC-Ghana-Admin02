@@ -1,8 +1,7 @@
 "use client"
 
 import React, { useState } from "react"
-import { MapPin, X, ChevronRight, Briefcase, Calendar } from "lucide-react"
-import { Select, SelectTrigger, SelectContent, SelectItem, SelectValue } from "@/components/ui/select"
+import { MapPin, Briefcase, Calendar, ChevronRight } from "lucide-react"
 
 interface Job {
   id: number
@@ -193,219 +192,200 @@ const jobs: Job[] = [
   },
 ]
 
-const departments = ["All Departments", "Engineering", "Procurement", "Facilities Management", "Administration"]
-
 export default function JobOpeningsClient() {
   const [query, setQuery] = useState("")
-  const [selectedDepartment, setSelectedDepartment] = useState("")
-  const [selectedJob, setSelectedJob] = useState<Job | null>(null)
+  const [activeJob, setActiveJob] = useState<Job>(jobs[0])
 
   const filteredJobs = jobs.filter(
     (job) =>
-      (job.title.toLowerCase().includes(query.toLowerCase()) ||
-        job.department.toLowerCase().includes(query.toLowerCase()) ||
-        job.location.toLowerCase().includes(query.toLowerCase())) &&
-      (selectedDepartment && selectedDepartment !== "All Departments" ? job.department === selectedDepartment : true)
+      job.title.toLowerCase().includes(query.toLowerCase()) ||
+      job.department.toLowerCase().includes(query.toLowerCase()) ||
+      job.location.toLowerCase().includes(query.toLowerCase())
   )
 
+  // If the active job is filtered out, show the first result
+  const displayedActive =
+    filteredJobs.find((j) => j.id === activeJob.id) ?? filteredJobs[0] ?? null
+
   return (
-    <section className="w-full py-16 md:py-20 lg:py-24 px-6 sm:px-10 lg:px-20 bg-gray-100">
+    <section className="w-full py-16 md:py-20 lg:py-24 px-6 sm:px-10 lg:px-20 bg-gray-50">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
-        <h2 className="text-3xl font-bold text-center mb-4 text-text-gray">
+        <h2 className="text-3xl font-bold text-center mb-2 text-text-gray">
           Explore Open Positions
         </h2>
         <p className="text-center text-gray-500 mb-10">
           Join TDC Ghana Ltd and help build Ghana's future.
         </p>
 
-        {/* Search + Filters */}
-        <div className="bg-white p-4 rounded-xl shadow-sm mb-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="md:col-span-2">
-              <input
-                type="text"
-                placeholder="Search by job title, department, or location"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                className="form-input w-full border-none bg-gray-200/80 h-12 px-4 rounded-lg text-sm text-text-gray focus:outline-none focus:ring-2 focus:ring-primary-blue/50"
-              />
-            </div>
-            <button
-              onClick={() => {}}
-              className="w-full h-12 px-5 bg-primary text-primary-foreground text-base font-bold rounded-lg hover:bg-primary/90 transition"
-            >
-              Search
-            </button>
-          </div>
-
-          <div className="flex gap-3 pt-4 overflow-x-auto">
-            <Select value={selectedDepartment} onValueChange={setSelectedDepartment}>
-              <SelectTrigger size="sm" className="bg-white rounded-full">
-                <SelectValue placeholder="Department" />
-              </SelectTrigger>
-              <SelectContent>
-                {departments.map((d) => (
-                  <SelectItem key={d} value={d}>{d}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
+        {/* Search */}
+        <div className="mb-6">
+          <input
+            type="text"
+            placeholder="Search by job title, department, or location…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            className="w-full md:w-1/2 border border-gray-200 bg-white h-11 px-4 rounded-lg text-sm text-text-gray shadow-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+          />
         </div>
 
-        {/* Job Cards */}
-        {filteredJobs.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
-            {filteredJobs.map((job) => (
-              <div
-                key={job.id}
-                className="bg-white p-6 rounded-xl border border-border-gray shadow-sm hover:shadow-lg transition-shadow flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-bold text-text-gray leading-snug">{job.title}</h3>
-                    <span className="shrink-0 text-xs font-semibold bg-green-100 text-green-700 px-2 py-1 rounded-full">
-                      {job.type}
-                    </span>
-                  </div>
-                  <p className="text-gray-500 text-sm mt-1">{job.company}</p>
+        {filteredJobs.length === 0 ? (
+          <p className="text-center text-gray-500 mt-8">No matching jobs found.</p>
+        ) : (
+          <div className="flex gap-6 items-start">
 
-                  <div className="flex flex-wrap gap-4 mt-4 text-sm text-gray-500">
-                    <span className="flex items-center gap-1">
-                      <MapPin className="w-4 h-4" /> {job.location}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Briefcase className="w-4 h-4" /> {job.department}
-                    </span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-4 h-4" /> Deadline: {job.deadline}
-                    </span>
-                  </div>
-
-                  <p className="text-sm text-gray-600 mt-4 line-clamp-3">{job.summary}</p>
-                </div>
-
-                <div className="flex gap-3 mt-6">
+            {/* ── Left: Job List ── */}
+            <div className="w-full md:w-2/5 shrink-0 flex flex-col gap-4 md:max-h-[calc(100vh-220px)] md:overflow-y-auto pr-1">
+              {filteredJobs.map((job) => {
+                const isActive = job.id === displayedActive?.id
+                return (
                   <button
-                    onClick={() => setSelectedJob(job)}
-                    className="flex-1 h-10 px-4 border border-primary text-primary text-sm font-semibold rounded-lg hover:bg-primary/5 transition flex items-center justify-center gap-1"
+                    key={job.id}
+                    onClick={() => setActiveJob(job)}
+                    className={`text-left w-full p-5 rounded-xl border transition-all ${
+                      isActive
+                        ? "border-gray-900 bg-white shadow-md"
+                        : "border-transparent bg-white shadow-sm hover:shadow-md"
+                    }`}
                   >
-                    View Details <ChevronRight className="w-4 h-4" />
+                    <div className="flex items-start justify-between gap-2">
+                      <h3 className="text-base font-bold text-text-gray leading-snug">
+                        {job.title}
+                      </h3>
+                      <ChevronRight
+                        className={`shrink-0 w-4 h-4 mt-0.5 transition-opacity ${
+                          isActive ? "opacity-100 text-gray-700" : "opacity-0"
+                        }`}
+                      />
+                    </div>
+                    <p className="text-xs text-gray-500 mt-0.5">{job.company}</p>
+
+                    <div className="flex flex-wrap gap-3 mt-3 text-xs text-gray-500">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5" /> {job.location}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Briefcase className="w-3.5 h-3.5" /> {job.department}
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between mt-3">
+                      <span className="text-xs bg-green-100 text-green-700 font-semibold px-2 py-0.5 rounded-full">
+                        {job.type}
+                      </span>
+                      <span className="flex items-center gap-1 text-xs text-orange-600 font-medium">
+                        <Calendar className="w-3.5 h-3.5" /> {job.deadline}
+                      </span>
+                    </div>
                   </button>
+                )
+              })}
+            </div>
+
+            {/* ── Right: Job Detail ── */}
+            {displayedActive && (
+              <div className="hidden md:flex flex-col flex-1 bg-[#DCDCDC] rounded-xl md:max-h-[calc(100vh-220px)] overflow-y-auto">
+                {/* Detail Header */}
+                <div className="sticky top-0 bg-[#DCDCDC] px-6 pt-6 pb-4 border-b border-black/10 rounded-t-xl">
+                  <h2 className="text-xl font-bold text-gray-900">{displayedActive.title}</h2>
+                  <p className="text-sm text-gray-600 mt-0.5">
+                    {displayedActive.company} · {displayedActive.location}
+                  </p>
+                  <div className="flex flex-wrap gap-2 mt-3 text-xs">
+                    <span className="bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-full">
+                      {displayedActive.type}
+                    </span>
+                    <span className="bg-white/60 text-gray-700 px-2.5 py-1 rounded-full">
+                      {displayedActive.department}
+                    </span>
+                    <span className="bg-white/60 text-gray-700 px-2.5 py-1 rounded-full">
+                      Reports to: {displayedActive.reportsTo}
+                    </span>
+                    <span className="bg-orange-50 text-orange-700 font-semibold px-2.5 py-1 rounded-full">
+                      Deadline: {displayedActive.deadline}
+                    </span>
+                  </div>
                   <a
-                    href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(job.applySubject)}`}
-                    className="flex-1 h-10 px-4 bg-primary text-primary-foreground text-sm font-semibold rounded-lg hover:bg-primary/90 transition flex items-center justify-center"
+                    href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
+                    className="mt-4 inline-flex items-center justify-center w-full h-11 bg-primary text-primary-foreground font-bold text-sm rounded-lg hover:bg-primary/90 transition"
                   >
                     Apply Now
                   </a>
                 </div>
+
+                {/* Detail Body */}
+                <div className="px-6 py-5 space-y-6 text-sm text-gray-700">
+                  {/* Summary */}
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">Job Summary</h3>
+                    <p className="leading-relaxed">{displayedActive.summary}</p>
+                  </div>
+
+                  {/* Responsibilities */}
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">Key Responsibilities</h3>
+                    <ul className="space-y-2">
+                      {displayedActive.responsibilities.map((r, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                          {r}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Qualifications */}
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">Qualifications & Experience</h3>
+                    <ul className="space-y-2">
+                      {displayedActive.qualifications.map((q, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                          {q}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Competencies */}
+                  <div>
+                    <h3 className="font-bold text-gray-900 mb-2">Key Competencies</h3>
+                    <ul className="space-y-2">
+                      {displayedActive.competencies.map((c, i) => (
+                        <li key={i} className="flex gap-2">
+                          <span className="shrink-0 mt-1.5 w-1.5 h-1.5 rounded-full bg-gray-500"></span>
+                          {c}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* How to Apply */}
+                  <div className="bg-white/50 rounded-xl p-4 space-y-1">
+                    <p className="font-bold text-gray-900">How to Apply</p>
+                    <p>
+                      Send your CV and cover letter to{" "}
+                      <a
+                        href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(displayedActive.applySubject)}`}
+                        className="text-primary font-semibold hover:underline"
+                      >
+                        recruitment@tdc.gov.gh
+                      </a>
+                    </p>
+                    <p>
+                      Subject line:{" "}
+                      <span className="italic">{displayedActive.applySubject}</span>
+                    </p>
+                    <p className="text-xs text-gray-500 pt-1">
+                      Only candidates who meet the specified requirements will be considered and shortlisted.
+                    </p>
+                  </div>
+                </div>
               </div>
-            ))}
+            )}
           </div>
-        ) : (
-          <p className="text-center text-gray-500 mt-8">No matching jobs found.</p>
         )}
       </div>
-
-      {/* Job Detail Modal */}
-      {selectedJob && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4 py-8"
-          onClick={() => setSelectedJob(null)}
-        >
-          <div
-            className="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {/* Modal Header */}
-            <div className="sticky top-0 bg-white border-b border-gray-100 px-6 py-4 flex items-start justify-between gap-4 rounded-t-2xl">
-              <div>
-                <h2 className="text-xl font-bold text-text-gray">{selectedJob.title}</h2>
-                <p className="text-sm text-gray-500 mt-0.5">{selectedJob.company} · {selectedJob.location}</p>
-              </div>
-              <button
-                onClick={() => setSelectedJob(null)}
-                className="shrink-0 p-1.5 rounded-full hover:bg-gray-100 transition"
-              >
-                <X className="w-5 h-5 text-gray-500" />
-              </button>
-            </div>
-
-            <div className="px-6 py-5 space-y-6">
-              {/* Meta */}
-              <div className="flex flex-wrap gap-3 text-sm">
-                <span className="bg-green-100 text-green-700 font-semibold px-3 py-1 rounded-full">{selectedJob.type}</span>
-                <span className="bg-blue-50 text-blue-700 font-semibold px-3 py-1 rounded-full">{selectedJob.department}</span>
-                <span className="bg-gray-100 text-gray-600 px-3 py-1 rounded-full">Reports to: {selectedJob.reportsTo}</span>
-                <span className="bg-orange-50 text-orange-700 px-3 py-1 rounded-full font-semibold">Deadline: {selectedJob.deadline}</span>
-              </div>
-
-              {/* Summary */}
-              <div>
-                <h3 className="font-bold text-text-gray mb-2">Job Summary</h3>
-                <p className="text-sm text-gray-600 leading-relaxed">{selectedJob.summary}</p>
-              </div>
-
-              {/* Responsibilities */}
-              <div>
-                <h3 className="font-bold text-text-gray mb-2">Key Responsibilities</h3>
-                <ul className="space-y-2">
-                  {selectedJob.responsibilities.map((r, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-gray-600">
-                      <span className="shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-primary"></span>
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Qualifications */}
-              <div>
-                <h3 className="font-bold text-text-gray mb-2">Qualifications & Experience</h3>
-                <ul className="space-y-2">
-                  {selectedJob.qualifications.map((q, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-gray-600">
-                      <span className="shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-primary"></span>
-                      {q}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Competencies */}
-              <div>
-                <h3 className="font-bold text-text-gray mb-2">Key Competencies</h3>
-                <ul className="space-y-2">
-                  {selectedJob.competencies.map((c, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-gray-600">
-                      <span className="shrink-0 mt-1 w-1.5 h-1.5 rounded-full bg-primary"></span>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* How to Apply */}
-              <div className="bg-gray-50 rounded-xl p-4 text-sm text-gray-600 space-y-1">
-                <p className="font-bold text-text-gray">How to Apply</p>
-                <p>Send your CV and cover letter to <a href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(selectedJob.applySubject)}`} className="text-primary font-semibold hover:underline">recruitment@tdc.gov.gh</a></p>
-                <p>Subject line: <span className="italic">{selectedJob.applySubject}</span></p>
-                <p className="text-xs text-gray-400 pt-1">Only candidates who meet the specified requirements will be considered and shortlisted.</p>
-              </div>
-            </div>
-
-            {/* Modal Footer */}
-            <div className="sticky bottom-0 bg-white border-t border-gray-100 px-6 py-4 rounded-b-2xl">
-              <a
-                href={`mailto:recruitment@tdc.gov.gh?subject=${encodeURIComponent(selectedJob.applySubject)}`}
-                className="w-full h-11 flex items-center justify-center bg-primary text-primary-foreground font-bold rounded-lg hover:bg-primary/90 transition"
-              >
-                Apply for this Position
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
